@@ -5,6 +5,20 @@
 - [Main development branch & PR](https://github.com/SFML/SFML/pull/1235)
 - [Elias' Linux branch](https://github.com/eliasdaler/SFML/tree/scancode-linux)
 - [Test Example](https://github.com/mantognini/SFML-Test-Events/tree/scancode)
+- Scan Code References
+  - Enums
+    - [SDL](https://github.com/SDL-mirror/SDL/blob/master/include/SDL_scancode.h)
+    - [LAF](https://github.com/aseprite/laf/blob/master/os/keys.h)
+    - [GLFW]()
+  - X11
+    - [SDL](https://github.com/SDL-mirror/SDL/blob/master/src/video/x11/SDL_x11keyboard.c#L41)
+    - [LAF](https://github.com/aseprite/laf/blob/master/os/x11/keys.cpp)
+    - [GLFW](https://github.com/glfw/glfw/blob/master/src/x11_init.c#L210)
+  - Windows
+    - [Random Example](https://gist.github.com/WestonThayer/9b7a0e04b045be1656ce9f01de141cd2)
+    - [SDL](https://github.com/SDL-mirror/SDL/blob/master/src/video/windows/SDL_windowsevents.c#L86)
+    - [LAF](https://github.com/aseprite/laf/blob/master/os/win/keys.cpp#L17)
+    - [GLFW](https://github.com/glfw/glfw/blob/master/src/win32_init.c#L197)
 
 # Current Situation
 
