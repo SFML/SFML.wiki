@@ -1,0 +1,38 @@
+## Check List
+
+- [ ] Update SFML version
+    - [ ] In [CMake](https://github.com/SFML/SFML/blob/master/CMakeLists.txt#L55)
+    - [ ] In the [config header](https://github.com/SFML/SFML/blob/master/include/SFML/Config.hpp#L30)
+    - [ ] In the [find_package example](https://github.com/SFML/SFML/blob/master/cmake/SFMLConfig.cmake.in#L17)
+- [ ] Update the changelog
+    - [ ] In the [repository](https://github.com/SFML/SFML/blob/master/changelog.md)
+    - [ ] On the [website](https://github.com/SFML/SFML-Website/blob/master/changelog.php)
+- [ ] Update the website
+    - [ ] Update the documentation
+        - [ ] Create a new [doxygen script](https://github.com/SFML/SFML-Website/tree/master/documentation/priv)
+        - [ ] Generate new HTML documentation
+        - [ ] Apply the [CSS overrides](https://github.com/SFML/SFML-Website/tree/master/documentation/priv/to_override)
+        - [ ] Adjust the [documentation links](https://github.com/SFML/SFML-Website/blob/master/learn.php)
+        - [ ] Update the latest version ([EN](https://github.com/SFML/SFML-Website/blob/master/documentation/header.php) / [FR](https://github.com/SFML/SFML-Website/blob/master/documentation/header-fr.php))
+    - [ ] Update the tutorials
+        - [ ] Duplicate the existing tutorial folder and rename for the new version
+        - [ ] Adjust the [tutorial links](https://github.com/SFML/SFML-Website/blob/master/learn.php)
+        - [ ] Update the latest version ([EN](https://github.com/SFML/SFML-Website/blob/master/tutorials/header.php) / [FR](https://github.com/SFML/SFML-Website/blob/master/tutorials/header-fr.php))
+        - [ ] Write new tutorials?!
+    - [ ] Update the downloads
+        - [ ] Upload the new binaries
+        - [ ] Duplicate the existing download folder and rename for the new version
+        - [ ] Add or remove new or old compilers on the new [download page](https://github.com/SFML/SFML-Website/tree/master/download/sfml)
+        - [ ] Adjust the file sizes on the new download page
+        - [ ] Update the old version pages ([EN](https://github.com/SFML/SFML-Website/blob/master/download/sfml/old-versions.php) / [FR](https://github.com/SFML/SFML-Website/blob/master/download/sfml/old-versions-fr.php))
+    - [ ] Adjust [rewrite rules](https://github.com/SFML/SFML-Website/blob/master/.htaccess) to point to the latest version
+- [ ] General Updates
+    - [ ] [Tag the version](https://github.com/SFML/SFML/tags) in git
+    - [ ] Create a new [GitHub release](https://github.com/SFML/SFML/releases)
+    - [ ] Create a new [forum thread](https://en.sfml-dev.org/forums/index.php?topic=24667.0)
+    - [ ] Update the existing [forum thread](https://en.sfml-dev.org/forums/index.php?topic=76.15)
+    - [ ] Tweet about the new version
+    - [ ] Post about the new version on Reddit
+    - [ ] Update Discord channel description
+    - [ ] Update IRC channel description (boxbox & freenode)
+    - [ ] Update Slack channel description (cpplang)
