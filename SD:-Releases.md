@@ -1,4 +1,6 @@
-## Check List
+This page serves both as a way to document the release process and as a way to show the current situation, while offering potential improvements in the process.
+
+## Release Check List
 
 - [ ] Update SFML version
     - [ ] In [CMake](https://github.com/SFML/SFML/blob/master/CMakeLists.txt#L55)
@@ -36,3 +38,40 @@
     - [ ] Update Discord channel description
     - [ ] Update IRC channel description (boxbox & freenode)
     - [ ] Update Slack channel description (cpplang)
+
+## Potential Improvements
+
+### Simplify the website updates
+
+Instead of having to edit various pages, the pages should automatically detect the available versions.
+
+- Documentation / Tutorials
+    - Detect the latest version and link it at the top
+    - List all other versions at the bottom
+    - ➡️ No need to manually edit the learn page
+- Download page
+    - Detect the latest version and link it at the top
+    - List all other versions on the Old Version page
+    - Parse the files and automatically add the file sizes (caching!)
+- Generate the changelog HTML from the Markdown file (already done partially)
+
+### Static Page Generator
+
+Do everything mentioned above, but instead of serving stuff via dynamic PHP code, generate static pages before hand and serve those.
+
+- One file for tutorials that didn't change across versions
+- Super fast performance
+- Potential to host on secondary sources (like GitHub pages) in case of maintenance
+- Tutorial downloads for offline usage
+
+### Release Builds
+
+Have specific rule set just for release builds, would make it as easy as clicking a button to create new releasable SFML packages.
+
+This would most likely require changing either libs that we usually package or the currently running builds to be more similar to the usual release packages.
+
+### Needs To Be Done
+
+- Writing changelog
+- Git magic (tagging / branching)
+- Promotions
