@@ -68,6 +68,7 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C++] [[Rotate View At|Source:-Rotate-View-At-(specified-co‐ordinate)]] Free function that rotates a view at any specified co-ordinate rather the center of the view/window.
 * [C++] [[Convert Point Of View|Source:-Convert-Point-Of-View]] Free function that directly converts a co-ordinate from one view's co-ordinate system to another. Can either take viewports into account or ignore them.
 * [C++] [[Redirect SFML Errors to Custom Logger|Source:-Redirect-SFML-Errors-to-Custom-Logger]] Class to redirect `sf::err()` to `spdlog::logger`
+* [C++] [[SFML logo text using splines|Source:-SFML-Logo-Text-Using-Splines]] Free function to form the text of the SFML logo using splines.
 
 ## Audio
 * [C++] [[MP3 Player|Source:-MP3-Player]]: Class inspired `sf::Music` for playing mp3 file using the library mpg123
