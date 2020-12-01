@@ -26,11 +26,11 @@ There are multiple levels when it comes to the different feature discussions:
 - [General Topics](#general-topics)
   - [C++ Standard](#c-standard)
   - [CMake Changes](#cmake-changes)
-  - [NonCopyable Class](#noncopyable-class)
 - [C++ Features](#c-features)
   - [Move Semantics](#move-semantics)
   - [Threads, Mutex & Locks](#threads-mutex--locks)
   - [Chronos](#chronos)
+  - [NonCopyable Class](#noncopyable-class)
 
 ## General Topics
 
@@ -53,12 +53,23 @@ See also [the forum thread](https://en.sfml-dev.org/forums/index.php?topic=21571
 
 ### CMake Changes
 
-### NonCopyable Class
+- The new standard can be platform and toolchain independently requested with `set(CMAKE_CXX_STANDARD 17)`
+- There shouldn't be any additional changes required
 
 ## C++ Features
 
 ### Move Semantics
 
+See also [the forum thread](https://en.sfml-dev.org/forums/index.php?topic=27116.0)
+
 ### Threads, Mutex & Locks
 
+See also [the forum thread](https://en.sfml-dev.org/forums/index.php?topic=21662.0)
+
 ### Chronos
+
+See also [the forum thread](https://en.sfml-dev.org/forums/index.php?topic=21639.0)
+
+### NonCopyable Class
+
+See also [the forum thread](https://en.sfml-dev.org/forums/index.php?topic=21781.0)
