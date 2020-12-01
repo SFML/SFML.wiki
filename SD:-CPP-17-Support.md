@@ -1,4 +1,9 @@
-The [main goal of SFML 3](https://en.sfml-dev.org/forums/index.php?topic=24372.0) is to bring C++17 support to SFML. Since C++03 the language has evolved *a lot*, as such this solution design tries to cover as many potential API specific improvements as possible. Note: This is not about how SFML's internal code can be refactored, but about topics that have a direct effect on the public SFML API.
+The [main goal of SFML 3](https://en.sfml-dev.org/forums/index.php?topic=24372.0) is to bring C++17 support to SFML. Since C++03 the language has evolved *a lot*, as such this solution design tries to cover as many potential API specific improvements as possible.
+
+**Notices**
+
+- This is not about how SFML's internal code can be refactored, but about topics that have a direct effect on the public SFML API.
+- If you want to discuss any of the mentioned or missing topics in-depth, please check for existing threads or open a new one on [the forum](https://en.sfml-dev.org/forums/index.php?board=45.0)
 
 # Current Situation
 
@@ -19,6 +24,7 @@ There are multiple levels when it comes to the different feature discussions:
 ## Table of Contents
 
 - General Topics
+  - C++ Standard
   - CMake Changes
   - NonCopyable Class
 - C++ Features
@@ -27,6 +33,23 @@ There are multiple levels when it comes to the different feature discussions:
   - Chronos
 
 ## General Topics
+
+### C++ Standard
+
+Many years ago, the original proposal focused on supporting C++11 and maybe C++14, but given the past time and adding the time until SFML 3 is released, the argument is a lot stronger for supporting C++17.
+
+**Cons**
+
+- Surveys from last year (2019) [[1]](https://www.jetbrains.com/lp/devecosystem-2019/cpp/)[[2]](https://usingstdcpp.org/2019/05/12/report-from-using-stdcpp-2019/) only show a C++17 adoption of 10-30%
+- Some platforms may not be supported anymore
+
+**Pros**
+
+- By the time SFML 3 is released, the C++11 and C++14 will already feel very dated
+- The C++17 standard brings lot more options to *modernize* the API
+- Android and iOS already support C++17
+
+See also [the forum thread](https://en.sfml-dev.org/forums/index.php?topic=21571.0)
 
 ### CMake Changes
 
