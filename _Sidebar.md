@@ -8,3 +8,5 @@
 * [[Projects]]
 
 * [[Community FAQ|Community Faq]]
+
+* [[Solution Designs]]
