@@ -8,4 +8,4 @@ Welcome to the section dedicated to Solution Designs (Blueprints) regarding the 
 
 * [[Scancodes|SD:-Scancodes]]
 * [[Window States and Styles|SD:-States-and-Styles]]
-* [[C++17 Support|SD:-C++17-Support]]
+* [[C++17 Support|SD:-CPP-17-Support]]
