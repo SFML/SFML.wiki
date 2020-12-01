@@ -23,14 +23,14 @@ There are multiple levels when it comes to the different feature discussions:
 
 ## Table of Contents
 
-- General Topics
-  - C++ Standard
-  - CMake Changes
-  - NonCopyable Class
-- C++ Features
-  - Move Semantics
-  - Threads, Mutex & Locks
-  - Chronos
+- [General Topics](#general-topics)
+  - [C++ Standard](#c-standard)
+  - [CMake Changes](#cmake-changes)
+  - [NonCopyable Class](#noncopyable-class)
+- [C++ Features](#c-features)
+  - [Move Semantics](#move-semantics)
+  - [Threads, Mutex & Locks](#threads-mutex--locks)
+  - [Chronos](#chronos)
 
 ## General Topics
 
@@ -57,8 +57,8 @@ See also [the forum thread](https://en.sfml-dev.org/forums/index.php?topic=21571
 
 ## C++ Features
 
-### Move Sematics
+### Move Semantics
 
-### Threads, Mutex & Lokcs
+### Threads, Mutex & Locks
 
 ### Chronos
