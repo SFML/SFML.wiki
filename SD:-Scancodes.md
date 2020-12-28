@@ -8,7 +8,7 @@
 - [Target Situation](#target-situation)
   - [SFML API](#sfml-api-1)
   - [General Solution Setup](#general-solution-setup)
-  - [General Scancode Setup](#general-scancode-setup)
+    - [Specifications](#specifications)
     - [Windows](#windows)
   - [Scancode API](#scancode-api)
   - [Scancode Mapping](#scancode-mapping)
@@ -18,8 +18,8 @@
 - [Forum discussion](https://en.sfml-dev.org/forums/index.php?topic=13692.0)
 - [Issue Ticket](https://github.com/SFML/SFML/issues/7)
 - [Main development branch & PR](https://github.com/SFML/SFML/pull/1235)
-- [Elias' Linux branch](https://github.com/eliasdaler/SFML/tree/scancode-linux)
-- [Test Example](https://github.com/mantognini/SFML-Test-Events/tree/scancode)
+- [Test Example](https://github.com/eXpl0it3r/SFML-Input)
+- [Microsoft Specification](https://download.microsoft.com/download/1/6/1/161ba512-40e2-4cc9-843a-923143f3456c/scancode.doc)
 - Scan Code References
   - Enums
     - [SDL](https://github.com/SDL-mirror/SDL/blob/master/include/SDL_scancode.h)
@@ -30,6 +30,7 @@
     - [LAF](https://github.com/aseprite/laf/blob/master/os/x11/keys.cpp)
     - [GLFW](https://github.com/glfw/glfw/blob/master/src/x11_init.c#L210)
   - Windows
+    - [Random Mapping]()
     - [Random Example](https://gist.github.com/WestonThayer/9b7a0e04b045be1656ce9f01de141cd2)
     - [SDL](https://github.com/SDL-mirror/SDL/blob/master/src/video/windows/SDL_windowsevents.c#L86)
     - [LAF](https://github.com/aseprite/laf/blob/master/os/win/keys.cpp#L17)
@@ -199,7 +200,7 @@
 - Translate to SFML scancode enum
 - Return scancode via SFML APIs
 
-## General Scancode Setup
+### Specifications
 
 There are three scancode sets, plus USB keyboard have their own set:
 
@@ -209,6 +210,8 @@ There are three scancode sets, plus USB keyboard have their own set:
 - USB Keyboard
 
 ### Windows
+
+See also the [Microsoft scancode specification](https://download.microsoft.com/download/1/6/1/161ba512-40e2-4cc9-843a-923143f3456c/scancode.doc).
 
 Windows requires PS/2 keyboards to use Set 2, but will provide Set 1 key codes on their API for backwards compatibility. USB keyboards will also be provided as Set 1 key codes. As such our API needs to handle Set 1 scancodes.
 
