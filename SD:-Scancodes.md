@@ -222,6 +222,8 @@ The [WM_KEYDOWN](https://docs.microsoft.com/en-us/windows/win32/inputdev/wm-keyd
 
 Once the scancode value has been extracted, it's a simple matter of mapping the values according to the Set 1 to the custom SFML scancode enum.
 
+If the mapping fails, we can try to fallback to mapping via virtual key.
+
 ### Linux
 
 Make use of [X Keyboard Extension (XKB)](https://www.x.org/releases/X11R7.7/doc/libX11/XKB/xkblib.html) for creating keycode and scancode mappings.
