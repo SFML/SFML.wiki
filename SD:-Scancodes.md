@@ -31,6 +31,7 @@
     - [LAF](https://github.com/aseprite/laf/blob/master/os/x11/keys.cpp)
     - [GLFW](https://github.com/glfw/glfw/blob/master/src/x11_init.c#L210)
     - [xkeyboard-config](https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/blob/master/symbols/us)
+    - [Linux Kernel](https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h)
   - Windows
     - [Random Mapping]()
     - [Random Example](https://gist.github.com/WestonThayer/9b7a0e04b045be1656ce9f01de141cd2)
