@@ -1,3 +1,18 @@
+# List of Content
+
+- [Links](#links)
+- [Current Situation](#current-situation)
+  - [SFML API](#sfml-api)
+  - [Key API](#key-api)
+  - [Key Mapping](#key-mapping)
+- [Target Situation](#target-situation)
+  - [SFML API](#sfml-api-1)
+  - [General Solution Setup](#general-solution-setup)
+  - [General Scancode Setup](#general-scancode-setup)
+    - [Windows](#windows)
+  - [Scancode API](#scancode-api)
+  - [Scancode Mapping](#scancode-mapping)
+
 # Links
 
 - [Forum discussion](https://en.sfml-dev.org/forums/index.php?topic=13692.0)
@@ -178,6 +193,12 @@
 - `sf::Event::TextEvent`
     - `sf::Uint32 unicode`
 
+## General Solution Setup
+
+- Receive the scancode from the OS APIs
+- Translate to SFML scancode enum
+- Return scancode via SFML APIs
+
 ## General Scancode Setup
 
 There are three scancode sets, plus USB keyboard have their own set:
@@ -206,3 +227,5 @@ Once the scancode value has been extracted, it's a simple matter of mapping the 
 
 ## Scancode Mapping
 
+The GitHub Wiki is slightly limited when it comes to large tables.
+Instead I've moved the mapping to an [Excel sheet](https://1drv.ms/x/s!AjLkw5JTCzzUww5wYu2QaJcPqVPE?e=hPSAvJ) that you can also edit online.
