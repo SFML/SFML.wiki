@@ -30,7 +30,7 @@
     - [SDL](https://github.com/SDL-mirror/SDL/blob/master/src/video/x11/SDL_x11keyboard.c#L41)
     - [LAF](https://github.com/aseprite/laf/blob/master/os/x11/keys.cpp)
     - [GLFW](https://github.com/glfw/glfw/blob/master/src/x11_init.c#L210)
-    - [xkeyboard-config](https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/blob/master/symbols/us)
+    - [xkeyboard-config](https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/blob/master/keycodes/evdev)
     - [Linux Kernel](https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h)
   - Windows
     - [Random Mapping]()
