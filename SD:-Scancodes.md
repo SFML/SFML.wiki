@@ -33,7 +33,7 @@
     - [xkeyboard-config](https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/blob/master/keycodes/evdev)
     - [Linux Kernel](https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h)
   - Windows
-    - [Random Mapping]()
+    - [KBD Layout](http://kbdlayout.info/KBDIT/virtualkeys)
     - [Random Example](https://gist.github.com/WestonThayer/9b7a0e04b045be1656ce9f01de141cd2)
     - [SDL](https://github.com/SDL-mirror/SDL/blob/master/src/video/windows/SDL_windowsevents.c#L86)
     - [LAF](https://github.com/aseprite/laf/blob/master/os/win/keys.cpp#L17)
