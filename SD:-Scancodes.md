@@ -65,6 +65,9 @@
 
 ## Key Mapping
 
+<details> 
+  <summary>sf::Keyboard::Key Mappings</summary>
+
 | Scancode  | Enum Code | Windows Mapping | Linux Mapping   | macOS Mapping                  | Android Mapping        |
 |-----------|-----------|-----------------|-----------------|--------------------------------|------------------------|
 | Unknown   |        -1 |                 |                 |                                |                        |
@@ -175,6 +178,8 @@
 | BackSlash |        52 |                 |                 |                                |                        |
 | SemiColon |        48 |                 |                 |                                |                        |
 | Return    |        58 |                 |                 |                                |                        |
+
+</details>
 
 # Target Situation
 
