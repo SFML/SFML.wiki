@@ -36,6 +36,8 @@ There are multiple levels when it comes to the different feature discussions:
 
 ### C++ Standard
 
+**Decision:** SFML 3 will use C++17
+
 Many years ago, the original proposal focused on supporting C++11 and maybe C++14, but given the past time and adding the time until SFML 3 is released, the argument is a lot stronger for supporting C++17.
 
 **Cons**
