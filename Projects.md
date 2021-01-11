@@ -61,6 +61,7 @@ Welcome to the section dedicated to projects using/for SFML.
 * [C++] [Remnants of Naezith](https://store.steampowered.com/app/590590): A fast-paced grappling hook platformer
 * [C++] [Re:creation](https://eliasdaler.wordpress.com/2014/10/19/recreation-info-press-kit/): top-down action adventure game. You play as undead knight who can turn into a ghost and control dead enemies with it to get their abilities and solve various puzzles.
 * [C++] [Vagante](http://vagantegame.com/): A platformer roguelike game; imagine Spelunky with RPG elements! 
+* [C++] [Shadow Gangs](https://twitter.com/shadowgangs): Shadow Gangs is an arcade style ninja action game.
 
 ### Open Source
 
