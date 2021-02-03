@@ -30,12 +30,12 @@ public :
     Mp3();
     ~Mp3();
 
-    bool OpenFromFile(const std::string& filename);
-    bool OpenFromMemory(void* data, size_t sizeInBytes);
+    bool openFromFile(const std::string& filename);
+    bool openFromMemory(void* data, size_t sizeInBytes);
 
 protected :
-    bool OnGetData(Chunk& data);
-    void OnSeek(sf::Time timeOffset);
+    bool onGetData(Chunk& data);
+    void onSeek(sf::Time timeOffset);
 
 private :
     mpg123_handle*      myHandle;
@@ -108,7 +108,7 @@ Mp3::~Mp3()
     mpg123_exit();
 }
 
-bool Mp3::OpenFromFile(const std::string& filename)
+bool Mp3::openFromFile(const std::string& filename)
 {
     stop();
 
@@ -149,7 +149,7 @@ bool Mp3::OpenFromFile(const std::string& filename)
     return true;
 }
 
-bool Mp3::OpenFromMemory(void* data, size_t sizeInBytes)
+bool Mp3::openFromMemory(void* data, size_t sizeInBytes)
 {
     stop();
 
@@ -198,7 +198,7 @@ bool Mp3::OpenFromMemory(void* data, size_t sizeInBytes)
     return true;
 }
 
-bool Mp3::OnGetData(Chunk& data)
+bool Mp3::onGetData(Chunk& data)
 {
     sf::Lock lock(myMutex);
 
@@ -216,7 +216,7 @@ bool Mp3::OnGetData(Chunk& data)
         return false;
 }
 
-void Mp3::OnSeek(sf::Time timeOffset)
+void Mp3::onSeek(sf::Time timeOffset)
 {
     sf::Lock lock(myMutex);
     
