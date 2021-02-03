@@ -95,7 +95,7 @@ mySamplingRate(0)
 
 Mp3::~Mp3()
 {
-    Stop();
+    stop();
 
     if (myBuffer)
     {
@@ -110,7 +110,7 @@ Mp3::~Mp3()
 
 bool Mp3::OpenFromFile(const std::string& filename)
 {
-    Stop();
+    stop();
 
     if (myBuffer)
     {
@@ -144,14 +144,14 @@ bool Mp3::OpenFromFile(const std::string& filename)
         return false;
     }
 
-    Initialize(channels, rate);
+    initialize(channels, rate);
 
     return true;
 }
 
 bool Mp3::OpenFromMemory(void* data, size_t sizeInBytes)
 {
-    Stop();
+    stop();
 
     if (myBuffer)
     {
@@ -193,7 +193,7 @@ bool Mp3::OpenFromMemory(void* data, size_t sizeInBytes)
         return false;
     }
 
-    Initialize(channels, rate);
+    initialize(channels, rate);
 
     return true;
 }
@@ -207,10 +207,10 @@ bool Mp3::OnGetData(Chunk& data)
         size_t done;
         mpg123_read(myHandle, myBuffer, myBufferSize, &done);
 
-        data.Samples   = (short*)myBuffer;
-        data.SampleCount = done/sizeof(short);
+        data.samples   = (short*)myBuffer;
+        data.sampleCount = done/sizeof(short);
 
-        return (data.SampleCount > 0);
+        return (data.sampleCount > 0);
     }
     else
         return false;
@@ -222,7 +222,7 @@ void Mp3::OnSeek(sf::Time timeOffset)
     
     // tschumacher: sampleoff must be (seconds * samplingRate) to make this working correctly
     if (myHandle)
-        mpg123_seek(myHandle, static_cast<off_t>(timeOffset.AsSeconds() * mySamplingRate), SEEK_SET);
+        mpg123_seek(myHandle, static_cast<off_t>(timeOffset.asSeconds() * mySamplingRate), SEEK_SET);
 }
 
 ssize_t MemoryDataRead(void* rawMp3Data, void* buffer, size_t nbyte)
