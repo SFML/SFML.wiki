@@ -75,3 +75,12 @@ See also [the forum thread](https://en.sfml-dev.org/forums/index.php?topic=21639
 ### NonCopyable Class
 
 See also [the forum thread](https://en.sfml-dev.org/forums/index.php?topic=21781.0)
+
+### Enum Class
+
+*TBD*
+
+**Examples**
+
+- `sf::Keyboard::Key`
+- `sf::Keyboard::Scancode`
