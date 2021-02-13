@@ -33,6 +33,8 @@ public :
     bool openFromFile(const std::string& filename);
     bool openFromMemory(void* data, size_t sizeInBytes);
 
+    unsigned getDuration();
+
 protected :
     bool onGetData(Chunk& data);
     void onSeek(sf::Time timeOffset);
@@ -265,6 +267,11 @@ off_t MemoryDataLSeek(void* rawMp3Data, off_t offset, int whence)
 void MemoryDataCleanup(void* rawMp3Data)
 {
     delete rawMp3Data;
+}
+
+unsigned Mp3::getDuration() 
+{
+    return mpg123_framelength(myHandle) * mpg123_tpf(myHandle) * 1000;
 }
 
 } // namespace sfe
