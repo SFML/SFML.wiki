@@ -35,6 +35,7 @@ Generally, we would like to be pragmatic in the approach, meaning we will migrat
     - [Filesystem API](#filesystem-api)
     - [NonCopyable class](#noncopyable-class)
     - [Scoped enumerations](#scoped-enumerations)
+    - [Attributes](#attributes)
     - [Useful library types](#useful-library-types)
     - [Out of scope](#out-of-scope)
     - [Implementation-focused](#implementation-focused)
@@ -167,6 +168,18 @@ Examples:
 
 * `sf::Keyboard::Key`
 * `sf::Keyboard::Scancode`
+
+
+### Attributes
+
+C++11/14/17 have [introduced multiple attributes](https://en.cppreference.com/w/cpp/language/attributes) which can help the developer, static analysis tools and the compiler to show clear intent of the written code.
+
+- `[[noreturn]]` (C++11)
+- `[[carries_dependency]]` (C++11)
+- `[[deprecated]]` (C++14) / `[[deprecated("reason")]]` (C++14)
+- `[[fallthrough]]` (C++17)
+- `[[nodiscard]]` (C++17) / `[[nodiscard("reason")]]` (C++20)
+- `[[maybe_unused]]` (C++17)
 
 
 ### Useful library types
