@@ -80,8 +80,13 @@ int main(int argc, char* argv[])
 
 	if (who == 's')
 		Server();
-	else
+	else if (who == 'c')
 		Client();
+	else
+	{
+		std::cout << "Unknown option";
+		return 1;
+	}
 
 	thread = new sf::Thread(&DoStuff);
 	thread->launch();
