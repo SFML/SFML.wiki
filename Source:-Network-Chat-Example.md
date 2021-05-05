@@ -7,7 +7,7 @@ This is a very simple chat example to get your feet wet.
 #include <SFML/Network.hpp>
 
 const unsigned short PORT = 5000;
-const std::string IPADDRESS("192.168.0.100");//change to suit your needs
+const std::string IPADDRESS = "192.168.0.100"; //change to suit your needs
 
 std::string msgSend;
 
@@ -72,7 +72,7 @@ void GetInput(void)
 
 int main(int argc, char* argv[])
 {
-	sf::Thread* thread = 0;
+	sf::Thread* thread = nullptr;
 		
 	char who;
 	std::cout << "Do you want to be a server (s) or a client (c) ? ";
