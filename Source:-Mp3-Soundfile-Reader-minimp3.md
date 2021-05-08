@@ -3,6 +3,8 @@ Using [minimp3](https://github.com/lieff/minimp3) and based on the [example impl
 > Minimalistic, single-header library for decoding MP3. minimp3 is designed to be small, fast (with SSE and NEON support), and accurate (ISO conformant).
 > Licensed under [CC0](https://github.com/lieff/minimp3/blob/master/LICENSE)
 
+**Note:** [There might be](https://github.com/SFML/SFML/issues/1232#issuecomment-641633168) some issue if your MP3 contains APEv2 tags
+
 Download the [minimp3_ex.h](https://github.com/lieff/minimp3/blob/master/minimp3_ex.h) and [minimp3.h](https://github.com/lieff/minimp3/blob/master/minimp3.h) and copy them next to follow source and/or adjust the include path.
 
 ## SoundFileReaderMp3.hpp
