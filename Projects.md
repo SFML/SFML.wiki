@@ -67,6 +67,7 @@ Welcome to the section dedicated to projects using/for SFML.
 
 * [C++] [Andropple](https://github.com/shaswata56/Andropple): A basic SFML and C++ game, where droid bot eats apple ;) (by [shaswata56](https://github.com/shaswata56))
 * [C++] [Cendric - an RPG platformer](http://cendric.ch/) ([GitHub](https://github.com/Tizian/Cendric2)): A platformer with RPG elements. Features: Lighting, Particles, Water-Simulation; Dynamic levels and spells.
+* [C++] [Cornavirus - Nano Force](https://store.steampowered.com/app/1341980/Coronavirus__Nano_Force/)] ([Github](https://github.com/ProfPorkins/Coronavirus-NanoForce)) A simple arcade shooter, a variation on Asteroids, themed around the Coronavirus pandemic.  Source code along with architectural and implementation documentation.
 * [C++] [Cosmoscroll](https://github.com/abodelot/cosmoscroll): Space-based shoot'em up game. Inspired by games such as R-Type and Gradius, it features side-scrolling, retro-looking graphics and chiptune music.
 * [C++] [CubePuzzle](https://github.com/Dandarawy/OpenGLPuzzleGame): A simple 3d puzzle game, the source code and commits are organized to teach how to use SFML and OpenGL to create 3d games.
 * [C++] [EmptyEpsilon - a cooperative multiplayer spaceship bridge simulator](http://emptyepsilon.org) ([GitHub](https://github.com/daid/EmptyEpsilon)): 1-6 players work together on the bridge stations (helms, weapons, engineering, science, relay, captain) of a spaceship. Multi-ship play, internet, scriptable scenarios, Lua scripting, HTTP API, multiple 3D viewscreens, Game Master mode.
