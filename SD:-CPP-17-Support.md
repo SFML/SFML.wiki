@@ -51,11 +51,12 @@ Many years ago, the original proposal focused on supporting C++11 and maybe C++1
 
 **Cons**
 
-- Surveys from last year (2019) [[1]](https://www.jetbrains.com/lp/devecosystem-2019/cpp/)[[2]](https://usingstdcpp.org/2019/05/12/report-from-using-stdcpp-2019/) only show a C++17 adoption of 10-30%
+- Surveys from 2019 [[1]](https://www.jetbrains.com/lp/devecosystem-2019/cpp/)[[2]](https://usingstdcpp.org/2019/05/12/report-from-using-stdcpp-2019/) only show a C++17 adoption of 10-30%
 - Some platforms may not be supported anymore
 
 **Pros**
 
+- Survey from 2021 [[1]](https://www.jetbrains.com/lp/devecosystem-2021/cpp/) shows a majority adoption (42-49%) of C++17 (60-75% for C++17 and C++20)
 - By the time SFML 3 is released, the C++11 and C++14 will already feel very dated
 - The C++17 standard brings lot more options to *modernize* the API
 - Android and iOS already support C++17
