@@ -14,6 +14,13 @@ Since it is a feature that is being requested every now and then, and the integr
 
 ## Target Situation
 
+### Rationale
+
+*Why do we need this?*
+*What are the advantages?*
+*What are limitations does this introduce?*
+*Does this align with the principles of SFML?*
+
 ### OS APIs
 
 #### Windows
