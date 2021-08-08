@@ -21,11 +21,12 @@
 - [Main development branch & PR](https://github.com/SFML/SFML/pull/1235)
 - [Test Example](https://github.com/eXpl0it3r/SFML-Input)
 - [Microsoft Specification](https://download.microsoft.com/download/1/6/1/161ba512-40e2-4cc9-843a-923143f3456c/scancode.doc)
+- (Scan Code Demystified](http://www.quadibloc.com/comp/scan.htm)
 - Scan Code References
   - Enums
     - [SDL](https://github.com/SDL-mirror/SDL/blob/master/include/SDL_scancode.h)
     - [LAF](https://github.com/aseprite/laf/blob/master/os/keys.h)
-    - [GLFW]()
+    - [Godot](https://github.com/godotengine/godot/blob/master/platform/windows/key_mapping_windows.cpp#L239)
   - X11
     - [SDL](https://github.com/SDL-mirror/SDL/blob/master/src/video/x11/SDL_x11keyboard.c#L41)
     - [LAF](https://github.com/aseprite/laf/blob/master/os/x11/keys.cpp)
