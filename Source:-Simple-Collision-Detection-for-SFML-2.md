@@ -16,7 +16,7 @@ To use this code save the following two files and include them into your current
 ```cpp
 /* 
  * File:   collision.h
- * Authors: Nick Koirala (original version), ahnonay (SFML2 compatibility)
+ * Authors: Nick Koirala (original version), ahnonay (SFML2 compatibility), switchboy (single pixel test)
  *
  * Collision Detection and handling class
  * For SFML2.
@@ -66,6 +66,18 @@ namespace Collision {
 	/// You can avoid this by using the "CreateTextureAndBitmask" function
 	//////
 	bool PixelPerfectTest(const sf::Sprite& Object1 ,const sf::Sprite& Object2, sf::Uint8 AlphaLimit = 0);
+
+	///////
+	/// Test if a single pixel collides By testing the alpha value at the given location.
+	/// Supports scaling and rotation
+	/// AlphaLimit: The threshold at which a pixel becomes "solid". If AlphaLimit is 127, a pixel with
+	/// alpha value 128 will cause a collision and a pixel with alpha value 126 will not.
+	/// 
+	/// This functions creates bitmasks of the textures of the sprite by
+	/// downloading the textures from the graphics card to memory -> SLOW!
+	/// You can avoid this by using the "CreateTextureAndBitmask" function
+	//////
+	bool singlePixelTest(const sf::Sprite& Object1, sf::Vector2f& mousePosition, sf::Uint8 AlphaLimit);
 
 	//////
 	/// Replaces Texture::loadFromFile
@@ -154,6 +166,22 @@ namespace Collision
 	};
 	
 	BitmaskManager Bitmasks;
+
+	bool singlePixelTest(const sf::Sprite& Object1, sf::Vector2f& mousePosition, sf::Uint8 AlphaLimit) {
+		if (Object1.getGlobalBounds().contains(mousePosition.x, mousePosition.y)) {
+			sf::IntRect O1SubRect = Object1.getTextureRect();
+			sf::Uint8* mask1 = Bitmasks.GetMask(Object1.getTexture());
+
+			sf::Vector2f o1v = Object1.getInverseTransform().transformPoint(mousePosition.x, mousePosition.y);
+			// Make sure pixels fall within the sprite's subrect
+			if (o1v.x > 0 && o1v.y > 0 && o1v.x < O1SubRect.width && o1v.y < O1SubRect.height) {
+				if (Bitmasks.GetPixel(mask1, Object1.getTexture(), (int)(o1v.x) + O1SubRect.left, (int)(o1v.y) + O1SubRect.top) > AlphaLimit) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
  
 	bool PixelPerfectTest(const sf::Sprite& Object1, const sf::Sprite& Object2, sf::Uint8 AlphaLimit) {
 		sf::FloatRect Intersection; 
