@@ -191,7 +191,7 @@
 - `static bool sf::Keyboard::isKeyPressed(sf::Keyboard::Key))`
 - ✨ `static bool sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode))`
 - ✨ `static sf::Keyboard::Key localize(sf::Keyboard::Scancode code)`
-- ✨ `static sf::Keyboard::Scancode unlocalize(sf::Keyboard::Key key)`
+- ✨ `static sf::Keyboard::Scancode delocalize(sf::Keyboard::Key key)`
 - ✨ `static sf::String getDescription(sf::Keyboard::Scancode code)`
 - `sf::Event::KeyEvent`
     - `sf::Keyboard::Key code`
