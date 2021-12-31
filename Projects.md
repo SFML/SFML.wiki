@@ -57,6 +57,7 @@ Welcome to the section dedicated to projects using/for SFML.
 * [C++] [Hope](http://hope.glusoft.com/): point and click adventure game. 
 * [C++] [Kronos](http://www.indiedb.com/games/kronos): An Action-RPG game with lots of combats, customization and puzzle interaction. With 30+ map areas, 50+ enemies and bosses, and tons of items to customize your play style.
 * [C++] [Moonman](http://moonman.io): A procedural adventure game
+* [C++] [The Away Team](http://awayteam.space): A interactive sci-fi adventure novel
 * [C++] [Pioneers](http://www.pioneersgame.com/): A turn-based exploration/adventure RPG.
 * [C++] [PixZen](http://www.indiedb.com/games/pixzen): Simple 2D platform game with unique story.
 * [C++] [Remnants of Naezith](https://store.steampowered.com/app/590590): A fast-paced grappling hook platformer
