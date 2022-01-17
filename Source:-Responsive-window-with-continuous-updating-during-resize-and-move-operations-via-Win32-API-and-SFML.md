@@ -29,7 +29,7 @@ inline namespace Globals
     static HWND     g_hMainWnd = 0;
     static HWND     g_hContentWnd = 0;
     static DWORD    g_idMainThread = 0;
-    static DWORD    g_idContentThread = 0;
+    static DWORD    g_idDrawThread = 0;
 }
 
 inline namespace Windows
@@ -182,7 +182,7 @@ namespace Windows
 
     void ContentDraw(sf::RenderWindow& window)
     {
-        g_idContentThread = GetCurrentThreadId();
+        g_idDrawThread = GetCurrentThreadId();
 
         window.setActive(true);
 
@@ -228,7 +228,7 @@ namespace Windows
             timePrev = timeNow;
         }
 
-        g_idContentThread = 0;
+        g_idDrawThread = 0;
     }
 
     namespace Handlers
