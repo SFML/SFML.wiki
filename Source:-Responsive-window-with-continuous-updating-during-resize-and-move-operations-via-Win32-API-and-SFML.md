@@ -350,10 +350,14 @@ Let's get to business. Here is a code example that slightly bigger than a minima
 Feel free to copy it and use instead of standard one from tutorials.
 
 # Details
-So how it works? Here, as you can see, one main application window with typical style and one child window (placed inside of the parent). Speaking grossly, child window is just all free space inside the main window. Its size can be less or more, but for this the example it will be exactly the same size as client area. Every time when main window size changes we immediately change 'Content' window size respectively.  
-Child 'Content' window is passed to sf::RenderWindow object right after creation. Now SFML is responsible for drawing inside of it and can recieve messages from OS **before** they come to our callback function 'ContentEventProcessor', which is not necessary here because all messages would be processed by SFML earlier (but we can't create a window without such callback so just ignore it and let's keep going).  
-For both of the windows we have a thread to process messages incoming from OS ('WinMain' thread and manually created 'contentWndThread'). They process messages queues for each thread and for window inside of it (notice that messages not belong to any window if sent for thread).  
-The third thread 'drawingThread' doesn't need to process messages because it gets them from SFML (who had already saved them inside of sf::RenderWindow object in 'contentWndThread' thread). Thus we can place all the program logic in one place (function 'ContentDraw' in example).  
+So how it works? Here, as you can see, one main application window with typical style and one child window (placed inside of the parent). Speaking grossly, child window is just all free space inside the main window. Its size can be less or more, but for this the example it will be exactly the same size as client area. Every time when main window size changes we immediately change 'Content' window size respectively.
+
+Child 'Content' window is passed to sf::RenderWindow object right after creation. Now SFML is responsible for drawing inside of it and can recieve messages from OS **before** they come to our callback function 'ContentEventProcessor', which is not necessary here because all messages would be processed by SFML earlier (but we can't create a window without such callback so just ignore it and let's keep going).
+
+For both of the windows we have a thread to process messages incoming from OS ('WinMain' thread and manually created 'contentWndThread'). They process messages queues for each thread and for window inside of it (notice that messages not belong to any window if sent for thread).
+
+The third thread 'drawingThread' doesn't need to process messages because it gets them from SFML (who had already saved them inside of sf::RenderWindow object in 'contentWndThread' thread). Thus we can place all the program logic in one place (function 'ContentDraw' in example).
+
 Here is no threads synchronization provided for polling/pushing events to SFML operations, but it's not necessary in simplest case.  
 
 # Afterword
