@@ -1,4 +1,7 @@
-`#include <SFML/Graphics.hpp>
+# Effekseer implementation example with SFML
+
+```
+#include <SFML/Graphics.hpp>
 #include <SFML/OpenGL.hpp>
 #include <Effekseer.h>
 #include <EffekseerRendererGL.h>
@@ -134,4 +137,5 @@ void sf_clear()
 
 	// glClear
 	window->clear();
-}`
+}
+```
