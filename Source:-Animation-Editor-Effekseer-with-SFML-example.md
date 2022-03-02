@@ -41,7 +41,7 @@ void sfml_start()
 {
 	sf::VideoMode desktop = sf::VideoMode::getDesktopMode();
 
-	window = new sf::RenderWindow(sf::VideoMode(800, 600, desktop.bitsPerPixel), sf::String("OpenGL"), windowStyle, sf::ContextSettings(24, 8, 4, 0, 0));
+	window = new sf::RenderWindow(sf::VideoMode(800, 600, desktop.bitsPerPixel), sf::String("OpenGL"),  sf::Style::Default, sf::ContextSettings(24, 8, 4, 0, 0));
 
 	window->setFramerateLimit(0);
 }
