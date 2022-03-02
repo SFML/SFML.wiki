@@ -1,6 +1,8 @@
 # Effekseer implementation example with SFML
 
-```
+See the official website of Effekseer: https://effekseer.github.io/en/
+
+```cpp
 #include <SFML/Graphics.hpp>
 #include <SFML/OpenGL.hpp>
 #include <Effekseer.h>
