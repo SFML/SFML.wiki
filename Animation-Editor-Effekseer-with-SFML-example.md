@@ -30,8 +30,8 @@ void main_loop()
 
 	while (true)
 	{
-		sf_clear()
-		sf_display()
+	    sf_clear()
+	    sf_display()
 	}
 }
 
@@ -97,11 +97,11 @@ void sf_display()
 	effekseer_renderer->BeginRendering();
 
 	// Render effects
-    // エフェクトの描画を行う。
+        // エフェクトの描画を行う。
 	effekseer_manager->Draw();
 
 	// Finish to rendering effects
-    // エフェクトの描画終了処理を行う。
+        // エフェクトの描画終了処理を行う。
 	effekseer_renderer->EndRendering();
 
 	// Swap
@@ -125,11 +125,11 @@ void sf_clear()
 	}
 
 	// Move the effect
-    // エフェクトの移動
+        // エフェクトの移動
 	effekseer_manager->AddLocation(effekseer_handle, ::Effekseer::Vector3D(0.2f, 0.0f, 0.0f));
 
 	// Update the manager
-    // マネージャーの更新
+        // マネージャーの更新
 	effekseer_manager->Update();
 
 	// Control effect loop
