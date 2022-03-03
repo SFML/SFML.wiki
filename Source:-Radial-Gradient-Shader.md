@@ -42,7 +42,7 @@ Be aware that if you use a custom vertex shader, gl_Color will need to be passed
 
 ## Parameters
 The shader takes five parameters:
-* **color** (sf::Color)  
+* **color** (sf::Glsl::Vec4)  
 the inner colour of the gradient
 * **center** (sf::Vector2f)  
 the position of the centre of the gradient
@@ -69,11 +69,11 @@ which will display a (white) circle in the centre of the window with a diameter 
 We can use:
 ```c++
 shader.loadFromMemory(VertexShader, RadialGradient);
-shader.setParameter("color", sf::Color::Blue);
-shader.setParameter("center", circle.getPosition());
-shader.setParameter("radius", circle.getRadius());
-shader.setParameter("expand", 0.f);
-shader.setParameter("windowHeight", static_cast<float>(window.getSize().y)); // this must be set, but only needs to be set once (or whenever the size of the window changes)
+shader.setUniform("color", sf::Glsl::Vec4(0.f, 0.f, 1.f, 1.f)); // Blue color hex, normalized ([0 .. 255] to [0 .. 1])
+shader.setUniform("center", circle.getPosition());
+shader.setUniform("radius", circle.getRadius());
+shader.setUniform("expand", 0.f);
+shader.setUniform("windowHeight", static_cast<float>(window.getSize().y)); // this must be set, but only needs to be set once (or whenever the size of the window changes)
 ```
 which loads the shader and tells it where the gradient should be.
 In this case, the radial gradient is the size of the circle and starts from the centre of it.
@@ -150,7 +150,7 @@ int main()
 	rectangle.setPosition(sf::Vector2f(window.getSize()) / 4.f);
 
 	shader.loadFromMemory(VertexShader, RadialGradient);
-	shader.setParameter("windowHeight", static_cast<float>(window.getSize().y)); // this must be set, but only needs to be set once (or whenever the size of the window changes)
+	shader.setUniform("windowHeight", static_cast<float>(window.getSize().y)); // this must be set, but only needs to be set once (or whenever the size of the window changes)
 
 	while (window.isOpen())
 	{
@@ -162,15 +162,15 @@ int main()
 		}
 
 		window.clear();
-		shader.setParameter("color", sf::Color::Red);
-		shader.setParameter("center", rectangle.getPosition() + sf::Vector2f(100.f, 100.f));
-		shader.setParameter("radius", 200.f);
-		shader.setParameter("expand", 0.25f);
+		shader.setUniform("color", sf::Glsl::Vec4(1.f, 0.f, 0.f, 1.f)); // Red color hex, normalized ([0 .. 255] to [0 .. 1])
+		shader.setUniform("center", rectangle.getPosition() + sf::Vector2f(100.f, 100.f));
+		shader.setUniform("radius", 200.f);
+		shader.setUniform("expand", 0.25f);
 		window.draw(rectangle, &shader);
-		shader.setParameter("color", sf::Color::Blue);
-		shader.setParameter("center", circle.getPosition());
-		shader.setParameter("radius", circle.getRadius());
-		shader.setParameter("expand", 0.f);
+		shader.setUniform("color", sf::Glsl::Vec4(0.f, 0.f, 1.f, 1.f)); // Blue color hex, normalized ([0 .. 255] to [0 .. 1])
+		shader.setUniform("center", circle.getPosition());
+		shader.setUniform("radius", circle.getRadius());
+		shader.setUniform("expand", 0.f);
 		window.draw(circle, &shader);
 		window.display();
 	}
