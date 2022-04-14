@@ -2,14 +2,15 @@
 ## Overview
 This is an adaptation of the [[Simple Collision Detection|Source:-Simple-Collision-Detection]] code that was written for SFML 1. Now it works with SFML 2. Changes include:
 
-* The alpha values of a texture are now stored in a bitmask, since SFML no longer uses sf::Images for rendering. Creating this bitmask for an already existing texture takes time (because of a call to sf::Texture::copyToImage) so use Collision::CreateTextureAndBitmask to load an image file into a texture and create the bitmask at the same time.
-* The helper functions of the original version are omitted. sf::Sprite::getGlobalBounds now does what Collision::GetAABB did before.
-* sf::Sprite no longer returns its size so a couple of extra calculations are needed to take scaling into account.
-* The BoundingBoxTest was rewritten completely. It now uses the Separating Axis Theorem.
+* Refactored code to C++17 (`std::vector`, `std::array`, `uint32_t`, etc.), introduced [AAA style](https://herbsutter.com/2013/08/12/gotw-94-solution-aaa-style-almost-always-auto/), replaced pointers with references, and fixed naming inconsistencies.
+* The alpha values of a texture are now stored in a bitmask, since SFML no longer uses `sf::Image`s for rendering. Creating this bitmask for an already existing texture takes time (because of a call to `sf::Texture::copyToImage`) so use `Collision::CreateTextureAndBitmask` to load an image file into a texture and create the bitmask at the same time.
+* The helper functions of the original version are omitted. `sf::Sprite::getGlobalBounds` now does what `Collision::GetAABB` did before.
+* `sf::Sprite` no longer returns its size so a couple of extra calculations are needed to take scaling into account.
+* The `BoundingBoxTest` was rewritten completely. It now uses the [Separating Axis Theorem](https://en.wikipedia.org/wiki/Hyperplane_separation_theorem).
 
 ## Code
 
-To use this code save the following two files and include them into your current SFML project
+To use this code save the following two files and include them in your current SFML project
 
 ### Collision.h
 
@@ -17,6 +18,7 @@ To use this code save the following two files and include them into your current
 /* 
  * File:   collision.h
  * Authors: Nick Koirala (original version), ahnonay (SFML2 compatibility), switchboy (single pixel test)
+ *          Paweł Syska (C++17 refactor + naming convention)
  *
  * Collision Detection and handling class
  * For SFML2.
@@ -58,48 +60,48 @@ namespace Collision {
 	//////
 	/// Test for a collision between two sprites by comparing the alpha values of overlapping pixels
 	/// Supports scaling and rotation
-	/// AlphaLimit: The threshold at which a pixel becomes "solid". If AlphaLimit is 127, a pixel with
+	/// alphaLimit: The threshold at which a pixel becomes "solid". If alphaLimit is 127, a pixel with
 	/// alpha value 128 will cause a collision and a pixel with alpha value 126 will not.
 	/// 
 	/// This functions creates bitmasks of the textures of the two sprites by
 	/// downloading the textures from the graphics card to memory -> SLOW!
-	/// You can avoid this by using the "CreateTextureAndBitmask" function
+	/// You can avoid this by using the "createTextureAndBitmask" function
 	//////
-	bool PixelPerfectTest(const sf::Sprite& Object1 ,const sf::Sprite& Object2, sf::Uint8 AlphaLimit = 0);
+	bool pixelPerfectTest(const sf::Sprite& sprite1, const sf::Sprite& sprite2, sf::Uint8 alphaLimit = 0);
 
 	///////
 	/// Test if a single pixel collides By testing the alpha value at the given location.
 	/// Supports scaling and rotation
-	/// AlphaLimit: The threshold at which a pixel becomes "solid". If AlphaLimit is 127, a pixel with
+	/// alphaLimit: The threshold at which a pixel becomes "solid". If alphaLimit is 127, a pixel with
 	/// alpha value 128 will cause a collision and a pixel with alpha value 126 will not.
 	/// 
 	/// This functions creates bitmasks of the textures of the sprite by
 	/// downloading the textures from the graphics card to memory -> SLOW!
-	/// You can avoid this by using the "CreateTextureAndBitmask" function
+	/// You can avoid this by using the "createTextureAndBitmask" function
 	//////
-	bool singlePixelTest(const sf::Sprite& Object1, sf::Vector2f& mousePosition, sf::Uint8 AlphaLimit);
+	bool singlePixelTest(const sf::Sprite& sprite, sf::Vector2f& mousePosition, sf::Uint8 alphaLimit);
 
 	//////
 	/// Replaces Texture::loadFromFile
-	/// Load an imagefile into the given texture and create a bitmask for it
-	/// This is much faster than creating the bitmask for a texture on the first run of "PixelPerfectTest"
+	/// Load an image file into the given texture and create a bitmask for it
+	/// This is much faster than creating the bitmask for a texture on the first run of "pixelPerfectTest"
 	/// 
 	/// The function returns false if the file could not be opened for some reason
 	//////
-	bool CreateTextureAndBitmask(sf::Texture &LoadInto, const std::string& Filename);
+	bool createTextureAndBitmask(sf::Texture &loadInto, const std::string& filename);
  
 	//////
-	/// Test for collision using circle collision dection
+	/// Test for collision using circle collision detection
 	/// Radius is averaged from the dimensions of the sprite so
 	/// roughly circular objects will be much more accurate
 	//////
-	bool CircleTest(const sf::Sprite& Object1, const sf::Sprite& Object2);
+	bool circleTest(const sf::Sprite& sprite1, const sf::Sprite& sprite2);
  
 	//////
 	/// Test for bounding box collision using the Separating Axis Theorem
 	/// Supports scaling and rotation
 	//////
-	bool BoundingBoxTest(const sf::Sprite& Object1, const sf::Sprite& Object2);
+	bool boundingBoxTest(const sf::Sprite& sprite1, const sf::Sprite& sprite2);
 }
 
 #endif	/* COLLISION_H */
@@ -110,205 +112,201 @@ namespace Collision {
 ```cpp
 /* 
  * File:   collision.cpp
- * Author: Nick (original version), ahnonay (SFML2 compatibility)
+ * Author: Nick (original version), ahnonay (SFML2 compatibility), Paweł Syska (C++17 refactor + naming convention)
  */
 #include <SFML/Graphics.hpp>
 #include <map>
+#include <vector>
+#include <array>
 #include "Collision.h"
 
 namespace Collision
 {
-	class BitmaskManager
+    using TextureMask = std::vector<sf::Uint8>;
+
+    static sf::Uint8 getPixel (const TextureMask& mask, const sf::Texture& tex, uint32_t x, uint32_t y) {
+		if (x > tex.getSize().x || y > tex.getSize().y)
+			return 0;
+
+		return mask[ x + y * tex.getSize().x ];
+	}
+
+	class BitmaskRegistry
 	{
 	public:
-		~BitmaskManager() {
-			std::map<const sf::Texture*, sf::Uint8*>::const_iterator end = Bitmasks.end();
-			for (std::map<const sf::Texture*, sf::Uint8*>::const_iterator iter = Bitmasks.begin(); iter!=end; iter++)
-				delete [] iter->second;
-		}
 
-		sf::Uint8 GetPixel (const sf::Uint8* mask, const sf::Texture* tex, unsigned int x, unsigned int y) {
-			if (x>tex->getSize().x||y>tex->getSize().y)
-				return 0;
-
-			return mask[x+y*tex->getSize().x];
-		}
-
-		sf::Uint8* GetMask (const sf::Texture* tex) {
-			sf::Uint8* mask;
-			std::map<const sf::Texture*, sf::Uint8*>::iterator pair = Bitmasks.find(tex);
-			if (pair==Bitmasks.end())
+		auto& get (const sf::Texture& tex) {
+			auto pair = bitmasks.find(&tex);
+			if (pair == bitmasks.end())
 			{
-				sf::Image img = tex->copyToImage();
-				mask = CreateMask (tex, img);
+				return create (tex, tex.copyToImage());
 			}
-			else
-				mask = pair->second;
-
-			return mask;
+			
+			return pair->second;
 		}
 
-		sf::Uint8* CreateMask (const sf::Texture* tex, const sf::Image& img) {
-			sf::Uint8* mask = new sf::Uint8[tex->getSize().y*tex->getSize().x];
+		auto& create (const sf::Texture& tex, const sf::Image& img) {
+			auto mask = TextureMask( tex.getSize().y * tex.getSize().x );
 
-			for (unsigned int y = 0; y<tex->getSize().y; y++)
+			for (uint32_t y = 0; y < tex.getSize().y; ++y)
 			{
-				for (unsigned int x = 0; x<tex->getSize().x; x++)
-					mask[x+y*tex->getSize().x] = img.getPixel(x,y).a;
+				for (uint32_t x = 0; x < tex.getSize().x; ++x)
+					mask[ x + y * tex.getSize().x ] = img.getPixel(x,y).a;
 			}
 
-			Bitmasks.insert(std::pair<const sf::Texture*, sf::Uint8*>(tex,mask));
-
-			return mask;
+            // store and return ref to the mask
+			return (bitmasks[&tex] = std::move(mask));
 		}
 	private:
-		std::map<const sf::Texture*, sf::Uint8*> Bitmasks;
+		std::map<const sf::Texture*, TextureMask> bitmasks;
 	};
 	
-	BitmaskManager Bitmasks;
+    // Gets global instance of BitmaskRegistry.
+    // "static" to make sure this function doesn't leak to another source file
+	static BitmaskRegistry& bitmasks() {
+        static BitmaskRegistry& instance;
+        return instance;
+    }
 
-	bool singlePixelTest(const sf::Sprite& Object1, sf::Vector2f& mousePosition, sf::Uint8 AlphaLimit) {
-		if (Object1.getGlobalBounds().contains(mousePosition.x, mousePosition.y)) {
-			sf::IntRect O1SubRect = Object1.getTextureRect();
-			sf::Uint8* mask1 = Bitmasks.GetMask(Object1.getTexture());
+	bool singlePixelTest(const sf::Sprite& sprite, sf::Vector2f& mousePosition, sf::Uint8 alphaLimit) {
+		if (!sprite.getGlobalBounds().contains(mousePosition.x, mousePosition.y))
+            return false;
+    
+		auto subRect = sprite.getTextureRect();
+		auto& mask = bitmasks().get(*sprite.getTexture());
 
-			sf::Vector2f o1v = Object1.getInverseTransform().transformPoint(mousePosition.x, mousePosition.y);
-			// Make sure pixels fall within the sprite's subrect
-			if (o1v.x > 0 && o1v.y > 0 && o1v.x < O1SubRect.width && o1v.y < O1SubRect.height) {
-				if (Bitmasks.GetPixel(mask1, Object1.getTexture(), (int)(o1v.x) + O1SubRect.left, (int)(o1v.y) + O1SubRect.top) > AlphaLimit) {
-					return true;
+		auto sv = sprite.getInverseTransform().transformPoint(mousePosition.x, mousePosition.y);
+		// Make sure pixels fall within the sprite's subrect
+		if (sv.x > 0 && sv.y > 0 && sv.x < subRect.width && sv.y < subrect.height) {
+			return getPixel(mask, *sprite.getTexture(), static_cast<int>(sv.x) + subRect.left, static_cast<int>(sv.y) + subRect.top) > alphaLimit;
+		}
+		return false;
+	}
+ 
+	bool pixelPerfectTest(const sf::Sprite& sprite1, const sf::Sprite& sprite2, sf::Uint8 alphaLimit) {
+		sf::FloatRect intersection; 
+		if (!sprite1.getGlobalBounds().intersects(sprite2.getGlobalBounds(), intersection))
+            return false;
+
+		auto s1SubRect = sprite1.getTextureRect();
+		auto s2SubRect = sprite2.getTextureRect();
+
+		auto& mask1 = bitmasks().get(*sprite1.getTexture());
+		auto& mask2 = bitmasks().get(*sprite2.getTexture());
+
+		// Loop through our pixels
+		for (auto i = intersection.left; i < intersection.left + intersection.width; ++i) {
+			for (auto j = intersection.top; j < intersection.top + intersection.height; ++j) {
+ 
+				auto s1v = sprite1.getInverseTransform().transformPoint(i, j);
+				auto s2v = sprite2.getInverseTransform().transformPoint(i, j);
+ 
+				// Make sure pixels fall within the sprite's subrect
+				if (s1v.x > 0 && s1v.y > 0 && s2v.x > 0 && s2v.y > 0 &&
+					s1v.x < s1SubRect.width && s1v.y < s1SubRect.height &&
+					s2v.x < s2SubRect.width && s2v.y < s2SubRect.height) {
+
+						if (getPixel(mask1, *sprite1.getTexture(), (int)(s1v.x)+s1SubRect.left, (int)(s1v.y)+s1SubRect.top) > alphaLimit &&
+							getPixel(mask2, *sprite2.getTexture(), (int)(s2v.x)+s2SubRect.left, (int)(s2v.y)+s2SubRect.top) > alphaLimit)
+							return true;
+
 				}
 			}
 		}
 		return false;
 	}
- 
-	bool PixelPerfectTest(const sf::Sprite& Object1, const sf::Sprite& Object2, sf::Uint8 AlphaLimit) {
-		sf::FloatRect Intersection; 
-		if (Object1.getGlobalBounds().intersects(Object2.getGlobalBounds(), Intersection)) {
-			sf::IntRect O1SubRect = Object1.getTextureRect();
-			sf::IntRect O2SubRect = Object2.getTextureRect();
 
-			sf::Uint8* mask1 = Bitmasks.GetMask(Object1.getTexture());
-			sf::Uint8* mask2 = Bitmasks.GetMask(Object2.getTexture());
-
-			// Loop through our pixels
-			for (int i = Intersection.left; i < Intersection.left+Intersection.width; i++) {
-				for (int j = Intersection.top; j < Intersection.top+Intersection.height; j++) {
- 
-					sf::Vector2f o1v = Object1.getInverseTransform().transformPoint(i, j);
-					sf::Vector2f o2v = Object2.getInverseTransform().transformPoint(i, j);
- 
-					// Make sure pixels fall within the sprite's subrect
-					if (o1v.x > 0 && o1v.y > 0 && o2v.x > 0 && o2v.y > 0 &&
-						o1v.x < O1SubRect.width && o1v.y < O1SubRect.height &&
-						o2v.x < O2SubRect.width && o2v.y < O2SubRect.height) {
-
-							if (Bitmasks.GetPixel(mask1, Object1.getTexture(), (int)(o1v.x)+O1SubRect.left, (int)(o1v.y)+O1SubRect.top) > AlphaLimit &&
-								Bitmasks.GetPixel(mask2, Object2.getTexture(), (int)(o2v.x)+O2SubRect.left, (int)(o2v.y)+O2SubRect.top) > AlphaLimit)
-								return true;
-
-					}
-				}
-			}
-		}
-		return false;
-	}
-
-	bool CreateTextureAndBitmask(sf::Texture &LoadInto, const std::string& Filename)
+	bool createTextureAndBitmask(sf::Texture &loadInto, const std::string& filename)
 	{
-		sf::Image img;
-		if (!img.loadFromFile(Filename))
+		auto img = sf::Image();
+		if (!img.loadFromFile(filename))
 			return false;
-		if (!LoadInto.loadFromImage(img))
+		if (!loadInto.loadFromImage(img))
 			return false;
 
-		Bitmasks.CreateMask(&LoadInto, img);
+		bitmasks.create(loadInto, img);
 		return true;
 	}
 
-	sf::Vector2f GetSpriteCenter (const sf::Sprite& Object)
+	sf::Vector2f getSpriteCenter (const sf::Sprite& sprite)
 	{
-		sf::FloatRect AABB = Object.getGlobalBounds();
-		return sf::Vector2f (AABB.left+AABB.width/2.f, AABB.top+AABB.height/2.f);
+		auto AABB = sprite.getGlobalBounds();
+		return sf::Vector2f (AABB.left + AABB.width / 2.f, AABB.top + AABB.height / 2.f);
 	}
 
-	sf::Vector2f GetSpriteSize (const sf::Sprite& Object)
+	sf::Vector2f getSpriteSize (const sf::Sprite& sprite)
 	{
-		sf::IntRect OriginalSize = Object.getTextureRect();
-		sf::Vector2f Scale = Object.getScale();
-		return sf::Vector2f (OriginalSize.width*Scale.x, OriginalSize.height*Scale.y);
+		auto originalSize = sprite.getTextureRect();
+		auto scale = sprite.getScale();
+		return sf::Vector2f (originalSize.width * scale.x, originalSize.height * scale.y);
 	}
 
-	bool CircleTest(const sf::Sprite& Object1, const sf::Sprite& Object2) {
-		sf::Vector2f Obj1Size = GetSpriteSize(Object1);
-		sf::Vector2f Obj2Size = GetSpriteSize(Object2);
-		float Radius1 = (Obj1Size.x + Obj1Size.y) / 4;
-		float Radius2 = (Obj2Size.x + Obj2Size.y) / 4;
+	bool circleTest(const sf::Sprite& sprite1, const sf::Sprite& sprite2) {
+		auto spr1Size = getSpriteSize(sprite1);
+		auto spr2Size = getSpriteSize(sprite2);
+		auto radius1 = (spr1Size.x + spr1Size.y) / 4.f;
+		auto radius2 = (spr2Size.x + spr2Size.y) / 4.f;
 
-		sf::Vector2f Distance = GetSpriteCenter(Object1)-GetSpriteCenter(Object2);
+		auto diff = getSpriteCenter(sprite1) - getSpriteCenter(sprite2);
 
-		return (Distance.x * Distance.x + Distance.y * Distance.y <= (Radius1 + Radius2) * (Radius1 + Radius2));
+		return (diff.x * diff.x + diff.y * diff.y <= (radius1 + radius2) * (radius1 + radius2));
 	}
 
 	class OrientedBoundingBox // Used in the BoundingBoxTest
 	{
 	public:
-		OrientedBoundingBox (const sf::Sprite& Object) // Calculate the four points of the OBB from a transformed (scaled, rotated...) sprite
+		OrientedBoundingBox (const sf::Sprite& sprite) // Calculate the four points of the OBB from a transformed (scaled, rotated...) sprite
 		{
-			sf::Transform trans = Object.getTransform();
-			sf::IntRect local = Object.getTextureRect();
-			Points[0] = trans.transformPoint(0.f, 0.f);
-			Points[1] = trans.transformPoint(local.width, 0.f);
-			Points[2] = trans.transformPoint(local.width, local.height);
-			Points[3] = trans.transformPoint(0.f, local.height);
+			auto transform = sprite.getTransform();
+			auto local = sprite.getTextureRect();
+			points[0] = transform.transformPoint(0.f, 0.f);
+			points[1] = transform.transformPoint(local.width, 0.f);
+			points[2] = transform.transformPoint(local.width, local.height);
+			points[3] = transform.transformPoint(0.f, local.height);
 		}
 
-		sf::Vector2f Points[4];
+		std::array<sf::Vector2f, 4> points;
 
-		void ProjectOntoAxis (const sf::Vector2f& Axis, float& Min, float& Max) // Project all four points of the OBB onto the given axis and return the dotproducts of the two outermost points
+        // Project all four points of the OBB onto the given axis and return the dot products of the two outermost points
+		void projectOntoAxis (const sf::Vector2f& axis, float& min, float& max)
 		{
-			Min = (Points[0].x*Axis.x+Points[0].y*Axis.y);
-			Max = Min;
-			for (int j = 1; j<4; j++)
+			min = (points[0].x * axis.x + points[0].y * axis.y);
+			max = min;
+			for (int j = 1; j < points.size(); ++j)
 			{
-				float Projection = (Points[j].x*Axis.x+Points[j].y*Axis.y);
+				auto projection = points[j].x * axis.x + points[j].y * axis.y;
 
-				if (Projection<Min)
-					Min=Projection;
-				if (Projection>Max)
-					Max=Projection;
+				if (projection < min)
+					min = projection;
+				if (projection > max)
+					max = projection;
 			}
 		}
 	};
 
-	bool BoundingBoxTest(const sf::Sprite& Object1, const sf::Sprite& Object2) {
-		OrientedBoundingBox OBB1 (Object1);
-		OrientedBoundingBox OBB2 (Object2);
+	bool boundingBoxTest(const sf::Sprite& sprite1, const sf::Sprite& sprite2) {
+		auto OBB1 = OrientedBoundingBox(sprite1);
+		auto OBB2 = OrientedBoundingBox(sprite2);
 
 		// Create the four distinct axes that are perpendicular to the edges of the two rectangles
-		sf::Vector2f Axes[4] = {
-			sf::Vector2f (OBB1.Points[1].x-OBB1.Points[0].x,
-			OBB1.Points[1].y-OBB1.Points[0].y),
-			sf::Vector2f (OBB1.Points[1].x-OBB1.Points[2].x,
-			OBB1.Points[1].y-OBB1.Points[2].y),
-			sf::Vector2f (OBB2.Points[0].x-OBB2.Points[3].x,
-			OBB2.Points[0].y-OBB2.Points[3].y),
-			sf::Vector2f (OBB2.Points[0].x-OBB2.Points[1].x,
-			OBB2.Points[0].y-OBB2.Points[1].y)
-		};
+		auto axes = std::array<sf::Vector2f, 4>({
+			{ OBB1.points[1].x - OBB1.points[0].x, OBB1.points[1].y - OBB1.points[0].y },
+			{ OBB1.points[1].x - OBB1.points[2].x, OBB1.points[1].y - OBB1.points[2].y },
+			{ OBB2.points[0].x - OBB2.points[3].x, OBB2.points[0].y - OBB2.points[3].y },
+			{ OBB2.points[0].x - OBB2.points[1].x, OBB2.points[0].y - OBB2.points[1].y }
+		});
 
-		for (int i = 0; i<4; i++) // For each axis...
+		for (auto& axis : axes)
 		{
-			float MinOBB1, MaxOBB1, MinOBB2, MaxOBB2;
+			float minOBB1, maxOBB1, minOBB2, maxOBB2;
 
-			// ... project the points of both OBBs onto the axis ...
-			OBB1.ProjectOntoAxis(Axes[i], MinOBB1, MaxOBB1);
-			OBB2.ProjectOntoAxis(Axes[i], MinOBB2, MaxOBB2);
+			// Project the points of both OBBs onto the axis ...
+			OBB1.projectOntoAxis(axis, minOBB1, maxOBB1);
+			OBB2.projectOntoAxis(axis, minOBB2, maxOBB2);
 
 			// ... and check whether the outermost projected points of both OBBs overlap.
 			// If this is not the case, the Separating Axis Theorem states that there can be no collision between the rectangles
-			if (!((MinOBB2<=MaxOBB1)&&(MaxOBB2>=MinOBB1)))
+			if (!((minOBB2 <= maxOBB1) && (maxOBB2 >= minOBB1)))
 				return false;
 		}
 		return true;
