@@ -224,7 +224,7 @@ namespace Collision
 		if (!loadInto.loadFromImage(img))
 			return false;
 
-		bitmasks.create(loadInto, img);
+		bitmasks().create(loadInto, img);
 		return true;
 	}
 
