@@ -162,7 +162,7 @@ namespace Collision
 	};
 	
     // Gets global instance of BitmaskRegistry.
-    // "static" to make sure this function doesn't leak to another source file
+    // "static" to make sure this function doesn't leak to other source file
 	static BitmaskRegistry& bitmasks() {
         static BitmaskRegistry& instance;
         return instance;
@@ -252,9 +252,10 @@ namespace Collision
 		return (diff.x * diff.x + diff.y * diff.y <= (radius1 + radius2) * (radius1 + radius2));
 	}
 
-	class OrientedBoundingBox // Used in the BoundingBoxTest
+	struct OrientedBoundingBox // Used in the BoundingBoxTest
 	{
-	public:
+        std::array<sf::Vector2f, 4> points;
+
 		OrientedBoundingBox (const sf::Sprite& sprite) // Calculate the four points of the OBB from a transformed (scaled, rotated...) sprite
 		{
 			auto transform = sprite.getTransform();
@@ -264,8 +265,6 @@ namespace Collision
 			points[2] = transform.transformPoint(local.width, local.height);
 			points[3] = transform.transformPoint(0.f, local.height);
 		}
-
-		std::array<sf::Vector2f, 4> points;
 
         // Project all four points of the OBB onto the given axis and return the dot products of the two outermost points
 		void projectOntoAxis (const sf::Vector2f& axis, float& min, float& max)
