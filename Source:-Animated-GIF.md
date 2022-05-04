@@ -1,4 +1,4 @@
-A small class to display animated GIFs. This is a prove of concept; you'll probably don't just want to copy and paste the code. It makes use of [stb_image.h](https://github.com/nothings/stb), which SFML also uses to load images.
+A small class to display animated GIFs. This is a proof of concept; you'll probably don't just want to copy and paste the code. It makes use of [stb_image.h](https://github.com/nothings/stb), which SFML also uses to load images.
 
 ### AnimatedGIF.h
 ```cpp
@@ -33,6 +33,7 @@ class AnimatedGIF
 ```cpp
 #include "AnimatedGIF.h"
 
+//#define STB_IMAGE_STATIC
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_GIF
 #include <stb/stb_image.h>
@@ -43,7 +44,7 @@ AnimatedGIF::AnimatedGIF(const char* filename)
     stbi__context s;
     stbi__start_file(&s, f);
 
-    int *delays;
+    int *delays = 0;
     int z = 0, comp = 0;
 
     void *pixels = stbi__load_gif_main(&s, &delays, &size.x, &size.y, &z, &comp, STBI_rgb_alpha);
@@ -64,6 +65,9 @@ AnimatedGIF::AnimatedGIF(const char* filename)
     frameIter = frames.begin();
     
     stbi_image_free(pixels);
+    if(delays)
+        stbi_image_free(delays);
+    fclose(f);
 
     totalDelay = sf::Time::Zero;
     startTime = clock.getElapsedTime();
@@ -125,6 +129,7 @@ int main(int argc, char** argv)
         }
 
         gif.update(sprite);
+        window.clear(sf::Color::Black); // draw the background so the gif does not leave trails from previous frames
         window.draw(sprite);
         window.display();
     }
