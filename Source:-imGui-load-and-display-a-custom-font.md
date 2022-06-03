@@ -1,4 +1,4 @@
-Displaying a custom with imGui can be a bit tricky, as a texture out of raw image data needs to be created and an OpenGL handle needs to be assigned back to the ImFontAtlas.
+Displaying a custom with imGui can be a bit tricky, as a function specific for SFML needs to be called. I got a little headache figuring that out and with the help of "Big Blue Bambo" from the SFML Discord Server I got it right. Maybe it helps you out as well.
 
 So let's get into it!
 
@@ -19,23 +19,8 @@ int main()
 	//Add the fonts (remember to fill in the correct path of your font
 	ImGui::GetIO().Fonts->AddFontFromFileTTF("data/fonts/kenney space.ttf", 18);
 
-	//Here we need to copy the pixels of the ImFontAtlas to a texture and assign the handle to the ImFontAtlas
-	//--------------------------------------
-	unsigned char* pixels;
-	int width;
-	int height;
-	sf::Texture fontTexture;
-
-	ImGuiIO& io = ImGui::GetIO();
-
-	io.Fonts->Build();
-	io.Fonts->GetTexDataAsRGBA32(&pixels, &width, &height);
-
-	fontTexture.create(width, height);
-	fontTexture.update(pixels);
-
-	io.Fonts->SetTexID(reinterpret_cast<ImTextureID>(fontTexture.getNativeHandle()));
-	//--------------------------------------
+	//This function is important else the program will crash with an assertion
+	ImGui::SFML::UpdateFontTexture();
 
 	sf::Clock clock;
 	
