@@ -3,7 +3,7 @@ Displaying a custom with imGui can be a bit tricky, as there needs to be created
 So let's get into it!
 
 ```c++
-#include <SFML/Graphics.hpp>
+#include <SFML\Graphics.hpp>
 
 #include "imgui\imgui.h"
 #include "imgui\imgui-SFML.h"
