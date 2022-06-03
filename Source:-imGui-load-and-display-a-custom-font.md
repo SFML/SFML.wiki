@@ -1,4 +1,4 @@
-Displaying a custom with imGui can be a bit tricky, as there needs to be created a texture out of raw image data and an OpenGL handle needs to be assigned back to the ImFontAtlas.
+Displaying a custom with imGui can be a bit tricky, as a texture out of raw image data needs to be created and an OpenGL handle needs to be assigned back to the ImFontAtlas.
 
 So let's get into it!
 
