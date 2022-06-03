@@ -43,7 +43,7 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C++] [RichText](https://github.com/Skyrpex/RichText#readme): Class to handle rich text. (by Panithadrum)
 * [C++] [[Fader|Source:-Fader]]: Class to facilitate fading. (by cire)
 * [C#] [[GTK Integration|Source:-GTK-Integeration]]: Using a Gtk# socket to render SFML inside GTK.
-* [C++] [[imGui Loading Custom Font|Source:-imGui-load-and-display-a-custom-font]]: An example how to load and display a custom font in imGui.
+* [C++] [[ImGui Loading Custom Font|Source:-ImGui-load-and-display-a-custom-font]]: An example on how to load and display a custom font in ImGui.
 
 ## Miscellaneous
 * [C++] [[Smart Resource Manager|Source:-Smart-ResourceManager]]: Generic resource manager which keeps track of it's references. (by Groogy)
