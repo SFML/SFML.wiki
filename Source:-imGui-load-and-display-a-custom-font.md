@@ -1,4 +1,4 @@
-Displaying a custom with imGui can be a bit tricky, as a function specific for SFML needs to be called. I got a little headache figuring that out and with the help of "Big Blue Bambo" from the SFML Discord Server I got it right. Maybe it helps you out as well.
+Displaying a custom font with imGui can be a bit tricky, as a function specific for SFML needs to be called. I got a little headache figuring that out and with the help of "Big Blue Bambo" from the SFML Discord Server I got it right. Maybe it helps you out as well.
 
 So let's get into it!
 
