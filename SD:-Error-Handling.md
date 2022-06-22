@@ -1,20 +1,19 @@
-See additional discussion on the related issue: https://github.com/SFML/SFML/issues/2139
+## Links
 
----
+* [Ongoing feature discussion](https://github.com/SFML/SFML/issues/2139)
+* 2015
+  * [Promote the use of assertions](https://en.sfml-dev.org/forums/index.php?topic=19427)
+  * [Discuss logging with `sf::err()`](https://en.sfml-dev.org/forums/index.php?topic=19282)
+* 2011-2013
+  * [why SFML didn't use exceptions](https://en.sfml-dev.org/forums/index.php?topic=5228)
+  * [Exceptions in SFML 3?](https://en.sfml-dev.org/forums/index.php?topic=13240)
 
-Back in 2015, Bromeon created several forum threads around the topic of error handling/reporting:
-* [to promote the use of assertions](https://en.sfml-dev.org/forums/index.php?topic=19427)
-* [to discuss logging with `sf::err()`](https://en.sfml-dev.org/forums/index.php?topic=19282)
-
-Some discussions around the topic date back to 2011 and 2013:
-* [why SFML didn't use exceptions](https://en.sfml-dev.org/forums/index.php?topic=5228)
-* [Exceptions in SFML 3?](https://en.sfml-dev.org/forums/index.php?topic=13240)
+## Current Situation
 
 These are quite interesting, already to understand historic context and how SFML 1 and 2 evolved to be without exceptions.
+SFML 2 is currently using boolean return types and logs additional error information to `sf::err()`.
 
----
-
-# Error handling in SFML 3
+## Target Situation
 
 Now the year is 2022, a lot has changed, and at last we have the option to introduce breaking changes and redesign the API for better user friendly ness. Handling errors is an important topic, and there are different options to tackle them in SFML 3. I'll jump right into them:
 
@@ -22,7 +21,7 @@ Now the year is 2022, a lot has changed, and at last we have the option to intro
    E.g. SFML 2 `sf::Image::loadFromFile()`
    * ✔️ Simple.
    * ✔️ Easy to port to bindings.
-   * :x: Can be forgotten (`[[nodiscard]]` is needed on every single method).
+   * ❌ Can be forgotten (`[[nodiscard]]` is needed on every single method).
    * ❌ Needs separate output parameters.
    * ❌ No way to transport error messages, needs `sf::err()` side channel.
 
@@ -30,14 +29,14 @@ Now the year is 2022, a lot has changed, and at last we have the option to intro
    Basically all the disadvantages of `bool` except no need for output parameters.
    * ✔️ Simple to understand and document.
    * ✔️ Easy to port to bindings.
-   * :x: Can be forgotten (`[[nodiscard]]` is needed on every single method).
+   * ❌ Can be forgotten (`[[nodiscard]]` is needed on every single method).
    * ❌ No way to transport error messages.
 
 3. **Assertions**
    Listed for completeness, but they are not really a solution for runtime errors. But we might want to use them more often to complement other error mechanisms in the case of logic errors.
    * ✔️ Immediate breakpoint, must be fixed.
    * ✔️ No runtime overhead in release.
-   * :x: Only useful for errors that are bugs (not loading files etc).
+   * ❌ Only useful for errors that are bugs (not loading files etc).
    * ❌ Do not allow the user to be lenient about certain errors.
 
 5. **Exceptions**
