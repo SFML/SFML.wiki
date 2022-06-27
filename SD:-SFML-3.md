@@ -1,6 +1,7 @@
 ## Introduction
 This page should help aggregate some of the open work points, especially when it's easily lost in the forum or among various other issues.
 It should also aid as a guide to stay focused on prio #1 and #2 topics, instead of running after the shiny #3 features.
+Prio #3 features should essentially be considered out-of-scope until everything in #1 and #2 are tackled.
 
 ## Overview
 - [Roadmap](https://en.sfml-dev.org/forums/index.php?topic=24372.0)
