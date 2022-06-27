@@ -21,13 +21,13 @@ Prio #3 features should essentially be considered out-of-scope until everything 
 ## Open Work
 ### Priorities #1
 - Move semantics
-	- 📝 Create an overview page
+	- 📝 Create an [overview section](https://github.com/SFML/SFML/wiki/SD%3A-CPP-17-Support#move-semantics)
 	- [Audio Module](https://github.com/SFML/SFML/pull/2011) (Draft)
 	- [sf::Shader](https://github.com/SFML/SFML/pull/1676) (Outdated)
 	- [`sf::WindowBase` & `sf::Window`](https://github.com/SFML/SFML/pull/1685) (Closed)
 	- [`sf::WindowBase` & `sf::Window`](https://github.com/SFML/SFML/pull/1681) (Closed)
 - Scoped Enums
-	- 📝 Create an overview page
+	- 📝 Create an [overview section](https://github.com/SFML/SFML/wiki/SD%3A-CPP-17-Support#scoped-enumerations)
 	- [Network Module](https://github.com/SFML/SFML/pull/2131) (Ready)
 	- [`sf::PrimitiveType`](https://github.com/SFML/SFML/pull/1726) (Closed)
 - Error Handling
