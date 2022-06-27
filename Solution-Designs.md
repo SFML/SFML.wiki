@@ -2,6 +2,7 @@ Welcome to the section dedicated to Solution Designs (Blueprints) regarding the 
 
 ## General
 
+- [[SFML 3|SD:-SFML-3]]
 - [[SFML 3: Breaking Changes|SD:-SFML-3:-Breaking-Changes]]
 - [[Releases|SD:-Releases]]
 
