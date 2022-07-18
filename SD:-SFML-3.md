@@ -44,6 +44,11 @@ Prio #3 features should essentially be considered out-of-scope until everything 
 	- 📝 Document the trade-offs by the different options
 	- [Forum thread discussion](https://en.sfml-dev.org/forums/index.php?topic=25053.0)
 	- [GitHub issue discussion](https://github.com/SFML/SFML/issues/2079)
+- Improve Documentation
+	- Create official "Getting Started" pages for Android & iOS
+	- Create an official "Getting Started" page with CMake alone (consider the [CMake SFML Project Template](https://github.com/eXpl0it3r/cmake-sfml-project))
+	- Update all tutorials to use modern C++ paradigms
+	- Consider enhancing tutorials with new features since their original creation
 
 ### Priorities #2
 - Window States & Styles
