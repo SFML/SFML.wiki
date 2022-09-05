@@ -1,7 +1,5 @@
 CMake allows your project to be built in various environments, including most popular Makefiles and IDE's. It is available from SFML 2.0.
 
-# !!! This tutorial doesn't work for SFML 2.5 anymore !!! See [this forum post](https://en.sfml-dev.org/forums/index.php?topic=24070.0).
-
 In this tutorial we'll write a simple CMake configuration file with centralized version numbering, and see how to integrate SFML in it.  This example is not for compiling SFML using CMake but for creating an example project that utilizes an existing build of SFML.
 
 # The source files
@@ -44,9 +42,87 @@ And place your project license (such as the [zlib license](https://www.zlib.net/
 
 # CMake configuration
 
+## SFML versoin >= 2.5
+
+Let's describe our project configuration in the `CMakeLists.txt` file:
+```cmake
+# SFML version >= 2.5
+cmake_minimum_required(VERSION 3.1)
+
+
+# Enable debug symbols by default
+# must be done before project() statement
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Debug CACHE STRING "Choose the type of build (Debug or Release)" FORCE)
+endif()
+# (you can also set it on the command line: -D CMAKE_BUILD_TYPE=Release)
+
+project(myproject)
+
+# Set version information in a config.h file
+set(myproject_VERSION_MAJOR 1)
+set(myproject_VERSION_MINOR 0)
+configure_file(
+  "${PROJECT_SOURCE_DIR}/config.h.in"
+  "${PROJECT_BINARY_DIR}/config.h"
+  )
+include_directories("${PROJECT_BINARY_DIR}")
+
+# Define sources and executable
+set(EXECUTABLE_NAME "myproject")
+add_executable(${EXECUTABLE_NAME} main.cpp)
+
+
+# Detect and add SFML
+
+# SFML version >= 2.5
+# set(SFML_DIR "<sfml root prefix>/lib/cmake/SFML")
+# ex) If you are using debian10, 11, ubuntu20.24, 22.04 and installed with apt package manager, set the values below.
+# set(SFML_DIR "/usr/local/vcpkg/ports/sfml/SFML")
+# ex) If you are using Windows, manually set the location where you installed SFML.
+# set(SFML_DIR "C:/Users/yourname/library/frameworks/SFML-2.5.1/lib/cmake/SFML")
+# ex) If you are using MacOS and installed with homebrew, set the values as shown below.
+# set(SFML_DIR "/usr/local/Cellar/sfml/2.5.1_1/lib/cmake/SFML")
+
+find_package(SFML 2.5 COMPONENTS network audio graphics window system REQUIRED)
+if(SFML_FOUND)
+  include_directories(${SFML_INCLUDE_DIR})
+  # SFML version >= 2.5
+  #In SFML Version 2.5 or later, ${SFML_LIBRARIES}, ${SFML_DEPENDENCIES}, ${SFML_INCLUDE_DIR} no longer exist. Specify libraries individually.
+  target_link_libraries(${PROJECT_NAME} sfml-network sfml-audio sfml-graphics sfml-window sfml-system)
+endif()
+
+
+# Install target
+install(TARGETS ${EXECUTABLE_NAME} DESTINATION bin)
+
+
+# CPack packaging
+include(InstallRequiredSystemLibraries)
+set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/COPYING")
+set(CPACK_PACKAGE_VERSION_MAJOR "${myproject_VERSION_MAJOR}")
+set(CPACK_PACKAGE_VERSION_MINOR "${myproject_VERSION_MINOR}")
+include(CPack)
+```
+
+The interesting part is:
+```cmake
+# Detect and add SFML
+set(SFML_DIR "<sfml root prefix>/lib/cmake/SFML")
+find_package(SFML 2.5 COMPONENTS network audio graphics window system REQUIRED)
+target_link_libraries(${PROJECT_NAME} sfml-network sfml-audio sfml-graphics sfml-window sfml-system)
+```
+
+* First set SFML_DIR to the SMFL of the location you want to use.
+* Then we request CMake to look for it in the system, and search for the specified modules (here I specified them all).
+* In SFML Version 2.5 or later, \${SFML_LIBRARIES}, \${SFML_DEPENDENCIES}, \${SFML_INCLUDE_DIR} no longer exist. For more information, [visit this forum post](https://en.sfml-dev.org/forums/index.php?topic=24070.0). Specify libraries individually.
+
+## SFML versoin < 2.5
+
 Let's describe our project configuration in the `CMakeLists.txt` file:
 ```cmake
 #Change this if you need to target a specific CMake version
+# SFML version < 2.5
 cmake_minimum_required(VERSION 2.6)
 
 
@@ -75,11 +151,13 @@ add_executable(${EXECUTABLE_NAME} main.cpp)
 
 # Detect and add SFML
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake_modules" ${CMAKE_MODULE_PATH})
-#Find any version 2.X of SFML
 #See the FindSFML.cmake file for additional details and instructions
-find_package(SFML 2 REQUIRED network audio graphics window system)
+
+# SFML version < 2.5
+find_package(SFML 2.4 REQUIRED network audio graphics window system)
 if(SFML_FOUND)
   include_directories(${SFML_INCLUDE_DIR})
+  # SFML version < 2.5
   target_link_libraries(${EXECUTABLE_NAME} ${SFML_LIBRARIES} ${SFML_DEPENDENCIES})
 endif()
 
@@ -100,7 +178,7 @@ The interesting part is:
 ```cmake
 # Detect and add SFML
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake_modules" ${CMAKE_MODULE_PATH})
-find_package(SFML 2 REQUIRED COMPONENTS network audio graphics window system)
+find_package(SFML 2.4 REQUIRED COMPONENTS network audio graphics window system)
 target_link_libraries(${EXECUTABLE_NAME} ${SFML_LIBRARIES} ${SFML_DEPENDENCIES})
 ```
 
