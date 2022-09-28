@@ -58,7 +58,9 @@ Repeat changing `Debug` to `Release`
 ### Repeat those steps for every architecture.
 You can also replace `c++_shared` with `c++_static`.
 ## My Android Studio SFML project template
-Download [my project template](https://github.com/4rcz3r/SFML-Android-Template) (September 2022) and open in Android Studio.  
+Download [my project template](https://github.com/4rcz3r/SFML-Android-Template) (September 2022) and open in Android Studio. 
+Find and replace all `com.you.example` with your app id.  
+Find and replace all `example` with your app name.  
 `Sync Project with Gradle Files` and `Make Project`.  
 Jni calls are explained in original SFML example, in my template that part is deleted.  
 In my template std::cout and std::err are redirected to Logcat with EXAMPLE_DEBUG signature.
