@@ -1,6 +1,7 @@
 ## Introduction
 Since all tutorials about building SFML for Android on Windows I found were quite outdated or missing some points (e.g. compiling for arm64-v8a), I decided to wrote how I do it.  
 This tutorial assumes installing whole Android Studio to reduce using cmd and make it more beginner-friendly.  
+### Or just use SFML 2.6.x instead of compiling ext libs.
 ## Requirements
 First you need to install necessary tools. If some links will no longer work, try Google. Versions I use are in brackets
 * [SFML master branch or 3.x source code](https://github.com/SFML/SFML)
