@@ -4,7 +4,9 @@ Crosscompiling SFML for Android can be a bit tricky at times, depending on your 
 These steps are experimental, feel free to edit this page and make improvements.
 
 ## Windows
-If you're using Windows, feel free to check out [the scripts here](https://github.com/acsbendi/Build-SFML-For-Android-On-Windows), these will build SFML for you.
+If you're using Windows, feel free to check out [the scripts here](https://github.com/acsbendi/Build-SFML-For-Android-On-Windows), these will build SFML for you.  
+  
+You can also try this [Tutorial](https://github.com/SFML/SFML/wiki/Tutorial:-Building-SFML-for-Android-on-Windows-with-Android-Studio).
 
 ## Linux
 If you're using Linux, feel free to check out [the scripts here](https://github.com/acsbendi/Build-SFML-For-Android-On-Linux), these will build SFML for you.
