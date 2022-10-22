@@ -21,7 +21,7 @@
 - [Main development branch & PR](https://github.com/SFML/SFML/pull/1235)
 - [Test Example](https://github.com/eXpl0it3r/SFML-Input)
 - [Microsoft Specification](https://download.microsoft.com/download/1/6/1/161ba512-40e2-4cc9-843a-923143f3456c/scancode.doc)
-- (Scan Code Demystified](http://www.quadibloc.com/comp/scan.htm)
+- [Scan Code Demystified](http://www.quadibloc.com/comp/scan.htm)
 - Scan Code References
   - Enums
     - [SDL](https://github.com/SDL-mirror/SDL/blob/master/include/SDL_scancode.h)
@@ -45,7 +45,7 @@
 ## SFML API
 
 - `sf::Keyboard::Key`
-- `static bool sf::Keyboard::isKeyPressed(sf::Keyboard::Key))`
+- `static bool sf::Keyboard::isKeyPressed(sf::Keyboard::Key)`
 - `sf::Event::KeyEvent`
     - `sf::Keyboard::Key code`
     - `bool alt`
@@ -188,8 +188,8 @@
 
 - `sf::Keyboard::Key`
 - ✨ `sf::Keyboard::Scancode`
-- `static bool sf::Keyboard::isKeyPressed(sf::Keyboard::Key))`
-- ✨ `static bool sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode))`
+- `static bool sf::Keyboard::isKeyPressed(sf::Keyboard::Key)`
+- ✨ `static bool sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode)`
 - ✨ `static sf::Keyboard::Key localize(sf::Keyboard::Scancode code)`
 - ✨ `static sf::Keyboard::Scancode delocalize(sf::Keyboard::Key key)`
 - ✨ `static sf::String getDescription(sf::Keyboard::Scancode code)`
