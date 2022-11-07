@@ -373,7 +373,7 @@ int main()
 }
 ```
 
-[This example](https://github.com/Hapaxia/SfmlSnippets/blob/master/RectangularBoundaryCollision/example.cpp) is also available on the GitHub repository, along with [the image used](https://github.com/Hapaxia/SfmlSnippets/blob/master/resources/images/sw%20ring%20rainbow.png).
+[This example](https://github.com/Hapaxia/SfmlSnippets/blob/master/RectangularBoundaryCollision/RectangularBoundaryCollision_example.cpp) is also available on the GitHub repository, along with [the image used](https://github.com/Hapaxia/SfmlSnippets/blob/master/resources/images/sw%20ring%20rainbow.png).
 
 The instructions for this example are contained in comments near the top of the example code.
 
