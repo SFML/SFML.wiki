@@ -106,7 +106,7 @@ This code is from https://github.com/Hapaxia/SfmlSnippets/tree/master/GetCharact
 It is from the GitHub repository [SfmlSnippets](https://github.com/Hapaxia/SfmlSnippets) by [Hapaxia](https://github.com/Hapaxia).
 
 # Example
-Here is a full example, showing two white text objects - one single-line and one multi-line (including a tab character). The individual character the is below the mouse cursor is turned red with a white outline.
+Here is a full example, showing two white text objects - one single-line and one multi-line (including a tab character). The individual character that is below the mouse cursor is turned red with a white outline.
 This example was used to create this screenshot (click for full size):  
 <a href="https://i.imgur.com/DWfvaZb.png"><img src="https://i.imgur.com/DWfvaZb.png" alt="example screenshot" width="400"/></a>
 ```cpp
