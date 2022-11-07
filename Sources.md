@@ -72,6 +72,7 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C++] [[SFML logo text using splines|Source:-SFML-Logo-Text-Using-Splines]] Free function to form the text of the SFML logo using splines.
 * [C++] [[Responsive window with continuous updating during resize and move operations via Win32 API & SFML|Source:-Responsive-window-with-continuous-updating-during-resize-and-move-operations-via-Win32-API-and-SFML]] Example how to make SFML application with no 'freezes' when you resizing or moving its window.
 * [C++] [[Animation Editor Effekseer with SFML example|Source:-Animation-Editor-Effekseer-with-SFML-example]]
+* [C++] [[Get Character At Coord|Source:-Rectangular-Boundary-Collision]] Free function that calculates which character of a text object is at a specific co-ordinate. (by [Hapax](https://github.com/hapaxia))
 
 ## Audio
 * [C++] [[MP3 Player|Source:-MP3-Player]]: Class inspired `sf::Music` for playing mp3 file using the library mpg123
