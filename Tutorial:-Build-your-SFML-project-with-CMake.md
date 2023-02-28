@@ -115,7 +115,7 @@ target_link_libraries(${PROJECT_NAME} sfml-network sfml-audio sfml-graphics sfml
 
 * First set SFML_DIR to the SMFL of the location you want to use.
 * Then we request CMake to look for it in the system, and search for the specified modules (here I specified them all).
-* In SFML Version 2.5 or later, \${SFML_LIBRARIES}, \${SFML_DEPENDENCIES}, \${SFML_INCLUDE_DIR} no longer exist. For more information, [visit this forum post](https://en.sfml-dev.org/forums/index.php?topic=24070.0). Specify libraries individually.
+* In SFML Version 2.5 or later, <span>$</span>{SFML_LIBRARIES}, <span>$</span>{SFML_DEPENDENCIES}, <span>$</span>{SFML_INCLUDE_DIR} no longer exist. For more information, [visit this forum post](https://en.sfml-dev.org/forums/index.php?topic=24070.0). Specify libraries individually.
 
 ## SFML versoin < 2.5
 
