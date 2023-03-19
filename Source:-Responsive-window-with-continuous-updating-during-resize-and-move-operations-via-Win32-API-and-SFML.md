@@ -269,9 +269,9 @@ namespace Windows
             {
                 RECT rect;
                 GetClientRect(g_hMainWnd, &rect);
-                const auto width = rect.right - rect.left;
-                const auto height = rect.bottom - rect.top;
-                MoveWindow(g_hContentWnd, 0, 0, width, height, true);
+                g_ContentWndWidth = rect.right - rect.left;
+                g_ContentWndHeight = rect.bottom - rect.top;
+                MoveWindow(g_hContentWnd, 0, 0, g_ContentWndWidth, g_ContentWndHeight, true);
             } break;
 
             case WM_GETMINMAXINFO:
