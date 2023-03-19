@@ -18,34 +18,42 @@ inline namespace Globals
 {
     inline namespace Constants
     {
-        static const char* g_pszMainClassName       = "Main window";
-        static const char* g_pszContentWndClassName = "Content";
-        static const DWORD g_MainWndStyle           = WS_CAPTION | WS_SYSMENU | WS_THICKFRAME;
+        static const char* g_MainWndClassName       = "Main window";
+        static const char* g_ContentWndClassName    = "Content window (child)";
+        static const DWORD g_MainWndStyle           = WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_CLIPCHILDREN;
 
-        static const long g_MinContentWidth     = 500;
-        static const long g_MinContentHeight    = 500;
+        static const long g_MinContentWidth         = 300;
+        static const long g_MinContentHeight        = 300;
+        static const long g_MaxContentWidth         = 800;
+        static const long g_MaxContentHeight        = 800;
     }
 
-    static HWND     g_hMainWnd = 0;
-    static HWND     g_hContentWnd = 0;
-    static DWORD    g_idMainThread = 0;
-    static DWORD    g_idDrawThread = 0;
+    static HWND  volatile   g_hMainWnd          = 0;
+    static HWND  volatile   g_hContentWnd       = 0;
+    static DWORD volatile   g_idMainThread      = 0;
+    static DWORD volatile   g_idContentThread   = 0;
+
+    static long g_MainWndMinWidth   = 0;
+    static long g_MainWndMinHeight  = 0;
+    static long g_MainWndMaxWidth   = 0;
+    static long g_MainWndMaxHeight  = 0;
+
+    static long g_ContentWndWidth   = (g_MaxContentWidth + g_MinContentWidth) / 2;
+    static long g_ContentWndHeight  = (g_MaxContentHeight + g_MinContentHeight) / 2;
 }
 
 inline namespace Windows
 {
     bool CreateMainWindow(HINSTANCE);
 
-    void RunContentWndThread(HINSTANCE);
-
-    void ContentDraw(sf::RenderWindow&);
+    void ContentThreadMain(HINSTANCE);
 
     inline namespace Handlers
     {
         bool ProcessEvents(sf::RenderWindow&);
 
-        auto CALLBACK MainWndEventProcessor(HWND, UINT, WPARAM, LPARAM) -> LRESULT;
-        auto CALLBACK ContentEventProcessor(HWND, UINT, WPARAM, LPARAM) -> LRESULT;
+        LRESULT CALLBACK MainWndEventProcessor(HWND, UINT, WPARAM, LPARAM);
+        LRESULT CALLBACK ContentEventProcessor(HWND, UINT, WPARAM, LPARAM);
     }
 }
 
@@ -59,7 +67,8 @@ int APIENTRY WinMain(_In_ HINSTANCE hInst, _In_opt_ HINSTANCE, _In_ PSTR, _In_ i
         if (!CreateMainWindow(hInst))
             return 1;
 
-        std::thread contentWndThread(RunContentWndThread, hInst);
+        std::thread contentWndThread(ContentThreadMain, hInst);
+        SetThreadPriority(contentWndThread.native_handle(), THREAD_PRIORITY_ABOVE_NORMAL);
         contentWndThread.detach();
 
         MSG message {};
@@ -79,8 +88,7 @@ int APIENTRY WinMain(_In_ HINSTANCE hInst, _In_opt_ HINSTANCE, _In_ PSTR, _In_ i
         DestroyWindow(g_hMainWnd);
 
         // Don't forget to unregister windows classes
-        UnregisterClassA(g_pszMainClassName, hInst);
-        UnregisterClassA(g_pszContentWndClassName, hInst);
+        UnregisterClassA(g_MainWndClassName, hInst);
     }
     catch (const std::exception& ex)
     {
@@ -98,7 +106,7 @@ namespace Windows
     bool CreateMainWindow(HINSTANCE hInst)
     {
         WNDCLASS mainWndClass {};
-        mainWndClass.lpszClassName  = g_pszMainClassName;
+        mainWndClass.lpszClassName  = g_MainWndClassName;
         mainWndClass.lpfnWndProc    = &MainWndEventProcessor;
         mainWndClass.hInstance      = hInst;
         mainWndClass.hbrBackground  = (HBRUSH)GetStockObject(BLACK_BRUSH);
@@ -109,31 +117,38 @@ namespace Windows
         const auto screenResX = GetSystemMetrics(SM_CXSCREEN);
         const auto screenResY = GetSystemMetrics(SM_CYSCREEN);
 
-        // Create the main window in the screen center.
-        g_hMainWnd = CreateWindowExA(0UL, g_pszMainClassName, g_pszMainClassName, g_MainWndStyle,
-                                     0, 0, g_MinContentWidth, g_MinContentWidth,
-                                     nullptr, nullptr, hInst, nullptr);
+        RECT rect = {};
+        AdjustWindowRect(&rect, g_MainWndStyle, false);
+        g_MainWndMinWidth   = g_MinContentWidth - rect.left + rect.right;
+        g_MainWndMinHeight  = g_MinContentHeight - rect.top + rect.bottom;
+        g_MainWndMaxWidth   = g_MaxContentWidth - rect.left + rect.right;
+        g_MainWndMaxHeight  = g_MaxContentHeight - rect.top + rect.bottom;
 
-        //  Adjusting main window size to contain 100% of inner window.
-        //  Note: Function 'AdjustWindowRect' calculates client rect size wrong,
-        //  that's why it cannot be used instead here (and anywhere else).
-        RECT rect;
-        GetClientRect(g_hMainWnd, &rect);
-        const auto curWndWidth = rect.right - rect.left;
-        const auto curWndHeight = rect.bottom - rect.top;
-        const auto mainWndWidth  = 2 * g_MinContentWidth - curWndWidth;
-        const auto mainWndHeight = 2 * g_MinContentHeight - curWndHeight;
-        MoveWindow(g_hMainWnd, screenResX/2 - mainWndWidth/2, screenResY/2 - mainWndHeight/2,
-                   mainWndWidth, mainWndHeight, false);
+        const auto initMainWndWidth  = g_ContentWndWidth - rect.left + rect.right;
+        const auto initMainWndHeight = g_ContentWndHeight - rect.top + rect.bottom;
+
+        // Create the main window in the screen center.
+        g_hMainWnd = CreateWindowExA(0UL, g_MainWndClassName, g_MainWndClassName,
+            g_MainWndStyle, 0, 0, initMainWndWidth, initMainWndHeight,
+            nullptr, nullptr, hInst, nullptr);
+
+        MoveWindow(g_hMainWnd, screenResX/2 - initMainWndWidth/2,
+            screenResY/2 - initMainWndHeight/2, initMainWndWidth,
+            initMainWndHeight, false);
         ShowWindow(g_hMainWnd, SW_SHOW);
+
+        if (!g_hMainWnd)
+            return false;
 
         return g_hMainWnd != 0;
     }
 
-    void RunContentWndThread(HINSTANCE hInst)
+    void ContentThreadMain(HINSTANCE hInst)
     {
+        g_idContentThread = GetCurrentThreadId();
+
         WNDCLASS contentWndClass {};
-        contentWndClass.lpszClassName  = g_pszContentWndClassName;
+        contentWndClass.lpszClassName  = g_ContentWndClassName;
         contentWndClass.lpfnWndProc    = &ContentEventProcessor;
         contentWndClass.hbrBackground  = (HBRUSH)GetStockObject(BLACK_BRUSH);
 
@@ -144,10 +159,9 @@ namespace Windows
         }
 
         //  Window that owns all client area inside the main window.
-        g_hContentWnd = CreateWindowExA(0UL, g_pszContentWndClassName, g_pszContentWndClassName,
-                                        WS_CHILD | WS_VISIBLE, 0, 0,
-                                        g_MinContentWidth, g_MinContentHeight,
-                                        g_hMainWnd, nullptr, hInst, nullptr);
+        g_hContentWnd = CreateWindowExA(0UL, g_ContentWndClassName, g_ContentWndClassName,
+            WS_CHILD | WS_VISIBLE, 0, 0, g_ContentWndWidth, g_ContentWndHeight,
+            g_hMainWnd, nullptr, hInst, nullptr);
 
         // Some adjustments for video context settings
         sf::ContextSettings contextSettings;
@@ -156,42 +170,12 @@ namespace Windows
 
         sf::RenderWindow window(g_hContentWnd, contextSettings);
         window.setVerticalSyncEnabled(true);
-        window.setActive(false);
-
-        //  Start drawing thread. It should not own created RenderWindow.
-        std::thread drawingThread(ContentDraw, std::ref(window));
-
-        MSG message {};
-        message.message = static_cast<UINT>(~WM_QUIT);
-        // Loop until a WM_QUIT message is received
-        while (message.message != WM_QUIT)
-        {
-            if (PeekMessageA(&message, nullptr, 0, 0, PM_REMOVE))
-            {
-                // If a message was waiting in the message queue, process it
-                TranslateMessage(&message);
-                DispatchMessageA(&message);
-            }
-        }
-
-        //  Note: use any sync method here to wait until draw thread is finished.
-        //  In this example thread ended because of Esc or 'Close' button pressing.
-        drawingThread.join();
-        window.close();
-    }
-
-    void ContentDraw(sf::RenderWindow& window)
-    {
-        g_idDrawThread = GetCurrentThreadId();
-
         window.setActive(true);
-
-        sf::Clock clock;
-        sf::Time  timePrev = clock.getElapsedTime();
 
         //  Background area visualization (except 10 pixels).
         sf::RectangleShape bgRectShape;
         bgRectShape.setFillColor({80, 80, 80});
+        bgRectShape.setPosition(5, 5);
 
         //  Active game object simulation.
         sf::RectangleShape rectShape;
@@ -199,20 +183,21 @@ namespace Windows
         rectShape.setOrigin({100, 100});
         rectShape.setFillColor({100, 180, 100});
 
-        // Game loop
-        while (ProcessEvents(window))
+        sf::Clock clock;
+        sf::Time  timePrev = clock.getElapsedTime();
+        while (true)
         {
+            if (!ProcessEvents(window))
+                break;
+
             window.clear(sf::Color::Black);
 
             //  Current time saving and the delta calculation
             const sf::Time& timeNow  = clock.getElapsedTime();
             const sf::Time& timeDiff = timeNow - timePrev;
-            timeDiff;
 
             //  Updating states for game and its objects
             bgRectShape.setSize({window.getSize().x - 10.f, window.getSize().y - 10.f});
-            bgRectShape.setOrigin({bgRectShape.getSize().x/2, bgRectShape.getSize().y/2});
-            bgRectShape.setPosition(window.getSize().x / 2.f, window.getSize().y / 2.f);
 
             rectShape.setPosition(window.getSize().x / 2.f, window.getSize().y / 2.f);
             rectShape.rotate(360 * timeDiff.asSeconds() / 5);
@@ -228,139 +213,147 @@ namespace Windows
             timePrev = timeNow;
         }
 
-        g_idDrawThread = 0;
+        window.close();
+        UnregisterClassA(g_ContentWndClassName, hInst);
+        g_idContentThread = 0;
     }
 
     namespace Handlers
     {
         bool ProcessEvents(sf::RenderWindow& window)
         {
+            MSG message {0, static_cast<UINT>(~WM_QUIT)};
+            while (PeekMessageA(&message, nullptr, 0, 0, PM_REMOVE))
+            {
+                if (message.message == WM_QUIT)
+                    return false;
+
+                TranslateMessage(&message);
+                DispatchMessageA(&message);
+            }
+
             sf::Event event;
             while (window.pollEvent(event))
             {
                 switch (event.type)
                 {
-                    case sf::Event::Closed:
+                case sf::Event::Closed:
+                    PostQuitMessage(0);
+                    return false;
+
+                case sf::Event::Resized:
+                {
+                    sf::FloatRect visibleArea(0.f, 0.f, float(event.size.width), float(event.size.height));
+                    window.setView(sf::View(visibleArea));
+                } break;
+
+                case sf::Event::KeyPressed:
+                    switch (event.key.code)
+                    {
+                    case sf::Keyboard::Escape:
                         PostQuitMessage(0);
                         return false;
-
-                    case sf::Event::Resized:
-                    {
-                        sf::FloatRect visibleArea(0.f, 0.f, float(event.size.width), float(event.size.height));
-                        window.setView(sf::View(visibleArea));
-                    } break;
-
-                    case sf::Event::KeyPressed:
-                        switch (event.key.code)
-                        {
-                            case sf::Keyboard::Escape:
-                                PostQuitMessage(0);
-                                return false;
-                        }
-                        break;
+                    }
+                    break;
                 }
             }
             return true;
         }
 
-        auto CALLBACK MainWndEventProcessor(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) -> LRESULT
+        LRESULT CALLBACK MainWndEventProcessor(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         {
             switch (message)
             {
-                case WM_SIZING:
-                case WM_SIZE:
+            case WM_SIZING:
+            case WM_SIZE:
+            {
+                RECT rect;
+                GetClientRect(g_hMainWnd, &rect);
+                const auto width = rect.right - rect.left;
+                const auto height = rect.bottom - rect.top;
+                MoveWindow(g_hContentWnd, 0, 0, width, height, true);
+            } break;
+
+            case WM_GETMINMAXINFO:
+            {
+                //  Setting up minimal size of the client area
+                auto* pMinMxInfo = reinterpret_cast<LPMINMAXINFO>(lParam);
+                pMinMxInfo->ptMinTrackSize.x = g_MainWndMinWidth;
+                pMinMxInfo->ptMinTrackSize.y = g_MainWndMinHeight;
+                pMinMxInfo->ptMaxTrackSize.x = g_MainWndMaxWidth;
+                pMinMxInfo->ptMaxTrackSize.y = g_MainWndMaxHeight;
+            } break;
+
+            case WM_CHAR:
+                //  Send message to 'Content' window
+                SendNotifyMessageA(g_hContentWnd, message, wParam, lParam);
+                switch (wParam)
                 {
-                    RECT rect;
-                    GetClientRect(g_hMainWnd, &rect);
-                    const auto width = rect.right - rect.left;
-                    const auto height = rect.bottom - rect.top;
-                    MoveWindow(g_hContentWnd, 0, 0, width, height, true);
-                } break;
-
-                case WM_GETMINMAXINFO:
-                {
-                    //  Setting up minimal size of the client area
-                    auto* pMinMxInfo = reinterpret_cast<LPMINMAXINFO>(lParam);
-                    pMinMxInfo->ptMinTrackSize.x = g_MinContentWidth;
-                    pMinMxInfo->ptMinTrackSize.y = g_MinContentHeight;
-                } break;
-
-                case WM_CHAR:
-                    //  Send message to 'Content' window
-                    SendNotifyMessageA(g_hContentWnd, message, wParam, lParam);
-                    switch (wParam)
-                    {
-                        case VK_ESCAPE:
-                            PostQuitMessage(0);
-                            break;
-                    } break;
-
-                case WM_KEYDOWN:
-                case WM_KEYUP:
-                case WM_KEYLAST:
-                case WM_MOUSEACTIVATE:
-                case WM_MOUSEHOVER:
-                case WM_MOUSELEAVE:
-                case WM_MOUSELAST:
-                    //  Send message to 'Content' window
-                    SendNotifyMessageA(g_hContentWnd, message, wParam, lParam);
-                    //  Note: mouse messages are not necessary to send,
-                    //  'Content' window still can see them by its own.
-                    break;
-
-                case WM_MOVE:
-                case WM_MOVING:
-                    break;
-
-                case WM_CLOSE:
-                    //  Send message to 'Content' window
-                    SendNotifyMessageA(g_hContentWnd, message, wParam, lParam);
+                case VK_ESCAPE:
                     PostQuitMessage(0);
                     break;
+                } break;
 
-                default:
-                    return DefWindowProcA(hWnd, message, wParam, lParam);
+            case WM_KEYDOWN:
+            case WM_KEYUP:
+            case WM_KEYLAST:
+            case WM_MOUSEACTIVATE:
+            case WM_MOUSEHOVER:
+            case WM_MOUSELEAVE:
+            case WM_MOUSELAST:
+                //  Send message to 'Content' window
+                SendNotifyMessageA(g_hContentWnd, message, wParam, lParam);
+                //  Note: mouse messages are not necessary to send,
+                //  'Content' window still can see them by its own.
+                break;
+
+            case WM_MOVE:
+            case WM_MOVING:
+                break;
+
+            case WM_CLOSE:
+                //  Send message to 'Content' window
+                SendNotifyMessageA(g_hContentWnd, message, wParam, lParam);
+                PostQuitMessage(0);
+                break;
+
+            default:
+                return DefWindowProcA(hWnd, message, wParam, lParam);
             }
             return 0;
         }
-        auto CALLBACK ContentEventProcessor(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) -> LRESULT
+        LRESULT CALLBACK ContentEventProcessor(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         {
             switch (message)
             {
-                case WM_CHAR:
-                    switch (wParam)
-                    {
-                        case VK_ESCAPE:
-                            PostQuitMessage(0);
-                            break;
-                    }
-                    break;
-
-                case WM_CLOSE:
+            case WM_CHAR:
+                switch (wParam)
+                {
+                case VK_ESCAPE:
                     PostQuitMessage(0);
-                    break;
+                }
+                break;
 
-                default:
-                    return DefWindowProcA(hWnd, message, wParam, lParam);
+            case WM_CLOSE:
+                PostQuitMessage(0);
+                break;
+
+            default:
+                return DefWindowProcA(hWnd, message, wParam, lParam);
             }
             return 0;
         }
     }
 }
 ```
-
-Feel free to copy it and use instead of standard one from tutorials.
-
 # Details
-So how it works? Here, as you can see, one main application window with typical style and one child window (placed inside of the parent). Speaking grossly, child window is just all free space inside the main window. Its size can be less or more, but for this the example it will be exactly the same size as client area. Every time when main window size changes we immediately change 'Content' window size respectively.
+So how it works? Here, as you can see, one main application window with typical style and one child window (placed inside of the parent). Roughly, child window is an empty area inside the main window. For this the example we will ensure that child's size will always remain exactly same size with parent's client area by calling 'MoveWindow' method with corresponding width and height, recieved from 'GetClientRect'. Every time when main window size changes we immediately change 'Content' window size as well.
 
-Child 'Content' window is passed to sf::RenderWindow object right after creation. Now SFML is responsible for drawing inside of it and can recieve messages from OS **before** they come to our callback function 'ContentEventProcessor', which is not necessary here because all messages would be processed by SFML earlier (but we can't create a window without such callback so just ignore it and let's keep going).
+Child 'Content' window is passed to sf::RenderWindow object right after creation. Now SFML is responsible for drawing inside of it and can recieve messages from OS **before** they come to our callback function 'ContentEventProcessor', which is not necessary here because all messages would be processed by SFML earlier. There isn't much interesting here so let's keep going.
 
-For both of the windows we have a thread to process messages incoming from OS ('WinMain' thread and manually created 'contentWndThread'). They process messages queues for each thread and for window inside of it (notice that messages not belong to any window if sent for thread).
-
-The third thread 'drawingThread' doesn't need to process messages because it gets them from SFML (who had already saved them inside of sf::RenderWindow object in 'contentWndThread' thread). Thus we can place all the program logic in one place (function 'ContentDraw' in example).
-
-Here is no threads synchronization provided for polling/pushing events to SFML operations, but it's not necessary in simplest case.  
+For both of the windows we have a thread to process messages incoming from OS: initial thread of 'WinMain', and manually created 'contentWndThread'.
+Main performs processing a message queue for our main thread and decides which events will be forwarded to content thread for our purposes.
+Content thread contains default SFML working sequence: it receives and then process previously filtered events, manipulates/updates all objects, draws stuff. The only difference with standard SFML minimal working example is that we firstly need to recieve all messages from Main thread and dispatch them so SFML could work with them in a game loop.
 
 # Afterword
-That's all, thanks for reading. I wish you a great progress with developing!
+Provided solution may not been the best possible, but works well for most simple cases. Have a good day and huge progress with your projects!
