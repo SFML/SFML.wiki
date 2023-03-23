@@ -43,7 +43,7 @@ Welcome to the section dedicated to projects using/for SFML.
 * [Rust] *Rust-SFML*: available on [github](https://github.com/JeremyLetang/rust-sfml) and its [webpage](http://rust-sfml.org)
 * [Haskell] *SFML* https://hackage.haskell.org/package/SFML
 * [Julia] *SFML.jl* https://github.com/zyedidia/SFML.jl
-* [Ada] *ASFML*: available on the [download page](http://www.sfml-dev.org/download.php) of sfml website and through [Alire](https://alire.ada.dev/crates/asfml)
+* [Ada] *ASFML*: hosted on [github](https://github.com/mgrojo/ASFML) and available through [Alire](https://alire.ada.dev/crates/asfml)
 
 ## Video Games
 
