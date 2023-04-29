@@ -76,3 +76,12 @@ This would most likely require changing either libs that we usually package or t
 - Writing changelog
 - Git magic (tagging / branching)
 - Promotions
+
+## CSFML Release Check List
+
+- [ ] Update the [build tooling](https://github.com/SFML/CSFML/blob/master/tools/nuget/README.md)
+  - [ ] Check if there are newer, compatible [Docker image versions](https://github.com/SFML/CSFML/blob/master/tools/nuget/build.docker.ps1)
+- [ ] Update the version
+  - [ ] in the [CMakeLists.txt](https://github.com/SFML/CSFML/blob/master/CMakeLists.txt#L16)
+  - [ ] in the [Config.h header](https://github.com/SFML/CSFML/blob/master/include/SFML/Config.h#L32-L34)
+  - [ ] in the [CSFML.csproj](https://github.com/SFML/CSFML/blob/master/tools/nuget/CSFML/CSFML.csproj#L10) for the NuGet release
