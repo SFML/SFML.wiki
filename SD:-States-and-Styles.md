@@ -35,12 +35,12 @@ The limitations of this design are:
   - `sf::Style::Close` - Window with close button
   - `sf::Style::Fullscreen` - **(deprecated)** Fullscreen mode
   - `sf::Style::Default` - Combination of Titlebar, Resize and Close
-  - `sf::Style::Hidden` - **new** Create window hidden initially
 - `setState(sf::State)` - **new** Change window state
   - `sf::State::Minimized` - Minimize the window
   - `sf::State::Maximized` - Maximize the window
   - `sf::State::Floating` (or `sf::State::Windowed`) - "Normal" window mode
   - `sf::State::Fullscreen` - Fullscreen mode
+  - `sf::Style::Hidden` - **new** Create window hidden initially
 - `setVisible(bool)` - Hide or show window
 
 ### OS Support
