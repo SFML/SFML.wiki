@@ -40,7 +40,7 @@ The limitations of this design are:
   - `sf::State::Maximized` - Maximize the window
   - `sf::State::Floating` (or `sf::State::Windowed`) - "Normal" window mode
   - `sf::State::Fullscreen` - Fullscreen mode
-  - `sf::Style::Hidden` - **new** Create window hidden initially
+  - `sf::State::Hidden` - **new** Create window hidden initially
 - `setVisible(bool)` - Hide or show window
 
 ### OS Support
