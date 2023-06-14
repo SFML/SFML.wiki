@@ -13,3 +13,4 @@ Welcome to the section dedicated to Solution Designs (Blueprints) regarding the 
 * [[File Drop|SD:-File-Drop]]
 * [[Scancodes|SD:-Scancodes]]
 * [[Window States and Styles|SD:-States-and-Styles]]
+* [[Windows Joystick API Improvements|SD: Windows Joystick API Improvements]]
