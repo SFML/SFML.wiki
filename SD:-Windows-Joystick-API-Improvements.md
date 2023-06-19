@@ -14,8 +14,8 @@ With minimal consuming API changes, allow applications to receive input on both 
 
 ## Comparison
 
-|              | DirectInput | XInput | Raw Input | Windows.Gaming.Input | Game Input | 
+|              | DirectInput | XInput | Raw Input | Windows.Gaming.Input | Game Input |
 |--------------|-------------|--------|-----------|------------|
 | Availability | Windows 2000 and above | Windows XP and above | Windows 95 and above |            | |
-| ...          |             |        |           |            | |
-|              |             |        |           |            | |
+| ...          |             |        |           |            |   |
+|              |             |        |           |            |   |
