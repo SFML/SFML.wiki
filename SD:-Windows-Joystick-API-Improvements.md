@@ -6,7 +6,11 @@
 
 # Current Situation
 
+For Xbox Controllers on Windows, the sf::joystick does not recognize the two analog triggers as separate input devices, considering them as a single axis - holding down both will send the application the same signal as neither being held down at all. This would be especially problematic for games such as racing titles where variable braking whilst accelerating is a valid input scenario. 
+
 # Target Situation
+
+With minimal consuming API changes, allow applications to receive input on both triggers simultaneously for Xbox controllers. 
 
 ## Comparison
 
