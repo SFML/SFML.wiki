@@ -16,6 +16,6 @@ With minimal consuming API changes, allow applications to receive input on both 
 
 |              | DirectInput | XInput | Raw Input | Game Input |
 |--------------|-------------|--------|-----------|------------|
-| Availability |             |        |           |            |
+| Availability | Windows 2000 and above |        |           |            |
 | ...          |             |        |           |            |
 |              |             |        |           |            |
