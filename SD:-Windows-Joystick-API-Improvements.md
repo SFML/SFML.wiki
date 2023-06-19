@@ -14,8 +14,11 @@ With minimal consuming API changes, allow applications to receive input on both 
 
 ## Comparison
 
+*1 - Windows Update will push GameInput.dll (dependency), but if not present a redistributable exists to install it on client installations (E.g.: Could be part of the installation process)
+
+
 |              | DirectInput | XInput | Raw Input | Windows.Gaming.Input | GameInput |
 |--------------|-------------|--------|-----------|------------|----------| 
-| Availability | Windows 2000 and above | Windows XP and above | Windows 95 and above |            | |
+| Availability | Windows 2000 and above | Windows XP and above | Windows 95 and above | Windows 8.1 and above | Windows 10 and above *1 |
 | ...          |             |        |           |            |   |
 |              |             |        |           |            |   |
