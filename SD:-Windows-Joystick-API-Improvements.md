@@ -5,12 +5,13 @@
 - https://en.sfml-dev.org/forums/index.php?topic=23926.0
 
 # Current Situation
+SFML currently uses `DirectInput` as its method of handling joystick events for users on Windows. This API legacy, and has issues with supporting certain device types that are common joystick peripherals that users of SFML may like to support. For instance a developer attempting to use `sf::Joystick` to support an Xbox 360 game controller (and subsequent controllers for recent Microsoft Xbox consoles) would find it unusable. This is because when using DirectInput the left and right triggers will behave as a singular button, not as independently. This limitation is fairly substantial and renders supporting a very common game controller on Windows difficult (if not for some, impossible).
 
-For Xbox Controllers on Windows, the sf::joystick does not recognize the two analog triggers as separate input devices, considering them as a single axis - holding down both will send the application the same signal as neither being held down at all. This would be especially problematic for games such as racing titles where variable braking whilst accelerating is a valid input scenario. 
+To remedy this it is necessary for SFML to consider the various APIs available on Windows and decide on a way to allow `sf::Joystick` to be able to handle this common device type.
 
 # Target Situation
 
-With minimal consuming API changes, allow applications to receive input on both triggers simultaneously for Xbox controllers. 
+With minimal consuming API changes, allow applications to receive input on both triggers simultaneously for Xbox controllers. Bringing them up to the same standard of support available on other operating systems when using SFML.
 
 ## Comparison
 
