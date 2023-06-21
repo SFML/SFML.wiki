@@ -11,7 +11,7 @@ To remedy this it is necessary for SFML to consider the various APIs available o
 
 # Target Situation
 
-With minimal consuming API changes, allow applications to receive input on both triggers simultaneously for Xbox controllers. Bringing them up to the same standard of support available on other operating systems when using SFML.
+With minimal consuming API changes, allow applications to receive input on both triggers simultaneously for Xbox controllers, bringing them up to the same standard of support available on other operating systems when using SFML.
 
 ## Comparison
 
