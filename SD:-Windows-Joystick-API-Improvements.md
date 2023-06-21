@@ -21,5 +21,5 @@ With minimal consuming API changes, allow applications to receive input on both 
 |              | DirectInput | XInput | Raw Input | Windows.Gaming.Input | GameInput |
 |--------------|-------------|--------|-----------|------------|----------| 
 | Availability | Windows 2000 and above | Windows XP and above | Windows 95 and above | Windows 8.1 and above | Windows 10 and above *1 |
-| ...          |             |        |           |            |   |
+| Xbox Triggers | One Axis | Two Axes | One Axis | Two Axes | Two Axes |
 |              |             |        |           |            |   |
