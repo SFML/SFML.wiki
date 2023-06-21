@@ -23,3 +23,4 @@ With minimal consuming API changes, allow applications to receive input on both 
 | Availability | Windows 2000 and above | Windows XP and above | Windows 95 and above | Windows 8.1 and above | Windows 10 and above *1 |
 | Xbox Triggers | One Axis | Two Axes | One Axis | Two Axes | Two Axes |
 | Limitations | One Axis for Xbox Controllers | Only works with Xbox Controllers | Annoying to use, uses the WM_INPUT window message | Only provides values whilst the window is in focus. No background input. | Requires the GDK to develop applications with, the license for GameInput.h precludes redistributing the header or keeping it in source-control. |
+| Header | dinput.h | xinput.h | hidpi.h, winuser.h | winrt/Windows.Gaming.Input.h | gameinput.h |
