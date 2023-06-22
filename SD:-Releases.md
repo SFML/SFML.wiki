@@ -29,13 +29,16 @@ This page serves both as a way to document the release process and as a way to s
         - [ ] Adjust the file sizes on the new download page
         - [ ] Update the old version pages ([EN](https://github.com/SFML/SFML-Website/blob/master/download/sfml/old-versions.php) / [FR](https://github.com/SFML/SFML-Website/blob/master/download/sfml/old-versions-fr.php))
     - [ ] Adjust [rewrite rules](https://github.com/SFML/SFML-Website/blob/master/.htaccess) to point to the latest version
-- [ ] General Updates
+- [ ] GitHub Updates
     - [ ] [Tag the version](https://github.com/SFML/SFML/tags) in git
     - [ ] Create a new [GitHub release](https://github.com/SFML/SFML/releases)
+    - [ ] Close the open project
+    - [ ] Close the open milestone
+- [ ] General Updates
     - [ ] Create a new [forum thread](https://en.sfml-dev.org/forums/index.php?topic=24667.0)
     - [ ] Update the existing [forum thread](https://en.sfml-dev.org/forums/index.php?topic=76.15)
     - [ ] Tweet about the new version
-    - [ ] Post about the new version on Reddit
+    - [ ] Post about the new version on Reddit (r/sfml & r/cpp)
     - [ ] Update Discord channel description
     - [ ] Update IRC channel description (boxbox & freenode)
     - [ ] Update Slack channel description (cpplang)
