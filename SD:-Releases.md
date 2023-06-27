@@ -35,6 +35,7 @@ This page serves both as a way to document the release process and as a way to s
     - [ ] Close the open project
     - [ ] Close the open milestone
 - [ ] General Updates
+    - [ ] Contact package maintainers as soon as a new tag is created
     - [ ] Create a new [forum thread](https://en.sfml-dev.org/forums/index.php?topic=24667.0)
     - [ ] Update the existing [forum thread](https://en.sfml-dev.org/forums/index.php?topic=76.15)
     - [ ] Tweet about the new version
