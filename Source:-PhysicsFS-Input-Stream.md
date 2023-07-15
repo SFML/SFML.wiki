@@ -65,10 +65,9 @@ sf::Int64 PhysFsStream::read(void * data, sf::Int64 size)
     if(!isOpen())
         return -1;
 
-    // PHYSFS_read returns the number of 'objects' read or -1 on error.
-    // We assume our objects are single bytes and request to read size
-    // amount of them.
-    return PHYSFS_read(m_File, data, 1, static_cast<PHYSFS_uint32>(size));
+    // PHYSFS_readBytes returns the number of bytes read or -1 on error.
+    // We request to read size amount of bytes.
+    return PHYSFS_readBytes(m_File, data, static_cast<PHYSFS_uint32>(size));
 }
 
 sf::Int64 PhysFsStream::seek(sf::Int64 position)
