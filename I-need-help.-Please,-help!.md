@@ -1,0 +1,1 @@
+Hello, I need help! I've been trying to make the simplest program for Android for almost a month now, but I can't do it. Nothing is shown on my phone screen when I launch the application (I did everything according to the instructions, and my phone is connected to the PC). Reply here if you can help me!
