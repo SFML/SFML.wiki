@@ -38,10 +38,11 @@ This page serves both as a way to document the release process and as a way to s
     - [ ] Contact package maintainers as soon as a new tag is created
     - [ ] Create a new [forum thread](https://en.sfml-dev.org/forums/index.php?topic=24667.0)
     - [ ] Update the existing [forum thread](https://en.sfml-dev.org/forums/index.php?topic=76.15)
-    - [ ] Tweet about the new version
+    - [ ] [Tweet](https://twitter.com/sfmldev) about the new version
+    - [ ] Write a post on [Fosstodon](https://fosstodon.org/@sfml) about the new version
     - [ ] Post about the new version on Reddit (r/sfml & r/cpp)
-    - [ ] Update Discord channel description
-    - [ ] Update IRC channel description (boxbox & freenode)
+    - [ ] at-everyone in Discord for the new release
+    - [ ] Update IRC channel description (boxbox)
     - [ ] Update Slack channel description (cpplang)
 
 ## Potential Improvements
@@ -68,6 +69,8 @@ Do everything mentioned above, but instead of serving stuff via dynamic PHP code
 - Super fast performance
 - Potential to host on secondary sources (like GitHub pages) in case of maintenance
 - Tutorial downloads for offline usage
+
+See also: https://github.com/SFML/SFML-Website/issues/171
 
 ### Release Builds
 
