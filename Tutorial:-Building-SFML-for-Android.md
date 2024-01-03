@@ -1,5 +1,5 @@
 ## Introduction
-Crosscompiling SFML for Android can be a bit tricky at times, depending on your host system. Unfortunately, it's not as straightforward as compiling SFML for the actual host machine. This guide is meant to help you get started. It won't go too far into detail. You'll still have to attain at least some knowledge on your own on how to properly utilize the Android SDK/NDK.
+Cross-compiling SFML for Android can be a bit tricky at times, depending on your host system. Unfortunately, it's not as straightforward as compiling SFML for the actual host machine. This guide is meant to help you get started. It won't go too far into detail. You'll still have to attain at least some knowledge on your own on how to properly utilize the Android SDK/NDK.
 
 These steps are experimental, feel free to edit this page and make improvements.
 
@@ -21,22 +21,26 @@ Before you can start, you'll need the proper development environment. Basically,
 * [CMake](https://cmake.org/download/)
 * Git
 * [Android SDK](https://developer.android.com/studio/index.html#downloads)
+  * If not automatically set, set `ANDROID_HOME` to the SDK directory (e.g. on Windows `C:\Users\[Username]\AppData\Local\Android\Sdk`)
 * [Android NDK](https://developer.android.com/ndk/downloads/index.html)
 * [Gradle](https://gradle.org)
+  * This requires Java (e.g. OpenJDK) and for the environment variable `JAVA_HOME` to be set
 
 ## Setup
 Before you can start, there are a few things to note, that will make the following steps easier.
 * Update your `PATH` environment variable to include the following paths:
-  * *[Path to CMake]*/bin
-  * *[Path to Git]*/bin
-  * *[Path to SDK]*/tools
-    * Note: On Mac, this can be found at /Users/[Username]/Library/Android/sdk/tools
-  * *[Path to SDK]*/platform-tools
-    * Note: On Mac, this can be found at /Users/[Username]/Library/Android/sdk/platform-tools
-  * *[Path to NDK]*
+  * `[Path to CMake]/bin`
+  * `[Path to Git]/bin`
+  * _(not applicable for Android Studio >2.2)_ `[Path to SDK]/tools`
+    * On macOS: This can be found at `/Users/[Username]/Library/Android/sdk/tools`
+  * `[Path to SDK]/platform-tools`
+    * On macOS: This can be found at `/Users/[Username]/Library/Android/sdk/platform-tools`
+    * On Windows: This can be found at `C:\Users\[Username]\AppData\Local\Android\Sdk\platform-tools`
+  * `[Path to NDK]`
+    * On Windows when installed through Android Studio: `C:\Users\[Username]\AppData\Local\Android\Sdk\ndk\[Version]`
 
   Make sure to use backslashes (`\`) for these paths on Windows.  
-  On Mac, use the command `sudo nano /etc/paths` to edit `PATH`. Make sure to escape any spaces with a backslash (`\`).  
+  On macOS, use the command `sudo nano /etc/paths` to edit `PATH`. Make sure to escape any spaces with a backslash (`\`).  
   Note: You may encounter further problems if your directory paths contain spaces. It is recommended you avoid spaces in any of your directories.  
 
 ## Retrieving and Building SFML
@@ -100,6 +104,6 @@ If all goes well then you can now install the apk to a device or emulator by run
 
 ## Troubleshooting
 
-### Windows 10 and Android build
+### A problem occurred evaluating project ':app'
 
-If you're running Windows 10, don't use the Power Shell, use the regular command line (cmd) to run the cmake and make commands.
+This can have multiple source of issue. Make sure all the environment variables are updated - close and re-open your terminal to be sure they are refreshed. Make sure `ANDROID_HOME` is set to the SDK directory.
