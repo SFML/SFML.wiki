@@ -106,4 +106,14 @@ If all goes well then you can now install the apk to a device or emulator by run
 
 ### A problem occurred evaluating project ':app'
 
-This can have multiple source of issue. Make sure all the environment variables are updated - close and re-open your terminal to be sure they are refreshed. Make sure `ANDROID_HOME` is set to the SDK directory.
+This just means that there was an error when trying to build the `app` part of the SFML android example. Check the actual error message below that line.
+
+### Failed to apply plugin 'com.android.application'
+
+This happens if the specified gradle version doesn't match. Change in `examples/android/build.gradle` the line `classpath 'com.android.tools.build:gradle:3.0.0'` to match at least `classpath 'com.android.tools.build:gradle:4.0.0'` or newer.
+
+### SDK location not found
+
+Make sure the follow environment variables are set to the SDK directory:
+- `ANDROID_SDK_ROOT` (e.g. on Windows `C:\Users\[Username]\AppData\Local\Android\Sdk`)
+- `ANDROID_HOME` (e.g. on Windows `C:\Users\[Username]\AppData\Local\Android\Sdk`)
