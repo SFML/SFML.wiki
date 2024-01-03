@@ -80,7 +80,7 @@ Follow these steps to download, build and install SFML:
   * If everything went fine, this should have copied the created binaries as well as header files and dependencies to your Android NDK's `source` directory.
   * You're now ready to use SFML in the NDK together with devices understanding the compiled target files (in this example `armeabi-v7a`).
 
-## Building and Executing the Android Example
+## Building and Executing the Android Example (SFML 2)
 Go into the example directory:
 
         cd SFML/examples/android
@@ -101,6 +101,27 @@ If this results in an error stating "Could not open terminal for stdout: could n
 If all goes well then you can now install the apk to a device or emulator by running
 
         gradle installDebug
+
+## Building and Executing the Android Example (SFML 3)
+Go into the example directory:
+
+        cd SFML/examples/android
+
+If the Android SDK isn't set as an environment variable then add a "local.properties" file with the following contents, specifying the android SDK path:
+
+        sdk.dir=/path/to/android-sdk
+
+Inside the `app/build.gradle.kts` file you may need to change `NDK_VERSION` and `ARCH_ABI` at the top of the file to match the values passed to CMake when building SFML. The value of `NDK_VERSION` needs to match the version inside `CMAKE_ANDROID_NDK`, while `ARCH_ABI` needs to be the same as the used `CMAKE_ANDROID_ARCH_ABI` value. If either of these are wrong (or if you forgot to install SFML), then running gradle in the next step will result in an error about SFMLConfig.cmake not being found.
+
+Now you should be able to build the project with Gradle:
+
+        ./gradlew assembleDebug
+
+If this results in an error stating "Could not open terminal for stdout: could not get termcap entry" then set the `TERM` variable to `dumb` (e.g. run `TERM=dumb ./gradlew build` on Linux).
+
+If all goes well then you can now install the apk to a device or emulator by running
+
+        ./gradlew installDebug
 
 ## Troubleshooting
 
