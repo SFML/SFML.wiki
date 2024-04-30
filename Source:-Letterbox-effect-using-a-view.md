@@ -14,10 +14,10 @@ This is achieved modifying the viewport of the view, so this will only work for 
 sf::View getLetterboxView(sf::View view, int windowWidth, int windowHeight) {
 
     // Compares the aspect ratio of the window to the aspect ratio of the view,
-    // and sets the view's viewport accordingly in order to archieve a letterbox effect.
+    // and sets the view's viewport accordingly in order to achieve a letterbox effect.
     // A new view (with a new viewport set) is returned.
 
-    float windowRatio = windowWidth / (float) windowHeight;
+    float windowRatio = (float) windowWidth / (float) windowHeight;
     float viewRatio = view.getSize().x / (float) view.getSize().y;
     float sizeX = 1;
     float sizeY = 1;
