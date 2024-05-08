@@ -15,3 +15,4 @@ Welcome to the section dedicated to Solution Designs (Blueprints) regarding the 
 * [[Window States and Styles|SD:-States-and-Styles]]
 * [[Windows Joystick API Improvements|SD: Windows Joystick API Improvements]]
 * [[System Information|SD: System Information]]
+* [[Multi-Monitor Support|SD: Multi-Monitor Support]]
