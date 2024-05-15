@@ -33,6 +33,7 @@ A **context** (usually OpenGL context) will have a size, which in most cases wil
 - Retrieve a list of monitors
 - Retrieve the primary monitor
 - Retrieve supported fullscreen resolutions for a specific monitor
+- Retrieve supported desktop resolutions for a specific monitor
 
 ## API
 
