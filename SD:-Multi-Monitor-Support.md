@@ -20,9 +20,11 @@ Looking at the bigger picture you have three objects interacting with each other
 - Window
 - Context
 
-A monitor can provide information about its available/supported resolutions, be it for fullscreen or desktop modes. It's also the one that has a specific color bit depth set.
+A **monitor** can provide information about its available/supported resolutions, be it for fullscreen or desktop modes. It's also the one that has a specific color bit depth set.
 
-The window
+A **window** can have a size either in a floating of fullscreen state. It can also have other states (minimized, maximized), as well as different styling (usually only relevant in floating state).
+
+A **context** (usually OpenGL context) will have a size, which in most cases will match the window's size, and a color bit depth, which in most cases will match the monitor's color bit depth.
 
 ## Use Cases
 
