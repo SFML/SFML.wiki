@@ -4,9 +4,25 @@ SFML 1 & 2 don't provide any API to the user to infer monitor information nor an
 
 Currently, SFML will always use the default monitor, which is usually the primary monitor.
 
+`sf::VideoMode` serves multiple purposes:
+- Querying desktop (`getDesktopMode`) and fullscreen resolutions (`getFullscreenModes`) of the "default" monitor
+- Hold a fullscreen resolution or window size
+- Hold a color bit depth (`bitsPerPixel`)
+
 # Traget Situation
 
 ## Overview
+
+![Multi-Monitor](https://github.com/SFML/SFML/assets/920861/82571eb5-4b72-481e-a999-e0e6084e7fb0)
+
+Looking at the bigger picture you have three objects interacting with each other:
+- Monitor / Display
+- Window
+- Context
+
+A monitor can provide information about its available/supported resolutions, be it for fullscreen or desktop modes. It's also the one that has a specific color bit depth set.
+
+The window
 
 ## Use Cases
 
@@ -17,3 +33,5 @@ Currently, SFML will always use the default monitor, which is usually the primar
 - Retrieve supported fullscreen resolutions for a specific monitor
 
 ## API
+
+## Naming
