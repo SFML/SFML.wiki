@@ -38,8 +38,7 @@ A **context** (usually OpenGL context) will have a size, which in most cases wil
 
 ## Naming
 
-> There are 2 hard problems in computer science: cache invalidation, naming things, and off-by-1 errors.
-
+> There are 2 hard problems in computer science: cache invalidation, naming things, and off-by-1 errors.  
 > -- [Leon Bambrick](https://twitter.com/secretGeek/status/7269997868)
 
 I think there's a good argument to be had, why *monitor* is too specific, given that it mostly refers to a device purpose build to the PC. While *display* is much more generic in anything that can display something (monitor, phone screen, tv, etc.), while still representing a complete displaying device. A *screen* limits itself to just the displaying surface and doesn't represent the specific device itself, as such I feel it's unfit, since certain properties aren't direct properties of the physical surface itself. Then there could be a generic term like *VideoDevice*, which might be technically correct, but not something anyone would really use when talking about a monitor or display, plus it most likely will cause confusion with people thinking it's about video playback.
