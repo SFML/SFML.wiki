@@ -6,10 +6,10 @@ Currently, SFML will always use the default monitor, which is usually the primar
 
 `sf::VideoMode` serves multiple purposes:
 - Querying desktop (`getDesktopMode`) and fullscreen resolutions (`getFullscreenModes`) of the "default" monitor
-- Hold a fullscreen resolution or window size
+- Hold a fullscreen resolution (for fullscreen windows) or window size (for non-fullscreen windows)
 - Hold a color bit depth (`bitsPerPixel`)
 
-# Traget Situation
+# Target Situation
 
 ## Overview
 
@@ -28,12 +28,12 @@ A **context** (usually OpenGL context) will have a size, which in most cases wil
 
 ## Use Cases
 
-- Create a window on a specific monitor
+- Create a fullscreen window on a specific monitor
 - Provide a sensible default monitor for most users
 - Retrieve a list of monitors
 - Retrieve the primary monitor
 - Retrieve supported fullscreen resolutions for a specific monitor
-- Retrieve supported desktop resolutions for a specific monitor
+- Retrieve the desktop resolution and location for a specific monitor
 
 ## API
 
