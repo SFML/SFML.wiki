@@ -29,6 +29,8 @@ This is the approach that SDL has chosen in late 2023. See [the discussion](http
 
 This has also been the approach for specific implementations in [#1601](https://github.com/SFML/SFML/pull/1601) and [#1604](https://github.com/SFML/SFML/pull/1604).
 
+Example implementation: https://github.com/SFML/SFML/compare/master...JonnyPtn:resize_callback
+
 ### Threading
 
 This is the approach that Allegro has been using for quite a while, see [here](https://github.com/liballeg/allegro5/blob/master/src/win/wwindow.c#L993-L1011).
