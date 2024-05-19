@@ -16,7 +16,7 @@ Currently, SFML will always use the default monitor, which is usually the primar
 ![Multi-Monitor](https://github.com/SFML/SFML/assets/920861/82571eb5-4b72-481e-a999-e0e6084e7fb0)
 
 Looking at the bigger picture you have three objects interacting with each other:
-- Monitor / Display
+- Monitor / Display (These terms are used interchangeably on this wiki page to refer to the same concept)
 - Window
 - Context
 
@@ -53,6 +53,10 @@ This Chapter contains only the necessary breaking changes in the API compared to
 ### Rationale
 * **`WindowState` separated from fullscreen/windowed**:  
 Different platforms support different combinations of FullscreenState x WindowState: For example on windows you can minimize a fullscreen window just like a windowed window, on macos you cannot.
+* **`Display` class vs platform-independent `DisplayIndex` type**:  
+- Index would require querying and sorting all the displays upon every usage of a display. This is somewhat wasteful compared to a direct `Display` class, but low impact overall due to infrequent usage of the monitor API.
+- `DisplayIndex` lends itself slightly better to functions with default parameters, while a `Display` class is more explicit.
+    - However default displayparameter should not be overused. `Window(display = default_display)` is okay, `VideoMode::getDesktopMode(display = default_display`) is not because the `VideoMode` concept does not make any sense outside of the context of a specific monitor. Therefore, `Display::getDesktopMode()` is the better option in this case.
 
 
 
