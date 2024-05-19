@@ -80,6 +80,8 @@ Different platforms support different combinations of FullscreenState x WindowSt
 > There are 2 hard problems in computer science: cache invalidation, naming things, and off-by-1 errors.  
 > -- [Leon Bambrick](https://twitter.com/secretGeek/status/7269997868)
 
+### Monitor / Display / Screen
+
 I think there's a good argument to be had, why *monitor* is too specific, given that it mostly refers to a device purpose build to the PC. While *display* is much more generic in anything that can display something (monitor, phone screen, tv, etc.), while still representing a complete displaying device. A *screen* limits itself to just the displaying surface and doesn't represent the specific device itself, as such I feel it's unfit, since certain properties aren't direct properties of the physical surface itself. Then there could be a generic term like *VideoDevice*, which might be technically correct, but not something anyone would really use when talking about a monitor or display, plus it most likely will cause confusion with people thinking it's about video playback.
 
 Library/API | Term Used
@@ -91,3 +93,11 @@ macOS | Display
 Windows API | [Monitor](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmonitorinfoa) / [Display](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-changedisplaysettingsw)
 
 Personally, I'm leaning more towards **Display**, but it feels like **Monitor** is also a perfectly valid naming.
+
+### Primary / Default / Main
+
+OS | Term Used
+-- | --
+Windows | Primary
+macOS | Main display
+Linux | Primary
