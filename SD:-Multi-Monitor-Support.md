@@ -40,6 +40,22 @@ A **context** (usually OpenGL context) will have a size, which in most cases wil
 Given below is a proposed API architecture, some details unrelated to Monitor support were ommitted.
 ![display_architecture drawio](https://github.com/SFML/SFML/assets/6313423/b07ce6e6-5a6a-4c8c-9fc7-bc8068254611)
 
+### List of Breaking Changes from API 2.x
+This Chapter contains only the necessary breaking changes in the API compared to 2.x. Everything that is not in this list, can be added at a later time in the 3.x lifecycle.
+1. **`VideoMode::getDesktopMode()`/`VideoMode::getFullscreenModes()` -> `auto display = Display::getDefaultDisplay(); display.getDesktopMode()`**:  
+    - Currently these functions make the assumption that you are only interested in the default monitor. It is not possible to get this information about other monitors.
+    - The `VideoMode`s are very much linked to the monitor they are being requested from, and it is not a good idea to add an overload `VideoMode::getDesktopMode(Display display = Display::Default)` as this would encourage writing deceptive code. For this reason, it is better to outright remove the 2.x functions and replace them with something else.
+2. **`Window::Window()`**:  
+    - This constructor needs to be made aware of what monitor to spawn the fullscreen window on.
+    - This constructor should be made aware of what position to spawn the windowed window on.
+    - Rather than pile on even more arguments that are conditionally useless depending on the fullscreen/windowed switch, this is a good opportunity to address this now.
+
+### Rationale
+* **`WindowState` separated from fullscreen/windowed**:  
+Different platforms support different combinations of FullscreenState x WindowState: For example on windows you can minimize a fullscreen window just like a windowed window, on macos you cannot.
+
+
+
 ## Naming
 
 > There are 2 hard problems in computer science: cache invalidation, naming things, and off-by-1 errors.  
