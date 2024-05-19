@@ -37,6 +37,9 @@ A **context** (usually OpenGL context) will have a size, which in most cases wil
 
 ## API
 
+Given below is a proposed API architecture, some details unrelated to Monitor support were ommitted.
+![display_architecture drawio](https://github.com/SFML/SFML/assets/6313423/b07ce6e6-5a6a-4c8c-9fc7-bc8068254611)
+
 ## Naming
 
 > There are 2 hard problems in computer science: cache invalidation, naming things, and off-by-1 errors.  
