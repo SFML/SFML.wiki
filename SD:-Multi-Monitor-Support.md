@@ -37,6 +37,7 @@ A **context** (usually OpenGL context) will have a size, which in most cases wil
 - Retrieve supported resolutions for a specific monitor
 - Retrieve the active resolution of a selected monitor
 - Retrieve the monitor a window is currently on
+- Retrieve the active bit depth of a selected monitor
 
 ### Secondary
 
@@ -47,6 +48,7 @@ A **context** (usually OpenGL context) will have a size, which in most cases wil
 ### Tertiary
 
 - Retrieve the relative relation of the monitors to each other
+- Retrieve the active color format of a selected monitor
 
 ## API
 
