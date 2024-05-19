@@ -28,12 +28,25 @@ A **context** (usually OpenGL context) will have a size, which in most cases wil
 
 ## Use Cases
 
-- Create a fullscreen window on a specific monitor
+### Primary
+
+- Create a window on a specific monitor
 - Provide a sensible default monitor for most users
-- Retrieve a list of monitors
-- Retrieve the primary monitor
-- Retrieve supported fullscreen resolutions for a specific monitor
-- Retrieve the desktop resolution and location for a specific monitor
+- Retrieve a list of available monitors
+- Retrieve the primary (or default) monitor
+- Retrieve supported resolutions for a specific monitor
+- Retrieve the active resolution of a selected monitor
+- Retrieve the monitor a window is currently on
+
+### Secondary
+
+- Retrieve the refresh rates for a specific monitor
+- Retrieve the active refresh rate of a selected monitor
+- Change the refresh rate of a monitor
+
+### Tertiary
+
+- Retrieve the relative relation of the monitors to each other
 
 ## API
 
