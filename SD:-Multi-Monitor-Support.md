@@ -42,18 +42,18 @@ Given below is a proposed API architecture, some details unrelated to Monitor su
 
 ### List of Breaking Changes from API 2.x
 This Chapter contains only the necessary breaking changes in the API compared to 2.x. Everything that is not in this list, can be added at a later time in the 3.x lifecycle.
-1. **`VideoMode::getDesktopMode()`/`VideoMode::getFullscreenModes()` -> `auto display = Display::getDefaultDisplay(); display.getDesktopMode()`**:  
-    - Currently these functions make the assumption that you are only interested in the default monitor. It is not possible to get this information about other monitors.
-    - The `VideoMode`s are very much linked to the monitor they are being requested from, and it is not a good idea to add an overload `VideoMode::getDesktopMode(Display display = Display::Default)` as this would encourage writing deceptive code. For this reason, it is better to outright remove the 2.x functions and replace them with something else.
-2. **`Window::Window()`**:  
-    - This constructor needs to be made aware of what monitor to spawn the fullscreen window on.
-    - This constructor should be made aware of what position to spawn the windowed window on.
-    - Rather than pile on even more arguments that are conditionally useless depending on the fullscreen/windowed switch, this is a good opportunity to address this now.
+#### `VideoMode::getDesktopMode()`/`VideoMode::getFullscreenModes()` -> `auto display = Display::getDefaultDisplay(); display.getDesktopMode()`:  
+- Currently these functions make the assumption that you are only interested in the default monitor. It is not possible to get this information about other monitors.
+- The `VideoMode`s are very much linked to the monitor they are being requested from, and it is not a good idea to add an overload `VideoMode::getDesktopMode(Display display = Display::Default)` as this would encourage writing deceptive code. For this reason, it is better to outright remove the 2.x functions and replace them with something else.
+#### `Window::Window()`:  
+- This constructor needs to be made aware of what monitor to spawn the fullscreen window on.
+- This constructor should be made aware of what position to spawn the windowed window on.
+- Rather than pile on even more arguments that are conditionally useless depending on the fullscreen/windowed switch, this is a good opportunity to address this now.
 
 ### Rationale
-* **`WindowState` separated from fullscreen/windowed**:  
+#### `WindowState` separated from fullscreen/windowed:  
 Different platforms support different combinations of FullscreenState x WindowState: For example on windows you can minimize a fullscreen window just like a windowed window, on macos you cannot.
-* **`Display` class vs platform-independent `DisplayIndex` type**:  
+#### platform-independent `Display` class vs platform-independent `DisplayIndex` type:  
 - Index would require querying and sorting all the displays upon every usage of a display. This is somewhat wasteful compared to a direct `Display` class, but low impact overall due to infrequent usage of the monitor API.
 - `DisplayIndex` lends itself slightly better to functions with default parameters, while a `Display` class is more explicit.
     - However default displayparameter should not be overused. `Window(display = default_display)` is okay, `VideoMode::getDesktopMode(display = default_display`) is not because the `VideoMode` concept does not make any sense outside of the context of a specific monitor. Therefore, `Display::getDesktopMode()` is the better option in this case.
