@@ -17,3 +17,4 @@ Welcome to the section dedicated to Solution Designs (Blueprints) regarding the 
 * [[System Information|SD: System Information]]
 * [[Multi-Monitor Support|SD: Multi-Monitor Support]]
 * [[Render while Resizing|SD: Render while Resizing]]
+* [[Font Size Information|SD: Font Size Information]]
