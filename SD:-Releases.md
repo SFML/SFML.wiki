@@ -105,7 +105,7 @@ This would most likely require changing either libs that we usually package or t
     - [ ] [sound_capture](https://github.com/SFML/SFML.Net/blob/master/examples/sound_capture/sound_capture.csproj#L9)
     - [ ] [visualbasic](https://github.com/SFML/SFML.Net/blob/master/examples/visualbasic/visualbasic.vbproj#L10)
     - [ ] [window](https://github.com/SFML/SFML.Net/blob/master/examples/window/window.csproj#L9)
-- [ ] Rung clean & rebuild in Release mode
+- [ ] Run clean & rebuild in Release mode
 - [ ] Testing - Using a local NuGet source
   - [ ] macOS - To ensure the correct configuration between CSFML and SFML.Net
   - [ ] Windows
