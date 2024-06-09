@@ -109,6 +109,7 @@ This would most likely require changing either libs that we usually package or t
 - [ ] Testing - Using a local NuGet source
   - [ ] macOS - To ensure the correct configuration between CSFML and SFML.Net
   - [ ] Windows
+- [ ] Tag release commit
 - [ ] Ensure that only one set of `*.nupkg` exist in `bin/Release`
 - [ ] Run `PushNuGet.ps1` or `pushnuget.sh` and provide the NuGet API key as parameter
 - [ ] Create a [GitHub Release](https://github.com/SFML/SFML.Net/releases)
