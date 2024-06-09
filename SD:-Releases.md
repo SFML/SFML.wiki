@@ -92,3 +92,29 @@ This would most likely require changing either libs that we usually package or t
   - [ ] in the [CMakeLists.txt](https://github.com/SFML/CSFML/blob/master/CMakeLists.txt#L16)
   - [ ] in the [Config.h header](https://github.com/SFML/CSFML/blob/master/include/SFML/Config.h#L32-L34)
   - [ ] in the [CSFML.csproj](https://github.com/SFML/CSFML/blob/master/tools/nuget/CSFML/CSFML.csproj#L10) for the NuGet release
+
+## SFML.Net Release Check List
+
+- [ ] Update the version
+  - [ ] in the [SFML.NuGet.props](https://github.com/SFML/SFML.Net/blob/master/SFML.NuGet.props#L8)
+  - [ ] in the examples
+    - [ ] [netcore](https://github.com/SFML/SFML.Net/blob/master/examples/netcore/netcore.csproj#L6)
+    - [ ] [opengl](https://github.com/SFML/SFML.Net/blob/master/examples/opengl/opengl.csproj#L9)
+    - [ ] [shader](https://github.com/SFML/SFML.Net/blob/master/examples/shader/shader.csproj#L9)
+    - [ ] [sound](https://github.com/SFML/SFML.Net/blob/master/examples/sound/sound.csproj#L9)
+    - [ ] [sound_capture](https://github.com/SFML/SFML.Net/blob/master/examples/sound_capture/sound_capture.csproj#L9)
+    - [ ] [visualbasic](https://github.com/SFML/SFML.Net/blob/master/examples/visualbasic/visualbasic.vbproj#L10)
+    - [ ] [window](https://github.com/SFML/SFML.Net/blob/master/examples/window/window.csproj#L9)
+- [ ] Rung clean & rebuild in Release mode
+- [ ] Testing - Using a local NuGet source
+  - [ ] macOS - To ensure the correct configuration between CSFML and SFML.Net
+  - [ ] Windows
+- [ ] Ensure that only one set of `*.nupkg` exist in `bin/Release`
+- [ ] Run `PushNuGet.ps1` or `pushnuget.sh` and provide the NuGet API key as parameter
+- [ ] Create a [GitHub Release](https://github.com/SFML/SFML.Net/releases)
+- [ ] Update the website
+  - [ ] [English](https://github.com/SFML/SFML-Website/blob/master/download/sfml.net/index.php)
+  - [ ] [French](https://github.com/SFML/SFML-Website/blob/master/download/sfml.net/index-fr.php)
+- [ ] Update the binding page
+  - [ ] [English](https://github.com/SFML/SFML-Website/blob/master/download/bindings.php)
+  - [ ] [French](https://github.com/SFML/SFML-Website/blob/master/download/bindings-fr.php)
