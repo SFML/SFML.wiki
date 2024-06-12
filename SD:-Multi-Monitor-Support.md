@@ -73,6 +73,36 @@ Different platforms support different combinations of FullscreenState x WindowSt
 - `DisplayIndex` lends itself slightly better to functions with default parameters, while a `Display` class is more explicit.
     - However default displayparameter should not be overused. `Window(display = default_display)` is okay, `VideoMode::getDesktopMode(display = default_display`) is not because the `VideoMode` concept does not make any sense outside of the context of a specific monitor. Therefore, `Display::getDesktopMode()` is the better option in this case.
 
+### Example Interfaces
+
+```cpp
+    // Provide a sensible default monitor for most users (i.e. as-is)
+    sf::RenderWindow window = sf::RenderWindow{size, title, style, state, contextSettings};
+    sf::RenderWindow window = sf::RenderWindow{size, title, state, contextSettings};
+    sf::RenderWindow window = sf::RenderWindow{handle, contextSettings};
+
+    // Retrieve a list of available monitors
+    std::vector<sf::Display> displays = sf::Display::getAllDisplays();
+
+    // Retrieve the primary (or default) monitor
+    sf::Display display = sf::Display::getPrimaryDisplay();
+
+    // Retrieve supported resolutions for a specific monitor
+    std::vector<sf::Vector2u> resolution = display.getResolutions();
+
+    // Retrieve the active resolution of a selected monitor
+    sf::Vector2u resolution = display.getResolution();
+
+    // Retrieve the active bit depth of a selected monitor
+    int bitDepth = display.getBitDepth();
+
+    // Create a window on a specific monitor
+    sf::RenderWindow window = sf::RenderWindow{display, size, title, style, state, contextSettings};
+    sf::RenderWindow window = sf::RenderWindow{display, size, title, state, contextSettings};
+
+    // Retrieve the monitor a window is currently on
+    sf::Display display = window.getDisplay();
+```
 
 
 ## Naming
