@@ -92,7 +92,8 @@ X11 | Screen/Display
 macOS | Display
 Windows API | [Monitor](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmonitorinfoa) / [Display](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-changedisplaysettingsw)
 
-Personally, I'm leaning more towards **Display**, but it feels like **Monitor** is also a perfectly valid naming.
+Initially I've been leaning more towards **Display**, but it felt like **Monitor** was also a perfectly valid naming.  
+After writing some pseudo code, I feel like **Display** gets more in the way, as it can be used as verb and noun and already has a usage as verb on the window (`window.display()`). Talking about "Display API" also makes it ambiguous whether this is about a rendering API or monitor API. As such I feel like **Display** is not a clear enough term and I believe that **Monitor**, while technically maybe a bit too specific, is unambiguous and everyone will immediately know, what you're referring to ("put the window on monitor 1" vs" put the window on display 1").
 
 ### Primary / Default / Main
 
