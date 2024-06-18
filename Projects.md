@@ -88,3 +88,4 @@ Welcome to the section dedicated to projects using/for SFML.
 * [C++] [Tao's Adventure](https://github.com/shaswata56/Taos-Adventure): It is a simple 2D adventure platformer game. Build from scratch using C++ and SFML . (by [shaswata56](https://github.com/shaswata56) and [KhanShaheb34](https://github.com/KhanShaheb34))
 * [C++] [Wallbreaker](https://github.com/abodelot/wallbreaker): A Breakout clone. Includes a level editor.
 * [C++] [Chest hunter](https://github.com/makarenk0/SFML2dGame): 2d platformer with own map editor, open all doors and find all chests. Features: polygons collision system, particles system(OpenGl), map editor. (by [makarenk0](https://github.com/makarenk0))
+* [C++] [Tetris](https://github.com/pixelcarrot/tetris): A 2d tetris game written in C++. (by [pixelcarrot](https://github.com/pixelcarrot))
