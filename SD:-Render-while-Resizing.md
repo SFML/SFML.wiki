@@ -16,6 +16,8 @@ One of the main concerns from users is, that they get a smearing effect while re
 
 ## Target Situation
 
+See also the open issue: [#3016](https://github.com/SFML/SFML/issues/3016)
+
 There are multiple potential approaches to solve this and none of them are trivial. Some will also not solve the issue for all the shown situations.
 
 - Callback
