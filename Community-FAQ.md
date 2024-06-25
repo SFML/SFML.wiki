@@ -23,7 +23,7 @@ The remaining entries here on the unofficial FAQ are maintained by the community
 No, SFML does not have a GUI module integrated into it, nor does it have an official GUI package; however, [you can use nearly any OpenGL-based GUI library with SFML](#libraries-gui-lib). Here is a (incomplete) list of commonly used GUI libraries:
 
 * [CEGUI](http://cegui.org.uk/content/getting-started)
-* [dear imgui](https://github.com/ocornut/imgui) and it's SFML-intended counterpart [imgui-sfml](https://github.com/eliasdaler/imgui-sfml)
+* [dear imgui](https://github.com/ocornut/imgui) and its SFML-intended counterpart [imgui-sfml](https://github.com/eliasdaler/imgui-sfml)
 * [Guichan](https://code.google.com/p/guichan/)
 * [libRocket](https://github.com/libRocket/libRocket)
 * [Nuklear](https://github.com/Immediate-Mode-UI/Nuklear)
