@@ -19,7 +19,7 @@ Welcome to the section dedicated to projects using/for SFML.
 * [C++] [Swoosh](https://github.com/TheMaverickProgrammer/Swoosh): Header-only mini library for activity management and segues. Create complex transitions with easein functions, timers, action lists, and shaders with minimal code all while being human-readable friendly. Comes with extra utility functions specific to but not limited to games.
 * [C++] [[Zoost & Zoom libraries|Project:-Zoost-and-Zoom]]: Geometric objects, customizable shapes, animation tools & light rendering.
 * [C++] [[Thor|Project:-Thor]]: Particle systems, animations, pausable clocks, vector functions, resource/event handling, triangulations, and much more...
-* [C++] [BZeps-SFML-Snippets](https://github.com/BarrensZeppelin/BZeps-SFML-Snippets): Particle System, Animation & Tileset support and other good stuffs. Currently in development, any help/pull requests greatly appreciated!
+* [C++] [BZeps-SFML-Snippets](https://github.com/BarrensZeppelin/BZeps-SFML-Snippets): Particle System, Animation & Tileset support and other good stuff. Currently in development, any help/pull requests greatly appreciated!
 * [Ruby] [[GDE|Project:-Groogy's-Development-Environment]]: An environment for rbSFML that helps out with development.
 * [C++] [Selba Ward](http://en.sfml-dev.org/forums/index.php?topic=19496): collection of generic, reusable and flexible drawable objects for SFML (by [Hapax](https://github.com/hapaxia))
 * [C++] [SFMLMath](https://github.com/wagnrd/SFMLMath): Simple header-only vector math library for SFML. It uses the built-in vector types to keep the usage as natural and SFML-like as possible (by [wagnrd](https://github.com/wagnrd))
