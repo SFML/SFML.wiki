@@ -26,3 +26,7 @@ With minimal consuming API changes, allow applications to receive input on both 
 | Header | dinput.h | xinput.h | hidpi.h, winuser.h | winrt/Windows.Gaming.Input.h | gameinput.h |
 | Header file found in | Windows SDK | Windows SDK | Windows SDK | Windows SDK | Microsoft GDK |
 | API Style | NanoCOM | Simple C-API | Windows Messaging and HID | WinRT classes | NanoCOM | 
+
+## Additional Information
+
+- https://github.com/GuidoBisocoli/SFML_GamepadSupport
