@@ -20,6 +20,7 @@ Welcome to the section dedicated to Solution Designs (Blueprints) regarding the 
 * [[SFML 3: Breaking Changes|SD:-SFML-3:-Breaking-Changes]]
 * [[C++17 Support|SD:-CPP-17-Support]]
 * [[Error Handling|SD:-Error-Handling]]
+* [[Graphics API FAQ|SD:-Graphics-API-FAQ]]
 
 ## SFML 2.6
 
