@@ -20,6 +20,7 @@ Welcome to the section dedicated to external tutorials about SFML. Don't forget 
 * [[Build SFML's dependencies|Tutorial:-Build-SFML's-dependencies]]
 * [[Build SFML for Steam on Linux|Tutorial:-Build-SFML-for-Steam-on-Linux]]
 * [[Create an empty project using premake5|Tutorial:-Create-an-empty-project-using-premake5]]
+* [Building self-contained SFML app bundles on macOS with CMake](https://ryouze.net/posts/sfml-cmake-macos/)
 
 ### Events
 
