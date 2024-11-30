@@ -145,7 +145,7 @@ window.draw(map);
 
 ## The `mapPixel/CoordsToCoords/Pixel(…)` function
 
-As we've seen in the paragraph with the source rectangle it's not very intuitive to work with those two coordinate system. It's also pretty hard to determine by hand at which position for instance your mouse cursor is located relative to the view underneath. But why would you want to do this by hand, since SFML has already a build in functions that will do the heavy lifting for you, namely [`mapPixelToCoords(…)`](https://www.sfml-dev.org/documentation/2.4.1/classsf_1_1RenderTarget.php#a46eb08f775dd1420d6207ea87dde6e54) and [`mapCoordsToPixel(…)`](https://www.sfml-dev.org/documentation/2.4.1/classsf_1_1RenderTarget.php#a7a2d427bdb9bd8f9f456fcf82813aa60)?
+As we've seen in the paragraph with the source rectangle it's not very intuitive to work with those two coordinate system. It's also pretty hard to determine by hand at which position for instance your mouse cursor is located relative to the view underneath. But why would you want to do this by hand, since SFML has already a build in functions that will do the heavy lifting for you, namely [`mapPixelToCoords(…)`](https://www.sfml-dev.org/documentation/latest/classsf_1_1RenderTarget.php#a46eb08f775dd1420d6207ea87dde6e54) and [`mapCoordsToPixel(…)`](https://www.sfml-dev.org/documentation/latest/classsf_1_1RenderTarget.php#a7a2d427bdb9bd8f9f456fcf82813aa60)?
 
 The functions do exactly what their name suggest:
 
@@ -160,11 +160,11 @@ These functions are quite essential and very useful, e.g. you've moved your view
 
 I've created a small application which packs up every introduced concept. The code isn't the prettiest but contains a lot of more or less useful comments. I also provide a package that contains just the images presented in this blog post and since maybe some people want both, I've created one that contains everything.
 
-* [Code Package](https://dev.my-gate.net/wp-content/uploads/2012/06/code.zip) (392 KB)
-* [Image Package](https://dev.my-gate.net/wp-content/uploads/2012/06/images.zip) (801 KB)
-* [Full Package](https://dev.my-gate.net/wp-content/uploads/2012/06/complete.zip) (1.16 MB)
+* [Code Package](https://duerrenberger.dev/blog/wp-content/uploads/2012/06/code.zip) (392 KB)
+* [Image Package](https://duerrenberger.dev/blog/wp-content/uploads/2012/06/images.zip) (801 KB)
+* [Full Package](https://duerrenberger.dev/blog/wp-content/uploads/2012/06/complete.zip) (1.16 MB)
 
-Direct questions to this article can be made on the [forum](https://en.sfml-dev.org/forums/index.php?topic=8334) or on my [blog](https://dev.my-gate.net/2012/06/using-sfview/). Feel free to edit/correct mistakes on this wiki entry!
+Direct questions to this article can be made on the [forum](https://en.sfml-dev.org/forums/index.php?topic=8334) or on my [blog](https://duerrenberger.dev/blog/2012/06/using-sfview/). Feel free to edit/correct mistakes on this wiki entry!
 
 ## Full Package main.cpp Updated for SFML v2
 
