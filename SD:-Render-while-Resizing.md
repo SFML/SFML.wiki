@@ -43,4 +43,4 @@ This approach is a bit more involved, as you'll introduce threading and two wind
 
 ### Custom Resize Handler
 
-If you handle `WM_SYSCOMMAND` yourself, you could also provide your own resize handler, as for example provided with [LooplessSizeMove](https://sourceforge.net/p/win32loopl/code/ci/default/tree/LooplessSizeMove.c).
+On Windows, if you handle `WM_SYSCOMMAND` yourself, you could also provide your own resize handler, as for example provided with [LooplessSizeMove](https://sourceforge.net/p/win32loopl/code/ci/default/tree/LooplessSizeMove.c).
