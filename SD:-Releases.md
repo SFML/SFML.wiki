@@ -3,9 +3,10 @@ This page serves both as a way to document the release process and as a way to s
 ## Release Check List
 
 - [ ] Update SFML version
-    - [ ] In [CMake](https://github.com/SFML/SFML/blob/master/CMakeLists.txt#L55)
-    - [ ] In the [config header](https://github.com/SFML/SFML/blob/master/include/SFML/Config.hpp#L30)
-    - [ ] In the [find_package example](https://github.com/SFML/SFML/blob/master/cmake/SFMLConfig.cmake.in#L17)
+    - [ ] In [CMake](https://github.com/SFML/SFML/blob/master/CMakeLists.txt#L32)
+    - [ ] In the [config header](https://github.com/SFML/SFML/blob/master/include/SFML/Config.hpp#L31)
+    - [ ] Mark it as official release in the [config header](https://github.com/SFML/SFML/blob/master/include/SFML/Config.hpp#L34)
+    - [ ] In the [find_package example](https://github.com/SFML/SFML/blob/master/cmake/SFMLConfig.cmake.in#L16)
     - [ ] In the [info.plist](https://github.com/SFML/SFML/blob/master/examples/assets/info.plist#L20)
 - [ ] Update the changelog
     - [ ] In the [repository](https://github.com/SFML/SFML/blob/master/changelog.md)
