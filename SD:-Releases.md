@@ -4,6 +4,7 @@ This page serves both as a way to document the release process and as a way to s
 
 - [ ] Update SFML version
     - [ ] In [CMake](https://github.com/SFML/SFML/blob/master/CMakeLists.txt#L32)
+    - [ ] Mark it as official release in [CMake](https://github.com/SFML/SFML/blob/master/CMakeLists.txt#L34)
     - [ ] In the [config header](https://github.com/SFML/SFML/blob/master/include/SFML/Config.hpp#L31)
     - [ ] Mark it as official release in the [config header](https://github.com/SFML/SFML/blob/master/include/SFML/Config.hpp#L34)
     - [ ] In the [find_package example](https://github.com/SFML/SFML/blob/master/cmake/SFMLConfig.cmake.in#L16)
