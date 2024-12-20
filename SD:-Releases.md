@@ -42,6 +42,7 @@ This page serves both as a way to document the release process and as a way to s
     - [ ] Update the existing [forum thread](https://en.sfml-dev.org/forums/index.php?topic=76.15)
     - [ ] [Tweet](https://twitter.com/sfmldev) about the new version
     - [ ] Write a post on [Fosstodon](https://fosstodon.org/@sfml) about the new version
+    - [ ] Write a post on [Bluesky](https://bsky.app/profile/sfml.bsky.social) about the new version
     - [ ] Post about the new version on Reddit (r/sfml & r/cpp)
     - [ ] at-everyone in Discord for the new release
     - [ ] Update IRC channel description (boxbox)
