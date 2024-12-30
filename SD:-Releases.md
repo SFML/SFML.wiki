@@ -1,4 +1,5 @@
 - [[Release Checklist|SD: Release Checklist]]
+- Social Accounts
 
 ## Release Builds 3.x
 
