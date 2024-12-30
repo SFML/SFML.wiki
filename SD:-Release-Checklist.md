@@ -11,7 +11,7 @@ This page serves both as a way to document the release process and as a way to s
     - [ ] In the [info.plist](https://github.com/SFML/SFML/blob/master/examples/assets/info.plist#L20)
 - [ ] Update the changelog
     - [ ] In the [repository](https://github.com/SFML/SFML/blob/master/changelog.md)
-    - [ ] On the [website](https://github.com/SFML/SFML-Website/blob/master/changelog.php)
+    - [ ] On the [website](https://github.com/SFML/SFML-Website/blob/master/pages/development/changelog.md)
 - [ ] Update the website
     - [ ] Update the documentation
         - [ ] Create a new [doxygen script](https://github.com/SFML/SFML-Website/tree/master/documentation/priv)
