@@ -1,3 +1,6 @@
+- Download old SDKs: https://github.com/phracker/MacOSX-SDKs
+- Copy to `/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs`
+
 ## arm64
 
 ```
