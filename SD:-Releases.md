@@ -1,5 +1,4 @@
 - [[Release Checklist|SD: Release Checklist]]
-- Test
 
 ## Release Builds 3.x
 
