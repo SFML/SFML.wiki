@@ -31,7 +31,7 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C++11] [[Vertex Vector|Source:-VertexVector]]: drawable alternative to VertexArray that supports emplacement and foreach loops
 * [C++] [[Simple bouncing ball example|Source:-Bouncing-ball]]: Simple example showing how you can bounce a ball around a window.
 * [C++] [[Sprite3d|Source:-Sprite3d]]: A class similar to SFML's standard sprite that also includes ability to rotate around all three axes (by [Hapax](https://github.com/hapaxia))
-* [C++] [[Simple Sprite Batcher|Source:-Simple-Sprite-Batcher]] Small, simple class that automatically batches normal sprites and draws them all together with one draw call. (by [Hapaxia](https://github.com/hapaxia))
+* *<SFML 3>* [C++] [[Simple Sprite Batcher|Source:-Simple-Sprite-Batcher]] Small, simple class that automatically batches normal sprites and draws them all together with one draw call. (by [Hapaxia](https://github.com/hapaxia))
 
 ## Shaders
 * [C++] [[Heat Haze Shader|Source:-HeatHazeShader]]: Simple shader that produces a heat haze effect using SFML (by [binary1248](https://github.com/binary1248))
@@ -66,15 +66,15 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C++] [[Analog Clock|Source:-Analog-Clock]] A simple program to draw a basic 2d analog clock.
 * [C++] [[Letterbox effect:|Source:-Letterbox-effect-using-a-view]] A small example to archieve a letterbox effect when resizing the window, having black bars appear either horizontally or vertically to keep the view's aspect ratio.
 * [C++] [[Zoom View At|Source:-Zoom-View-At-(specified-pixel)]] Free function that zooms a view at a specified pixel rather the centre of the window/view.
-* [C++11] [[Rectangular Boundary Collision|Source:-Rectangular-Boundary-Collision]] Templated free function that tests collision of any two objects using their local boundary box; this is not simply AABB collision. (by [Hapax](https://github.com/hapaxia))
+* *<SFML 3>* [C++] [[Rectangular Boundary Collision|Source:-Rectangular-Boundary-Collision]] Templated free function that tests collision of any two objects using their local boundary box; this is not simply AABB collision. (by [Hapax](https://github.com/hapaxia))
 * [C++] [[Rotate View At|Source:-Rotate-View-At-(specified-co‐ordinate)]] Free function that rotates a view at any specified co-ordinate rather the center of the view/window.
 * [C++] [[Convert Point Of View|Source:-Convert-Point-Of-View]] Free function that directly converts a co-ordinate from one view's co-ordinate system to another. Can either take viewports into account or ignore them.
 * [C++] [[Redirect SFML Errors to Custom Logger|Source:-Redirect-SFML-Errors-to-Custom-Logger]] Class to redirect `sf::err()` to `spdlog::logger`
 * [C++] [[SFML logo text using splines|Source:-SFML-Logo-Text-Using-Splines]] Free function to form the text of the SFML logo using splines.
 * [C++] [[Responsive window with continuous updating during resize and move operations via Win32 API & SFML|Source:-Responsive-window-with-continuous-updating-during-resize-and-move-operations-via-Win32-API-and-SFML]] Example how to make SFML application with no 'freezes' when you resizing or moving its window.
 * [C++] [[Animation Editor Effekseer with SFML example|Source:-Animation-Editor-Effekseer-with-SFML-example]]
-* [C++] [[Get Character At Coord|Source:-Get-Character-At-Coord]] Free function that calculates which character of a text object is at a specific co-ordinate. (by [Hapaxia](https://github.com/hapaxia))
-* [C++] [[Triangles Extractor|Source:-Triangles-Extractor]] Free function(s) that extract triangles from one primitive type to create independent triangles. (by [Hapaxia](https://github.com/hapaxia))
+* *<SFML 3>* [C++] [[Get Character At Coord|Source:-Get-Character-At-Coord]] Free function that calculates which character of a text object is at a specific co-ordinate. (by [Hapaxia](https://github.com/hapaxia))
+* *<SFML 3>* [C++] [[Triangles Extractor|Source:-Triangles-Extractor]] Free function(s) that extract triangles from one primitive type to create independent triangles. (by [Hapaxia](https://github.com/hapaxia))
 
 ## Audio
 * [C++] [[MP3 Player|Source:-MP3-Player]]: Class inspired `sf::Music` for playing mp3 file using the library mpg123
