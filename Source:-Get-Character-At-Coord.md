@@ -1,4 +1,6 @@
 # Introduction
+*<SFML 3>*
+
 SFML's texts are considered a single drawable object so interaction with them is usually based on their boundary boxes.
 
 Get Character At Coord informs you of which character in a text object is at the given co-ordinate.
@@ -14,38 +16,38 @@ The Single-line version is a shorter version for when you know you won't be usin
 ```cpp
 std::size_t getCharacterIndexAtCoord(const sf::Text& text, const sf::Vector2f coord)
 {
-    std::size_t indexOfCharacterUnderCoord{ text.getString().getSize() };
-    if (text.getGlobalBounds().contains(coord))
-    {
-        const std::size_t size{ text.getString().getSize() };
-        std::size_t startI{ 0u };
-        std::size_t nextStartI{ 0u };
-        float y{ text.findCharacterPos(0u).y };
-        for (std::size_t i{ 0u }; i <= size; ++i)
-        {
-            const float characterPosY{ text.findCharacterPos(i).y };
-            if (characterPosY > coord.y)
-            {
-                startI = nextStartI;
-                break;
-            }
-            if ((characterPosY > y) || ((i + 1u) == text.getString().getSize()))
-            {
-                y = characterPosY;
-                startI = nextStartI;
-                nextStartI = i;
-            }
-        }
-        y = text.findCharacterPos(startI).y;
-        for (std::size_t i{ startI }; i <= size; ++i)
-        {
-            const sf::Vector2f characterPos{ text.findCharacterPos(i) };
-            if ((characterPos.y > y) || (characterPos.x > coord.x))
-                break;
-            indexOfCharacterUnderCoord = i;
-        }
-    }
-    return indexOfCharacterUnderCoord;
+	std::size_t indexOfCharacterUnderCoord{ text.getString().getSize() };
+	if (text.getGlobalBounds().contains(coord))
+	{
+		const std::size_t size{ text.getString().getSize() };
+		std::size_t startI{ 0u };
+		std::size_t nextStartI{ 0u };
+		float y{ text.findCharacterPos(0u).y };
+		for (std::size_t i{ 0u }; i <= size; ++i)
+		{
+			const float characterPosY{ text.findCharacterPos(i).y };
+			if (characterPosY > coord.y)
+			{
+				startI = nextStartI;
+				break;
+			}
+			if ((characterPosY > y) || ((i + 1u) == text.getString().getSize()))
+			{
+				y = characterPosY;
+				startI = nextStartI;
+				nextStartI = i;
+			}
+		}
+		y = text.findCharacterPos(startI).y;
+		for (std::size_t i{ startI }; i <= size; ++i)
+		{
+			const sf::Vector2f characterPos{ text.findCharacterPos(i) };
+			if ((characterPos.y > y) || (characterPos.x > coord.x))
+				break;
+			indexOfCharacterUnderCoord = i;
+		}
+	}
+	return indexOfCharacterUnderCoord;
 }
 ```
 
@@ -54,18 +56,18 @@ Note that this compact version is named slightly different (has "SingleLine" app
 ```cpp
 std::size_t getCharacterIndexAtCoordSingleLine(const sf::Text& text, const sf::Vector2f coord)
 {
-    std::size_t indexOfCharacterUnderCoord{ text.getString().getSize() };
-    if (text.getGlobalBounds().contains(coord))
-    {
-        const std::size_t size{ text.getString().getSize() };
-        for (std::size_t i{ 0u }; i < size; ++i)
-        {
-            if (text.findCharacterPos(i).x > coord.x)
-                break;
-            indexOfCharacterUnderCoord = i;
-        }
-    }
-    return indexOfCharacterUnderCoord;
+	std::size_t indexOfCharacterUnderCoord{ text.getString().getSize() };
+	if (text.getGlobalBounds().contains(coord))
+	{
+		const std::size_t size{ text.getString().getSize() };
+		for (std::size_t i{ 0u }; i < size; ++i)
+		{
+			if (text.findCharacterPos(i).x > coord.x)
+				break;
+			indexOfCharacterUnderCoord = i;
+		}
+	}
+	return indexOfCharacterUnderCoord;
 }
 ```
 
@@ -114,7 +116,7 @@ This example was used to create this screenshot (click for full size):
 //
 // The MIT License (MIT)
 //
-// Copyright (c) 2022 M.J.Silk
+// Copyright (c) 2022-2025 M.J.Silk
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -151,8 +153,8 @@ This example was used to create this screenshot (click for full size):
 //       CONTROLS
 //       --------
 //
-//   MOUSE           hover cursor over a text character
-//   ESC             quit
+//   MOUSE			        hover cursor over a text character
+//   ESC                    quit
 //
 //
 //        ----
@@ -160,6 +162,8 @@ This example was used to create this screenshot (click for full size):
 //        ----
 //
 //    If the window is too large (1600x900) for your resolution, you can uncomment the following define line to halve the window size (to 800x450) and scale the texts to match: #define HALVE_WINDOW_SIZE
+// 
+//    This example is for use with SFML 3.
 //
 //
 ////////////////////////////////////////////////////////////////
@@ -188,7 +192,7 @@ int main()
 
 
 	sf::Font font;
-	if (!font.loadFromFile("resources/fonts/arial.ttf"))
+	if (!font.openFromFile("resources/fonts/arial.ttf"))
 	{
 		std::cerr << "ERROR LOADING FONT" << std::endl;
 		return EXIT_FAILURE;
@@ -199,11 +203,10 @@ int main()
 	auto setTextOriginToCenter = [](sf::Text& text)
 	{
 		const sf::FloatRect textLocalBounds{ text.getLocalBounds() };
-		text.setOrigin(textLocalBounds.left + (textLocalBounds.width / 2.f), textLocalBounds.top + (textLocalBounds.height / 2.f));
+		text.setOrigin(textLocalBounds.position + (textLocalBounds.size / 2.f));
 	};
 
-	sf::Text text;
-	text.setFont(font);
+	sf::Text text(font);
 	text.setCharacterSize(64u);
 	text.setFillColor(sf::Color::White);
 	text.setString("ABCDEF\nGHIJKLM\nNOPQRST\n\tUVWXYZ\n12345\n67890");
@@ -222,32 +225,39 @@ int main()
 	textCharacterHighlight.setOutlineColor(sf::Color::White);
 	textCharacterHighlight.setOutlineThickness(2.f);
 
-	sf::Text feedbackText;
-	feedbackText.setFont(font);
+	sf::Text feedbackText(font);
 	feedbackText.setCharacterSize(36u);
 	feedbackText.setFillColor(sf::Color::Green);
 	feedbackText.setPosition({ 5.f, 5.f });
 
 #ifdef HALVE_WINDOW_SIZE
-	text.setScale(0.5f, 0.5f);
-	textSingleLine.setScale(0.5f, 0.5f);
-	textCharacterHighlight.setScale(0.5f, 0.5f);
-	feedbackText.setScale(0.5f, 0.5f);
+	text.setScale({ 0.5f, 0.5f });
+	textSingleLine.setScale({ 0.5f, 0.5f });
+	textCharacterHighlight.setScale({ 0.5f, 0.5f });
+	feedbackText.setScale({ 0.5f, 0.5f });
 #endif // HALVE_WINDOW_SIZE
 
 
 
-	sf::RenderWindow window(sf::VideoMode(windowSize.x, windowSize.y), "");
+	sf::RenderWindow window(sf::VideoMode(windowSize), "");
 
 	while (window.isOpen())
 	{
 		// EVENTS
 
-		sf::Event event;
-		while (window.pollEvent(event))
+		while (const auto event{ window.pollEvent() })
 		{
-			if ((event.type == sf::Event::Closed) || ((event.type == sf::Event::KeyPressed) && (event.key.code == sf::Keyboard::Escape)))
+			if (event->is<sf::Event::Closed>())
 				window.close();
+			else if (const auto keyPressed{ event->getIf<sf::Event::KeyPressed>() })
+			{
+				switch (keyPressed->code)
+				{
+				case sf::Keyboard::Key::Escape:
+					window.close();
+					break;
+				}
+			}
 		}
 
 
@@ -303,6 +313,7 @@ int main()
 		window.display();
 	}
 }
+
 ```
 
 [This example](https://github.com/Hapaxia/SfmlSnippets/blob/master/GetCharacterAtCoord/GetCharacterAtCoord_example.cpp) is also available on the GitHub repository.
