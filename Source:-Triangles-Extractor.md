@@ -1,4 +1,6 @@
 # Introduction
+*<SFML 3>*
+
 The different primitive types are very important for individual shapes and reduce the number of vertices required but must be used as a single object.
 
 The Triangles Extractor takes these vertices used with the different primitive types are returns the vertices of independent triangles that would reproduce the same result.
@@ -68,7 +70,7 @@ sf::VertexBuffer vertexBufferFromVertexArray(const sf::VertexArray& vertexArray)
 
 
 
-std::vector<sf::Vertex> verticesFrom(const std::vector<sf::Vertex>& vertices, sf::PrimitiveType primitiveType)
+std::vector<sf::Vertex> verticesFrom(const std::vector<sf::Vertex>& vertices, const sf::PrimitiveType primitiveType)
 {
 	if (primitiveType == sf::PrimitiveType::Triangles)
 		return vertices;
@@ -81,27 +83,15 @@ std::vector<sf::Vertex> verticesFrom(const std::vector<sf::Vertex>& vertices, sf
 	std::size_t numberOfVerticesPerPrimitiveOrig{ 1u };
 	std::size_t numberOfVerticesPerPrimitiveNew{ 3u };
 	std::size_t baseSizeRemoval{ 2u };
-	if (primitiveType == sf::PrimitiveType::Quads)
-	{
-		numberOfVerticesPerPrimitiveOrig = 4u;
-		numberOfVerticesPerPrimitiveNew = 6u;
-		baseSizeRemoval = 0u;
-	}
 	const std::size_t numberOfPrimitives{ (vertices.size() - baseSizeRemoval) / numberOfVerticesPerPrimitiveOrig };
 	result.resize(numberOfPrimitives * numberOfVerticesPerPrimitiveNew);
 	for (std::size_t p{ 0u }; p < numberOfPrimitives; ++p)
 	{
 		const std::size_t startVertexOrig{ p * numberOfVerticesPerPrimitiveOrig };
 		const std::size_t startVertexNew{ p * numberOfVerticesPerPrimitiveNew };
-		result[startVertexNew + 0u] = (primitiveType == sf::TriangleFan) ? vertices[0u] : vertices[startVertexOrig + 0u];
+		result[startVertexNew + 0u] = (primitiveType == sf::PrimitiveType::TriangleFan) ? vertices[0u] : vertices[startVertexOrig + 0u];
 		result[startVertexNew + 1u] = vertices[startVertexOrig + 1u];
 		result[startVertexNew + 2u] = vertices[startVertexOrig + 2u];
-		if (primitiveType == sf::PrimitiveType::Quads)
-		{
-			result[startVertexNew + 3u] = vertices[startVertexOrig + 0u];
-			result[startVertexNew + 4u] = vertices[startVertexOrig + 2u];
-			result[startVertexNew + 5u] = vertices[startVertexOrig + 3u];
-		}
 	}
 	return result;
 }
@@ -123,7 +113,6 @@ sf::VertexArray vertexArrayFrom(const sf::VertexArray& vertexArray)
 
 } // namespace trianglesExtractor
 #endif // HAPAXIA_SFML_SNIPPETS_TRIANGLES_EXTRACTOR_HPP
-
 ```
 
 # Usage
@@ -180,7 +169,7 @@ It is from the GitHub repository [SfmlSnippets](https://github.com/Hapaxia/SfmlS
 # Example
 Here is a full example that shows two shapes, both vertex arrays. One is created to show a triangle fan and the other is independent triangles only.
 
-The first vertex array (left) can have its primitive type switched using the 1, 2, 3 or 4 keys. After switching its primitive type, the second vertex array (right) is updated by extracting the triangles from the first one. They should both look identical.
+The first vertex array (left) can have its primitive type switched using the 1, 2 or 3 keys. After switching its primitive type, the second vertex array (right) is updated by extracting the triangles from the first one. They should both look identical.
 
 In addition, you can use Q, W, E and R to temporarily change the primitive types of one of the vertex arrays to a "non-solid" primitive type i.e. points, lines, line strip.
 
@@ -192,7 +181,7 @@ Here's the example's code:
 //
 // The MIT License (MIT)
 //
-// Copyright (c) 2023 M.J.Silk
+// Copyright (c) 2023-2025 M.J.Silk
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -235,9 +224,8 @@ Here's the example's code:
 //       --------
 //
 //   1			            change base vertex array primitive to triangle fan (also re-extracts triangles)
-//   2			            change base vertex array primitive to triangle fan (also re-extracts triangles)
-//   3			            change base vertex array primitive to triangle fan (also re-extracts triangles)
-//   4			            change base vertex array primitive to triangle fan (also re-extracts triangles)
+//   2			            change base vertex array primitive to triangle strip (also re-extracts triangles)
+//   3			            change base vertex array primitive to triangles (also re-extracts triangles)
 // 
 //   Q			            change base vertex array primitive to line strip (does not affect extracted triangles vertex array)
 //   W                      change extracted triangles vertex array primitive to line strip (does not affect base vertex array)
@@ -252,6 +240,8 @@ Here's the example's code:
 //        ----
 //
 //    You may also need to adjust the path of the included header ("TrianglesExtractor.hpp") depending on your approach.
+// 
+//    This example is for use with SFML 3.
 //
 //
 ////////////////////////////////////////////////////////////////
@@ -286,7 +276,7 @@ int main()
 	sf::Transform vertexArrayTrianglesTransform;
 	vertexArrayTrianglesTransform.translate({ 250.f, 0.f });
 
-	sf::RenderWindow window(sf::VideoMode(550u, 250u), "Triangles Extractor - example");
+	sf::RenderWindow window(sf::VideoMode({ 550u, 250u }), "Triangles Extractor - example");
 	while (window.isOpen())
 	{
 		// render
@@ -296,46 +286,42 @@ int main()
 		window.display();
 
 		// events
-		sf::Event event;
-		while (window.pollEvent(event))
+		while (const auto event{ window.pollEvent() })
 		{
-			if ((event.type == sf::Event::Closed) || ((event.type == sf::Event::KeyPressed) && (event.key.code == sf::Keyboard::Escape)))
+			if (event->is<sf::Event::Closed>())
 				window.close();
-			switch (event.type)
+			else if (const auto keyPressed{ event->getIf<sf::Event::KeyPressed>() })
 			{
-			case sf::Event::KeyPressed:
-				switch (event.key.scancode)
+				switch (keyPressed->code)
 				{
-				case sf::Keyboard::Scancode::Q: // set primitive of base vertex array to line strip
-					vertexArray.setPrimitiveType(sf::LineStrip);
+				case sf::Keyboard::Key::Escape:
+					window.close();
 					break;
-				case sf::Keyboard::Scancode::W: // set primitive of extracted triangles vertex array to line strip
-					vertexArrayTriangles.setPrimitiveType(sf::LineStrip);
+				case sf::Keyboard::Key::Q: // set primitive of base vertex array to line strip
+					vertexArray.setPrimitiveType(sf::PrimitiveType::LineStrip);
 					break;
-				case sf::Keyboard::Scancode::E: // set primitive of extracted triangles vertex array to lines
-					vertexArrayTriangles.setPrimitiveType(sf::Lines);
+				case sf::Keyboard::Key::W: // set primitive of extracted triangles vertex array to line strip
+					vertexArrayTriangles.setPrimitiveType(sf::PrimitiveType::LineStrip);
 					break;
-				case sf::Keyboard::Scancode::R: // set primitive of extracted triangles vertex array to points
-					vertexArrayTriangles.setPrimitiveType(sf::Points);
+				case sf::Keyboard::Key::E: // set primitive of extracted triangles vertex array to lines
+					vertexArrayTriangles.setPrimitiveType(sf::PrimitiveType::Lines);
 					break;
-				case sf::Keyboard::Scancode::Num1: // switch base vertex to a triangle fan and re-extract triangles
+				case sf::Keyboard::Key::R: // set primitive of extracted triangles vertex array to points
+					vertexArrayTriangles.setPrimitiveType(sf::PrimitiveType::Points);
+					break;
+				case sf::Keyboard::Key::Num1: // switch base vertex to a triangle fan and re-extract triangles
 					vertexArray.setPrimitiveType(sf::PrimitiveType::TriangleFan);
 					vertexArrayTriangles = trianglesExtractor::vertexArrayFrom(vertexArray);
 					break;
-				case sf::Keyboard::Scancode::Num2: // switch base vertex to a triangle strip and re-extract triangles
+				case sf::Keyboard::Key::Num2: // switch base vertex to a triangle strip and re-extract triangles
 					vertexArray.setPrimitiveType(sf::PrimitiveType::TriangleStrip);
 					vertexArrayTriangles = trianglesExtractor::vertexArrayFrom(vertexArray);
 					break;
-				case sf::Keyboard::Scancode::Num3: // switch base vertex to independent quads and re-extract triangles
-					vertexArray.setPrimitiveType(sf::PrimitiveType::Quads);
-					vertexArrayTriangles = trianglesExtractor::vertexArrayFrom(vertexArray);
-					break;
-				case sf::Keyboard::Scancode::Num4: // switch base vertex to independent triangle and re-extract triangles
+				case sf::Keyboard::Key::Num3: // switch base vertex to independent triangle and re-extract triangles
 					vertexArray.setPrimitiveType(sf::PrimitiveType::Triangles);
 					vertexArrayTriangles = trianglesExtractor::vertexArrayFrom(vertexArray);
 					break;
 				}
-				break;
 			}
 		}
 	}
