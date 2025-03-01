@@ -1,4 +1,7 @@
+
 # Introduction
+*<SFML 3>*
+
 SFML's sprites and shapes can provide you with their axis-aligned boundary boxes (getGlobalBounds) and you can easily use these rectangles to test if they intersect. Unfortunately, this _only_ allows axis-aligned collision detection.
 
 Rectangular Boundary Collision allows testing collision based on their original rectangular boundary box (getLocalBounds).
@@ -19,12 +22,12 @@ const bool spritesAreColliding = collision::areColliding(sprite1, sprite2);
 
 namespace collision
 {
-    namespace impl
-    {
+	namespace impl
+	{
 
 bool satRectangleAndPoints(const sf::Vector2f rectangleSize, const std::array<sf::Vector2f, 4>& points);
 
-    } // namespace impl
+	} // namespace impl
 
 // returns a boolean representing if the two objects' rectangular boundaries are colliding
 // allows the collision level to be specified:
@@ -41,88 +44,87 @@ bool satRectangleAndPoints(const sf::Vector2f rectangleSize, const std::array<sf
 template <class T1, class T2>
 bool areColliding(const T1& object1, const T2& object2, const int collisionLevel = -1)
 {
-    // LEVEL 0 (axis-aligned bounding box)
-    const bool level0{ object1.getGlobalBounds().intersects(object2.getGlobalBounds()) };
-    if (!level0 || collisionLevel == 0)
-        return level0;
+	// LEVEL 0 (axis-aligned bounding box)
+	const sf::Transform transform1{ object1.getTransform() };
+	const sf::Transform transform2{ object2.getTransform() };
+	const bool level0{ transform1.transformRect(object1.getLocalBounds()).findIntersection(transform2.transformRect(object2.getLocalBounds())) };
+	if (!level0 || collisionLevel == 0)
+		return level0;
 
-    // LEVEL 1 (any corners inside opposite rectangle)
-    const sf::Transform transform1{ object1.getTransform() };
-    const sf::Transform transform2{ object2.getTransform() };
-    const sf::Transform inverseTransform1{ object1.getInverseTransform() };
-    const sf::Transform inverseTransform2{ object2.getInverseTransform() };
-    const sf::FloatRect rect1Bounds{ object1.getLocalBounds() };
-    const sf::FloatRect rect2Bounds{ object2.getLocalBounds() };
-    const sf::Vector2f rect1Size{ rect1Bounds.width, rect1Bounds.height };
-    const sf::Vector2f rect2Size{ rect2Bounds.width, rect2Bounds.height };
-    const sf::Vector2f rect1TopLeft{ inverseTransform2.transformPoint(transform1.transformPoint({ 0.f, 0.f })) };
-    const sf::Vector2f rect1TopRight{ inverseTransform2.transformPoint(transform1.transformPoint({ rect1Size.x, 0.f })) };
-    const sf::Vector2f rect1BottomRight{ inverseTransform2.transformPoint(transform1.transformPoint(rect1Size)) };
-    const sf::Vector2f rect1BottomLeft{ inverseTransform2.transformPoint(transform1.transformPoint({ 0.f, rect1Size.y })) };
-    const sf::Vector2f rect2TopLeft{ inverseTransform1.transformPoint(transform2.transformPoint({ 0.f, 0.f })) };
-    const sf::Vector2f rect2TopRight{ inverseTransform1.transformPoint(transform2.transformPoint({ rect2Size.x, 0.f })) };
-    const sf::Vector2f rect2BottomRight{ inverseTransform1.transformPoint(transform2.transformPoint(rect2Size)) };
-    const sf::Vector2f rect2BottomLeft{ inverseTransform1.transformPoint(transform2.transformPoint({ 0.f, rect2Size.y })) };
-    const bool level1{ (
-        (rect1Bounds.contains(rect2TopLeft)) ||
-        (rect1Bounds.contains(rect2TopRight)) ||
-        (rect1Bounds.contains(rect2BottomLeft)) ||
-        (rect1Bounds.contains(rect2BottomRight)) ||
-        (rect2Bounds.contains(rect1TopLeft)) ||
-        (rect2Bounds.contains(rect1TopRight)) ||
-        (rect2Bounds.contains(rect1BottomLeft)) ||
-        (rect2Bounds.contains(rect1BottomRight))) };
-    if (level1 || collisionLevel == 1)
-        return level1;
+	// LEVEL 1 (any corners inside opposite rectangle)
+	const sf::Transform inverseTransform1{ object1.getInverseTransform() };
+	const sf::Transform inverseTransform2{ object2.getInverseTransform() };
+	const sf::FloatRect rect1Bounds{ object1.getLocalBounds() };
+	const sf::FloatRect rect2Bounds{ object2.getLocalBounds() };
+	const sf::Vector2f rect1TopLeft{ inverseTransform2.transformPoint(transform1.transformPoint({ 0.f, 0.f })) };
+	const sf::Vector2f rect1TopRight{ inverseTransform2.transformPoint(transform1.transformPoint({ rect1Bounds.size.x, 0.f })) };
+	const sf::Vector2f rect1BottomRight{ inverseTransform2.transformPoint(transform1.transformPoint(rect1Bounds.size)) };
+	const sf::Vector2f rect1BottomLeft{ inverseTransform2.transformPoint(transform1.transformPoint({ 0.f, rect1Bounds.size.y })) };
+	const sf::Vector2f rect2TopLeft{ inverseTransform1.transformPoint(transform2.transformPoint({ 0.f, 0.f })) };
+	const sf::Vector2f rect2TopRight{ inverseTransform1.transformPoint(transform2.transformPoint({ rect2Bounds.size.x, 0.f })) };
+	const sf::Vector2f rect2BottomRight{ inverseTransform1.transformPoint(transform2.transformPoint(rect2Bounds.size)) };
+	const sf::Vector2f rect2BottomLeft{ inverseTransform1.transformPoint(transform2.transformPoint({ 0.f, rect2Bounds.size.y })) };
+	const bool level1{ (
+		(rect1Bounds.contains(rect2TopLeft)) ||
+		(rect1Bounds.contains(rect2TopRight)) ||
+		(rect1Bounds.contains(rect2BottomLeft)) ||
+		(rect1Bounds.contains(rect2BottomRight)) ||
+		(rect2Bounds.contains(rect1TopLeft)) ||
+		(rect2Bounds.contains(rect1TopRight)) ||
+		(rect2Bounds.contains(rect1BottomLeft)) ||
+		(rect2Bounds.contains(rect1BottomRight))) };
+	if (level1 || collisionLevel == 1)
+		return level1;
 
-    // LEVEL 2 (SAT)
-    std::array<sf::Vector2f, 4> rect1Points
-    {
-        rect1BottomLeft,
-        rect1BottomRight,
-        rect1TopRight,
-        rect1TopLeft,
-    };
-    if (!impl::satRectangleAndPoints(rect2Size, rect1Points))
-        return false;
-    std::array<sf::Vector2f, 4> rect2Points
-    {
-        rect2BottomLeft,
-        rect2BottomRight,
-        rect2TopRight,
-        rect2TopLeft,
-    };
-    return impl::satRectangleAndPoints(rect1Size, rect2Points);
+	// LEVEL 2 (SAT)
+	std::array<sf::Vector2f, 4> rect1Points
+	{
+		rect1BottomLeft,
+		rect1BottomRight,
+		rect1TopRight,
+		rect1TopLeft,
+	};
+	if (!impl::satRectangleAndPoints(rect2Bounds.size, rect1Points))
+		return false;
+	std::array<sf::Vector2f, 4> rect2Points
+	{
+		rect2BottomLeft,
+		rect2BottomRight,
+		rect2TopRight,
+		rect2TopLeft,
+	};
+	return impl::satRectangleAndPoints(rect1Bounds.size, rect2Points);
 }
 
 
 
-    namespace impl
-    {
+	namespace impl
+	{
 
 bool satRectangleAndPoints(const sf::Vector2f rectangleSize, const std::array<sf::Vector2f, 4>& points)
 {
-    bool allPointsLeftOfRectangle{ true };
-    bool allPointsRightOfRectangle{ true };
-    bool allPointsAboveRectangle{ true };
-    bool allPointsBelowRectangle{ true };
-    for (auto& point : points)
-    {
-        if (point.x >= 0.f)
-            allPointsLeftOfRectangle = false;
-        if (point.x <= rectangleSize.x)
-            allPointsRightOfRectangle = false;
-        if (point.y >= 0.f)
-            allPointsAboveRectangle = false;
-        if (point.y <= rectangleSize.y)
-            allPointsBelowRectangle = false;
-    }
-    return !(allPointsLeftOfRectangle || allPointsRightOfRectangle || allPointsAboveRectangle || allPointsBelowRectangle);
+	bool allPointsLeftOfRectangle{ true };
+	bool allPointsRightOfRectangle{ true };
+	bool allPointsAboveRectangle{ true };
+	bool allPointsBelowRectangle{ true };
+	for (auto& point : points)
+	{
+		if (point.x >= 0.f)
+			allPointsLeftOfRectangle = false;
+		if (point.x <= rectangleSize.x)
+			allPointsRightOfRectangle = false;
+		if (point.y >= 0.f)
+			allPointsAboveRectangle = false;
+		if (point.y <= rectangleSize.y)
+			allPointsBelowRectangle = false;
+	}
+	return !(allPointsLeftOfRectangle || allPointsRightOfRectangle || allPointsAboveRectangle || allPointsBelowRectangle);
 }
 
-    } // namespace impl
+	} // namespace impl
 } // namespace collision
 #endif // RECTANGULAR_BOUNDARY_COLLISION_HPP
+
 ```
 
 # Usage
@@ -190,7 +192,7 @@ Here is a full example, showing two sprites/rectangles - one of which can be mov
 //
 // The MIT License (MIT)
 //
-// Copyright (c) 2017 M.J.Silk
+// Copyright (c) 2017-2025 M.J.Silk
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -248,6 +250,8 @@ Here is a full example, showing two sprites/rectangles - one of which can be mov
 //       -------
 //
 //   A texture of your choice can be used although one is provided. The path used here is from the root of SfmlSnippets. (SfmlSnippets/resources/images/sw ring rainbow.png)
+// 
+//   This example is for use with SFML 3.
 //
 //
 ////////////////////////////////////////////////////////////////
@@ -262,114 +266,113 @@ Here is a full example, showing two sprites/rectangles - one of which can be mov
 
 int main()
 {
-    constexpr float movementSpeed{ 150.f };
-    constexpr float scaleSpeed{ 1.f };
-    constexpr float rotationSpeed{ 75.f };
-    constexpr float boostMultiplier{ 3.f };
+	constexpr float movementSpeed{ 150.f };
+	constexpr float scaleSpeed{ 1.f };
+	constexpr float rotationSpeed{ 75.f };
+	constexpr float boostMultiplier{ 3.f };
 
 #ifdef USE_TEXTURE
-    sf::Texture texture;
-    if (!texture.loadFromFile("resources/images/sw ring rainbow.png"))
-        return EXIT_FAILURE;
+	sf::Texture texture;
+	if (!texture.loadFromFile("resources/images/sw ring rainbow.png"))
+		return EXIT_FAILURE;
 #endif // USE_TEXTURE
 
 #ifdef USE_RECTANGLESHAPES
-    std::vector<sf::RectangleShape> objects(2);
-    for (auto& object : objects)
-    {
-        object.setSize({ 150.f, 100.f });
-        object.setOrigin(object.getSize() / 2.f);
+	std::vector<sf::RectangleShape> objects(2u);
+	for (auto& object : objects)
+	{
+		object.setSize({ 150.f, 100.f });
+		object.setOrigin(object.getSize() / 2.f);
 #ifdef USE_TEXTURE
-        object.setTexture(&texture);
+		object.setTexture(&texture);
 #endif // USE_TEXTURE
-    }
-    objects[0].setFillColor(sf::Color::Green);
-    objects[1].setFillColor(sf::Color(255, 255, 255, 128));
-    objects[0].setRotation(10.f);
-    objects[1].setRotation(25.f);
+	}
+	objects[0].setFillColor(sf::Color::Green);
+	objects[1].setFillColor(sf::Color(255u, 255u, 255u, 128u));
+	objects[0].setRotation(sf::degrees(10.f));
+	objects[1].setRotation(sf::degrees(25.f));
 #endif // USE_RECTANGLESHAPES
 #ifdef USE_SPRITES
-    std::vector<sf::Sprite> objects(2, sf::Sprite(texture));
-    for (auto& object : objects)
-    {
-        object.setOrigin(sf::Vector2f(texture.getSize()) / 2.f);
-        object.setScale({ 0.5f, 0.5f });
-    }
-    objects[0].setColor(sf::Color::Green);
-    objects[1].setColor(sf::Color(255, 255, 255, 128));
-    objects[0].setRotation(10.f);
-    objects[1].setRotation(25.f);
+	std::vector<sf::Sprite> objects(2u, sf::Sprite(texture));
+	for (auto& object : objects)
+	{
+		object.setOrigin(sf::Vector2f(texture.getSize()) / 2.f);
+		object.setScale({ 0.5f, 0.5f });
+	}
+	objects[0].setColor(sf::Color::Green);
+	objects[1].setColor(sf::Color(255u, 255u, 255u, 128u));
+	objects[0].setRotation(sf::degrees(10.f));
+	objects[1].setRotation(sf::degrees(25.f));
 #endif // USE_SPRITES
 
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Sprite/Rectangle Collision", sf::Style::Default);
-    window.setFramerateLimit(60);
+	sf::RenderWindow window(sf::VideoMode({ 800u, 600u }), "Sprite/Rectangle Collision", sf::Style::Default);
+	window.setFramerateLimit(60);
 
-    objects[1].setPosition(sf::Vector2f(window.getSize() / 2u));
+	objects[1].setPosition(sf::Vector2f(window.getSize() / 2u));
 
-    sf::Clock clock;
-    while (window.isOpen())
-    {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
+	sf::Clock clock;
+	while (window.isOpen())
+	{
+		while (const auto event{ window.pollEvent() })
+		{
+			if (event->is<sf::Event::Closed>())
+				window.close();
+		}
 
-        sf::Time frameTime{ clock.restart() };
-        float dt{ frameTime.asSeconds() };
+		const sf::Time frameTime{ clock.restart() };
+		const float dt{ frameTime.asSeconds() };
 
-        const float controlMultiplier{ sf::Keyboard::isKeyPressed(sf::Keyboard::LShift) ? boostMultiplier : 1.f };
+		const float controlMultiplier{ sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift) ? boostMultiplier : 1.f };
 
-        sf::Vector2i movementControl;
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
-            --movementControl.y;
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down))
-            ++movementControl.y;
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
-            --movementControl.x;
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
-            ++movementControl.x;
-        sf::Vector2f movement(movementControl);
-        if (movementControl.x != 0 && movementControl.y != 0)
-            movement *= 0.707f;
-        objects[0].move(movement * movementSpeed * controlMultiplier * dt);
+		sf::Vector2i movementControl;
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up))
+			--movementControl.y;
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down))
+			++movementControl.y;
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
+			--movementControl.x;
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
+			++movementControl.x;
+		sf::Vector2f movement(movementControl);
+		if (movementControl.x != 0 && movementControl.y != 0)
+			movement *= 0.707f;
+		objects[0].move(movement * movementSpeed * controlMultiplier * dt);
 
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::RBracket))
-            objects[0].scale({ 1.f + (scaleSpeed * controlMultiplier * dt), 1.f + (scaleSpeed * controlMultiplier * dt) });
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::LBracket))
-            objects[0].scale({ 1.f / (1.f + (scaleSpeed * controlMultiplier * dt)), 1.f / (1.f + (scaleSpeed * controlMultiplier * dt)) });
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RBracket))
+			objects[0].scale({ 1.f + (scaleSpeed * controlMultiplier * dt), 1.f + (scaleSpeed * controlMultiplier * dt) });
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LBracket))
+			objects[0].scale({ 1.f / (1.f + (scaleSpeed * controlMultiplier * dt)), 1.f / (1.f + (scaleSpeed * controlMultiplier * dt)) });
 
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Period))
-            objects[0].rotate(rotationSpeed * controlMultiplier * dt);
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Comma))
-            objects[0].rotate(-rotationSpeed * controlMultiplier * dt);
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Period))
+			objects[0].rotate(sf::degrees(rotationSpeed * controlMultiplier * dt));
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Comma))
+			objects[0].rotate(sf::degrees(-rotationSpeed * controlMultiplier * dt));
 
-        const sf::Time collisionStartTime{ clock.getElapsedTime() };
-        const bool areColliding{ collision::areColliding(objects[0], objects[1]) }; // this is the collision detection section
-        const sf::Time collisionEndTime{ clock.getElapsedTime() };
-        const sf::Time collisionDuration{ collisionEndTime - collisionStartTime };
+		const sf::Time collisionStartTime{ clock.getElapsedTime() };
+		const bool areColliding{ collision::areColliding(objects[0], objects[1]) }; // this is the collision detection section
+		const sf::Time collisionEndTime{ clock.getElapsedTime() };
+		const sf::Time collisionDuration{ collisionEndTime - collisionStartTime };
 
 #ifdef USE_RECTANGLESHAPES
-        if (areColliding)
-            objects[0].setFillColor(sf::Color::Red);
-        else
-            objects[0].setFillColor(sf::Color::Green);
+		if (areColliding)
+			objects[0].setFillColor(sf::Color::Red);
+		else
+			objects[0].setFillColor(sf::Color::Green);
 #endif // USE_RECTANGLESHAPES
 #ifdef USE_SPRITES
-        if (areColliding)
-            objects[0].setColor(sf::Color::Red);
-        else
-            objects[0].setColor(sf::Color::Green);
+		if (areColliding)
+			objects[0].setColor(sf::Color::Red);
+		else
+			objects[0].setColor(sf::Color::Green);
 #endif // USE_SPRITES
 
-        window.setTitle("collision duration: " + std::to_string(collisionDuration.asMicroseconds()) + "\n");
+		window.setTitle("collision duration: " + std::to_string(collisionDuration.asMicroseconds()) + "\n");
 
-        window.clear();
-        for (auto& object : objects)
-            window.draw(object);
-        window.display();
-    }
+		window.clear();
+		for (auto& object : objects)
+			window.draw(object);
+		window.display();
+	}
 }
 ```
 
