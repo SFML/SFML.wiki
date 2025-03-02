@@ -41,8 +41,6 @@ Examples:
 
 ## Media (images)
 
-There's no option to upload images or other types of files directly to the wiki, you must instead find an external storage for them. If you do so, please make sure that the file will always be available, and not be automatically deleted from the website where you host it after a certain amount of days.
+If you want to add an image to illustrate something or to share a texture, it's encouraged to directly upload it to the GitHub Wiki as to ensure, that the image remains available for as long as the page exists.
 
-Well, in fact there's a way to upload files directly to the wiki, but it's kind of unusable: you must clone the wiki's repository, commit your file and push it. That's far from convenient.
-
-If you upload files directly here, please limit yourself to images of acceptable sizes.
+In the past the GitHub Wiki didn't provide an easy way to attach images, this has since been resolved.
