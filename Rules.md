@@ -2,7 +2,7 @@
 
 ## Main rules
 
-This wiki is maintained by the SFML community, and as a consequence you are allowed (and encouraged) to edit or add any relevant contribution. However, it is recommended to follow the general organisation and page layout, in order to keep a consistent and pleasant wiki for all. In other words, don't put your source code under the tutorials section.
+This wiki is maintained by the SFML community, and as a consequence you are allowed (and encouraged) to edit or add any relevant contribution. However, it is recommended to follow the general organization and page layout, in order to keep a consistent and pleasant wiki for all. In other words, don't put your source code under the tutorials section.
 
 There's no restriction on the whole wiki for creating or editing pages; you can even create new categories for subjects that don't exist yet, if you think it's worth sharing.
 
@@ -12,13 +12,13 @@ You are also free to edit pages created by other users, if you have relevant add
 
 You are encouraged to share anything related to SFML with no restriction: tutorials, source codes, links, tips and tricks, personal projects, … as long as you find it relevant.
 
-English is the main language of this wiki. However, you can provide translations of certain pages if you want. But keep in mind that the english version has to be the default/main one, if other languages are provided they must only appear as translations of the corresponding english page. Never make wiki links directly point to non-english pages.
+English is the main language of this wiki. However, you can provide translations of certain pages if you want. But keep in mind that the English version has to be the default/main one, if other languages are provided they must only appear as translations of the corresponding English page. Never make wiki links directly point to non-english pages.
 
 When you edit content, please leave a comment in the dedicated text field at the bottom of the page (above the Save and Preview buttons) when you edit it, to let others know what you've done.
 
 ## Major modifications
 
-If you have requests, suggestions or questions about this wiki, feel free to create a new discussion on the [Wiki section](http://en.sfml-dev.org/forums/index.php?board=11.0) of the forum. You should also use this forum to report any bug encountered while using the wiki.
+If you have requests, suggestions or questions about this wiki, feel free to create a new discussion on the [Wiki section](https://en.sfml-dev.org/forums/index.php?board=11.0) of the forum. You should also use this forum to report any bug encountered while using the wiki.
 
 ## Pages names and local links
 
