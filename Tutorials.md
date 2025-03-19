@@ -1,8 +1,21 @@
 # Tutorials
 
-Welcome to the section dedicated to external tutorials about SFML. Don't forget that [official tutorials](http://www.sfml-dev.org/tutorials/) are still available on the main site.
+Welcome to the section dedicated to external tutorials about SFML.
 
-### Online Video Tutorials
+> [!NOTE]
+> Don't forget that [official tutorials](https://www.sfml-dev.org/tutorials/) are still available on the main site.
+
+## SFML 3
+
+### Configuration
+
+* [Reference sheet for other build systems (SFML 3 + dependencies)](https://github.com/Legulysse/sfml-build-reference)
+
+## SFML 2
+
+### Video Tutorials
+
+* [Setting Up SFML with the CMake Template](https://www.youtube.com/watch?v=t0z3RojiKFg)
 * [Dive into C++11 - [1] - Arkanoid clone in 160~ lines of code](http://www.youtube.com/watch?v=_4K3tsKa1Uc)
 * [Dive into C++11 - [2] - Frametime, FPS, constexpr, uniform initialization](http://www.youtube.com/watch?v=tPbrWAbzyTE)
 
@@ -21,24 +34,30 @@ Welcome to the section dedicated to external tutorials about SFML. Don't forget 
 * [[Build SFML for Steam on Linux|Tutorial:-Build-SFML-for-Steam-on-Linux]]
 * [[Create an empty project using premake5|Tutorial:-Create-an-empty-project-using-premake5]]
 * [Building self-contained SFML app bundles on macOS with CMake](https://ryouze.net/posts/sfml-cmake-macos/)
-* [Reference sheet for other build systems (SFML 3 + dependencies)](https://github.com/Legulysse/sfml-build-reference)
 
 ### Events
 
 * [C++] [[Manage dynamic key binding|Tutorial:-Manage-dynamic-key-binding]]
 
+### Games
+
+* [C#] [Make a Space Invader Game using C# and SFML](https://web.archive.org/web/20210620192002/https://www.letsdevelopgames.com/2021/06/create-shoot-em-up-game-using-c-and-sfml.html)
+
 ### Game Design
+
 * [N/A] [[Basic Game Design|Tutorial:-Basic-Game-Design]]
 
 ### Game Engines
+
 * [C++] [[Basic Game Engine|Tutorial:-Basic-Game-Engine]]
 
 ### Game Objects
+
 * [C++] [[Object Properties|Tutorial:-Object-Properties]]
 
 ### Graphics
 
-* [C++] [Easy Animations With Spritesheets](https://github.com/SFML/SFML/wiki/Easy-Animations-With-Spritesheets)
+* [C++] [[Easy Animations With Spritesheets|Easy-Animations-With-Spritesheets]]
 * [C++] [[Using sf::View|Tutorial:-Using-View]]
 * [C++] [[Manage different screens in a game|Tutorial:-Manage-different-Screens]]
 * [C++] [[Using CEGUI in SFML|Tutorial:-CEGUI-and-SFML]]
@@ -48,15 +67,16 @@ Welcome to the section dedicated to external tutorials about SFML. Don't forget 
 * [C++] [[How to take a screenshot?|Tutorial:-How-to-take-a-screenshot?]]
 
 ### Audio
+
 * [C++] [[Playing a sine wave|Tutorial:-Play-Sine-Wave]] / [[(same in OCaml)|Tutorial:-Play-Sine-Wave-(OCaml)]]
+
+### Integrations
+
+* [C++] [[Use SFML with Qt|Tutorial:-Integrating-SFML-into-Qt]]
+* [C++] [Use SFML with Dear ImGui](https://github.com/SFML/imgui-sfml)
+
+## SFML 1
 
 ### Reference Cards
 
 * [Python] [Download PDF](http://www.losersjuegos.com.ar/_media/referencia/apuntes/pysfml/pysfml_reference_card.pdf)
-
-### Miscellaneous
-
-* [C++] [Use SFML with GTK+](http://lalaland.github.com/gtkGuide.html)
-* [C++] [[Use SFML with Qt|Tutorial:-Integrating-SFML-into-Qt]]
-* [C++] [Use SFML with Dear ImGui](https://github.com/eliasdaler/imgui-sfml)
-* [C#] [Make a Space Invader Game using C# and SFML](https://www.letsdevelopgames.com/2021/06/create-shoot-em-up-game-using-c-and-sfml.html)
