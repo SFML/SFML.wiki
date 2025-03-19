@@ -80,3 +80,7 @@ Welcome to the section dedicated to external tutorials about SFML.
 ### Reference Cards
 
 * [Python] [Download PDF](http://www.losersjuegos.com.ar/_media/referencia/apuntes/pysfml/pysfml_reference_card.pdf)
+
+### Integrations
+
+* [C++] [Use SFML with GTK+](https://web.archive.org/web/20120126155856/http://lalaland.github.com/gtkGuide.html)
