@@ -53,22 +53,30 @@ A **context** (usually OpenGL context) will have a size, which in most cases wil
 ## API
 
 Given below is a proposed API architecture, some details unrelated to Monitor support were ommitted.
-![display_architecture drawio](https://github.com/SFML/SFML/assets/6313423/b07ce6e6-5a6a-4c8c-9fc7-bc8068254611)
+
+![API proposal](https://github.com/user-attachments/assets/518815c3-a771-45bf-922d-2cac7fc66f4c)
 
 ### List of Breaking Changes from API 2.x
+
 This Chapter contains only the necessary breaking changes in the API compared to 2.x. Everything that is not in this list, can be added at a later time in the 3.x lifecycle.
 #### `VideoMode::getDesktopMode()`/`VideoMode::getFullscreenModes()` -> `auto display = Display::getDefaultDisplay(); display.getDesktopMode()`:  
 - Currently these functions make the assumption that you are only interested in the default monitor. It is not possible to get this information about other monitors.
 - The `VideoMode`s are very much linked to the monitor they are being requested from, and it is not a good idea to add an overload `VideoMode::getDesktopMode(Display display = Display::Default)` as this would encourage writing deceptive code. For this reason, it is better to outright remove the 2.x functions and replace them with something else.
+
 #### `Window::Window()`:  
+
 - This constructor needs to be made aware of what monitor to spawn the fullscreen window on.
 - This constructor should be made aware of what position to spawn the windowed window on.
 - Rather than pile on even more arguments that are conditionally useless depending on the fullscreen/windowed switch, this is a good opportunity to address this now.
 
 ### Rationale
+
 #### `WindowState` separated from fullscreen/windowed:  
+
 Different platforms support different combinations of FullscreenState x WindowState: For example on windows you can minimize a fullscreen window just like a windowed window, on macos you cannot.
+
 #### platform-independent `Display` class vs platform-independent `DisplayIndex` type:  
+
 - Index would require querying and sorting all the displays upon every usage of a display. This is somewhat wasteful compared to a direct `Display` class, but low impact overall due to infrequent usage of the monitor API.
 - `DisplayIndex` lends itself slightly better to functions with default parameters, while a `Display` class is more explicit.
     - However default displayparameter should not be overused. `Window(display = default_display)` is okay, `VideoMode::getDesktopMode(display = default_display`) is not because the `VideoMode` concept does not make any sense outside of the context of a specific monitor. Therefore, `Display::getDesktopMode()` is the better option in this case.
@@ -104,6 +112,13 @@ Different platforms support different combinations of FullscreenState x WindowSt
     sf::Display display = window.getDisplay();
 ```
 
+## Ownership Discussion
+
+SFML is object oriented in its design and leverages RAII, which also implies that an object in-use needs to remain alive for the duration of its usage. This poses some question regarding life-time and ownership of `sf::Monitor` instances:
+
+- Should `sf::Monitor` just be an aggregate with monitor information?
+- How does a `sf::Monitor` instance identify a specific monitor?
+- Relying on a sensible default, who owns the implicit `sf::Monitor` instance?
 
 ## Naming
 
