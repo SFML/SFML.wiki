@@ -133,6 +133,8 @@ int main()
 ```
 `zoomWindowViewAt`:
 ```c++
+#include <SFML/Graphics.hpp>
+
 void zoomWindowViewAt(sf::Vector2i pixel, sf::RenderWindow& window, float zoom)
 {
 	const sf::Vector2f beforeCoord{ window.mapPixelToCoords(pixel) };
