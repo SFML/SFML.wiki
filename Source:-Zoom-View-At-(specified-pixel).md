@@ -19,9 +19,9 @@ Two versions are provided:
 ```c++
 void zoomViewAt(sf::View& view, sf::Vector2i pixel, const sf::RenderWindow& window, float zoom)
 {
-	const sf::Vector2f beforeCoord{ window.mapPixelToCoords(pixel) };
+	const sf::Vector2f beforeCoord{ window.mapPixelToCoords(pixel, view) };
 	view.zoom(zoom);
-	const sf::Vector2f afterCoord{ window.mapPixelToCoords(pixel) };
+	const sf::Vector2f afterCoord{ window.mapPixelToCoords(pixel, view) };
 	const sf::Vector2f offsetCoords{ beforeCoord - afterCoord };
 	view.move(offsetCoords);
 }
@@ -79,9 +79,9 @@ Here are full examples (identical but shows the difference in usage between the 
 
 void zoomViewAt(sf::View& view, sf::Vector2i pixel, const sf::RenderWindow& window, float zoom)
 {
-	const sf::Vector2f beforeCoord{ window.mapPixelToCoords(pixel) };
+	const sf::Vector2f beforeCoord{ window.mapPixelToCoords(pixel, view) };
 	view.zoom(zoom);
-	const sf::Vector2f afterCoord{ window.mapPixelToCoords(pixel) };
+	const sf::Vector2f afterCoord{ window.mapPixelToCoords(pixel, view) };
 	const sf::Vector2f offsetCoords{ beforeCoord - afterCoord };
 	view.move(offsetCoords);
 }
