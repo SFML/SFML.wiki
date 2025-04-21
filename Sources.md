@@ -46,6 +46,12 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C#] [[GTK Integration|Source:-GTK-Integeration]]: Using a Gtk# socket to render SFML inside GTK.
 * [C++] [[ImGui Loading Custom Font|Source:-ImGui-load-and-display-a-custom-font]]: An example on how to load and display a custom font in ImGui.
 
+## Views
+* [C++] [[Convert Point Of View|Source:-Convert-Point-Of-View]] Free function that directly converts a co-ordinate from one view's co-ordinate system to another. Can either take viewports into account or ignore them.
+* [C++] [[Letterbox effect:|Source:-Letterbox-effect-using-a-view]] A small example to archieve a letterbox effect when resizing the window, having black bars appear either horizontally or vertically to keep the view's aspect ratio.
+* [C++] [[Rotate View At|Source:-Rotate-View-At-(specified-co‐ordinate)]] Free function that rotates a view at any specified co-ordinate rather the center of the view/window.
+* *<SFML 3>* [C++] [[Zoom View At|Source:-Zoom-View-At-(specified-pixel)]] Free functions that zoom a view at a specified pixel rather the centre of the window/view.
+
 ## Miscellaneous
 * [C++] [[Smart Resource Manager|Source:-Smart-ResourceManager]]: Generic resource manager which keeps track of it's references. (by Groogy)
 * [C++] [[sftools::Chronometer|Source:-Chronometer]]: This class provides the basic mechanism of a chronometer.
@@ -64,11 +70,7 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C++] [[KeyValues|Source:-KeyValues]] Simple parser class
 * [C++] [[2D Vector Manipulation|Source:-2D-Vector-Manipulation]] A more advanced class for manipulating and transforming 2D vectors.
 * [C++] [[Analog Clock|Source:-Analog-Clock]] A simple program to draw a basic 2d analog clock.
-* [C++] [[Letterbox effect:|Source:-Letterbox-effect-using-a-view]] A small example to archieve a letterbox effect when resizing the window, having black bars appear either horizontally or vertically to keep the view's aspect ratio.
-* *<SFML 3>* [C++] [[Zoom View At|Source:-Zoom-View-At-(specified-pixel)]] Free function that zooms a view at a specified pixel rather the centre of the window/view.
 * *<SFML 3>* [C++] [[Rectangular Boundary Collision|Source:-Rectangular-Boundary-Collision]] Templated free function that tests collision of any two objects using their local boundary box; this is not simply AABB collision. (by [Hapax](https://github.com/hapaxia))
-* [C++] [[Rotate View At|Source:-Rotate-View-At-(specified-co‐ordinate)]] Free function that rotates a view at any specified co-ordinate rather the center of the view/window.
-* [C++] [[Convert Point Of View|Source:-Convert-Point-Of-View]] Free function that directly converts a co-ordinate from one view's co-ordinate system to another. Can either take viewports into account or ignore them.
 * [C++] [[Redirect SFML Errors to Custom Logger|Source:-Redirect-SFML-Errors-to-Custom-Logger]] Class to redirect `sf::err()` to `spdlog::logger`
 * [C++] [[SFML logo text using splines|Source:-SFML-Logo-Text-Using-Splines]] Free function to form the text of the SFML logo using splines.
 * [C++] [[Responsive window with continuous updating during resize and move operations via Win32 API & SFML|Source:-Responsive-window-with-continuous-updating-during-resize-and-move-operations-via-Win32-API-and-SFML]] Example how to make SFML application with no 'freezes' when you resizing or moving its window.
