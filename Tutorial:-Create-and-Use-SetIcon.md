@@ -3,15 +3,15 @@
 ### Intro
 A custom icon for your program looks just that little more professional, especially if the icon file is 'hidden' in the exe. In this tutorial we will convert your icon in bytes, put it in the exe and display it. For the conversion from image to bytes we will use the free and great program GIMP. Here is an example of the result:
 
-![Example icon](http://lars.stonerocket.co.uk/images/rest/icon_sfml_example.png)
+![Example icon](https://i.imgur.com/vnKz8Yr.png)
 
 ### What to know about icons?
-Most icons used on your pc are or 16x16 or 32x32. These numbers are the amount of pixels (width x height). The smaller one is used in the titlebar of your program, the 32x32 is used in the taskbar (Windows anyway). For a icon to look good it almost always needs a transparent background around the object the icon must present. For this tutorial we will use the SFML icon (a green loop). Here is the basic png.  ![Basic logo](http://lars.stonerocket.co.uk/images/rest/32x32%20SFML.png)
+Most icons used on your pc are or 16x16 or 32x32. These numbers are the amount of pixels (width x height). The smaller one is used in the titlebar of your program, the 32x32 is used in the taskbar (Windows anyway). For a icon to look good it almost always needs a transparent background around the object the icon must present. For this tutorial we will use the SFML icon (a green loop). Here is the basic png.  ![Basic logo](https://i.imgur.com/vnKz8Yr.png)
 As you might have guessed by now, we have a small problem. The titlebar only needs to be 16x16, but the taskbar needs 32x32. If we only load the 16x16 the taskbar icon will look stretched and ugly. To fix this, we are gonna load only the 32x32 and it will be resized by SFML to 16x16 for the titlebar. This resizing might not always be pretty - so that you know.
 
 ### Convert image to bytes
 Open your icon/image (or the green loop above) in Gimp. Gimp (for windows) has the nice feature that the programs own 16x16 (titlebar) changes to the image you got loading. This way you can see if your icon will look good (when resized) in your programs titlebar. Now you only have to go to the file menu of GIMP and choose 'save as'. In the save dialogue go to select file type and pick "C sourcecode". A new window will pop up, be sure to turn off "use Glib" and turn on alfa channel. The 'name prefix' is up to you, for this example we use "sfml-icon". The generated code will look something like this:
-
+```cpp
 	/* GIMP RGBA C-Source image dump (sfml.c) */
 	static const struct {
 	  unsigned int 	 width;
@@ -207,139 +207,71 @@ Open your icon/image (or the green loop above) in Gimp. Gimp (for windows) has t
 	  "\0\377\377\377\0\377\377\377\0\377\377\377\0\377\377\377\0\377\377\377\0"
 	  "\377\377\377\0\377\377\377\0\377\377\377\0\377\377\377\0\377\377\377\0",
 	};
-
+```
 
 Yes, I'm down here. The beauty of GIMP is that this code is directly ready for use. I prefer to copy the code and put it in a separate header file. See c++ tutorials on how to do that.
 
 ### Setting the icon
-To set the icon we will use the SetIcon function. More info here: [SetIcon docu](http://www.sfml-dev.org/documentation/2.0/classsf_1_1Window.php#a4d428cd89a172dd6fe4b1a528e60b80d) There is not much to tell about the function, besides it takes the generated file by GIMP perfectly. The function requires 3 variables. The width, height and pointer to the image array data. The width and height can be retrieved with sfml_icon.width or .height thanks to the structure set up by GIMP. This line:
+To set the icon we will use the setIcon function.  
+More info here: [setIcon documentation](https://www.sfml-dev.org/documentation/3.0.0/classsf_1_1Window.html)  
+There is not much to tell about the function, besides it takes the generated file by GIMP perfectly. The function requires 3 variables. The width, height and pointer to the image array data. The width and height can be retrieved with sfml_icon.width or .height thanks to the structure set up by GIMP. This line:
 
-    window.SetIcon(sfml_icon.width,  sfml_icon.height,  sfml_icon.pixel_data); 
+```cpp
+window.setIcon({ sfml_icon.width, sfml_icon.height }, sfml_icon.pixel_data);
+```
 
 Here below is the end result code. I removed the icon data, you can copy the one above if you want it to work.
+```cpp
+////////////////////////////////////////////////////////////
+// Headers
+////////////////////////////////////////////////////////////
+#include <SFML/Window.hpp>
+
+
+//////////////////////////////////////////////////////////// 
+// Put here the exported GIMP image array!
+////////////////////////////////////////////////////////////
+
+int main()
+{
+	// Create the main window
+	sf::Window window(sf::VideoMode({ 640u, 480u }), "SFML Window");
+	window.setFramerateLimit(60u);
 
 	////////////////////////////////////////////////////////////
-	// Headers
-	////////////////////////////////////////////////////////////
-	#include <SFML/Window.hpp>
-	#include <SFML/OpenGL.hpp>
-
-
-	//////////////////////////////////////////////////////////// 
-	// Put here the exported GIMP image array!
+	/// This line is added! Make sure the name of your image is the same
+	///
+	window.setIcon({ sfml_icon.width, sfml_icon.height }, sfml_icon.pixel_data);
+	///
 	////////////////////////////////////////////////////////////
 
-	int main()
+	// Start the game loop
+	while (window.isOpen())
 	{
-		// Create the main window
-		sf::Window window(sf::VideoMode(640, 480, 32), "SFML Window", sf::Style::Default, sf::ContextSettings(32));
-		window.SetFramerateLimit(60); 
-
-		////////////////////////////////////////////////////////////
-		/// This line is added! Make sure the name of your image is the same
-		///
-		window.SetIcon( sfml_icon.width,  sfml_icon.height,  sfml_icon.pixel_data ); 
-		///
-		////////////////////////////////////////////////////////////
-
-		// Create a clock for measuring the time elapsed
-		sf::Clock clock;
-
-		// Set the color and depth clear values
-		glClearDepth(1.f);
-		glClearColor(0.f, 0.f, 0.f, 0.f);
-
-		// Enable Z-buffer read and write
-		glEnable(GL_DEPTH_TEST);
-		glDepthMask(GL_TRUE);
-
-		// Setup a perspective projection
-		glMatrixMode(GL_PROJECTION);
-		glLoadIdentity();
-		gluPerspective(90.f, 1.f, 1.f, 500.f);
-
-		// Start the game loop
-		while (window.IsOpened())
+		// Process events
+		while (const auto event{ window.pollEvent() })
 		{
-			// Process events
-			sf::Event event;
-			while (window.PollEvent(event))
+			if (event->is<sf::Event::Closed>())
+				window.close();
+			else if (const auto keyPressed{ event->getIf<sf::Event::KeyPressed>() })
 			{
-				// Close window : exit
-				if (event.Type == sf::Event::Closed)
-					window.Close();
-
-				// Escape key : exit
-				if ((event.Type == sf::Event::KeyPressed) && (event.Key.Code == sf::Key::Escape))
-					window.Close();
-
-				// Resize event : adjust viewport
-				if (event.Type == sf::Event::Resized)
-					glViewport(0, 0, event.Size.Width, event.Size.Height);
-		   }
-
-			// Activate the window before using OpenGL commands.
-			// This is useless here because we have only one window which is
-			// always the active one, but don't forget it if you use multiple windows
-			window.SetActive();
-
-			// Clear color and depth buffer
-			glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-			// Apply some transformations
-			glMatrixMode(GL_MODELVIEW);
-			glLoadIdentity();
-			glTranslatef(0.f, 0.f, -200.f);
-			glRotatef(clock.GetElapsedTime() * 0.05f, 1.f, 0.f, 0.f);
-			glRotatef(clock.GetElapsedTime() * 0.03f, 0.f, 1.f, 0.f);
-			glRotatef(clock.GetElapsedTime() * 0.09f, 0.f, 0.f, 1.f);
-
-			// Draw a cube
-			glBegin(GL_QUADS);
-
-				glColor3f(1.f, 0.f, 0.f);
-				glVertex3f(-50.f, -50.f, -50.f);
-				glVertex3f(-50.f,  50.f, -50.f);
-				glVertex3f( 50.f,  50.f, -50.f);
-				glVertex3f( 50.f, -50.f, -50.f);
-
-				glColor3f(1.f, 0.f, 0.f);
-				glVertex3f(-50.f, -50.f, 50.f);
-				glVertex3f(-50.f,  50.f, 50.f);
-				glVertex3f( 50.f,  50.f, 50.f);
-				glVertex3f( 50.f, -50.f, 50.f);
-
-				glColor3f(0.f, 1.f, 0.f);
-				glVertex3f(-50.f, -50.f, -50.f);
-				glVertex3f(-50.f,  50.f, -50.f);
-				glVertex3f(-50.f,  50.f,  50.f);
-				glVertex3f(-50.f, -50.f,  50.f);
-
-				glColor3f(0.f, 1.f, 0.f);
-				glVertex3f(50.f, -50.f, -50.f);
-				glVertex3f(50.f,  50.f, -50.f);
-				glVertex3f(50.f,  50.f,  50.f);
-				glVertex3f(50.f, -50.f,  50.f);
-
-				glColor3f(0.f, 0.f, 1.f);
-				glVertex3f(-50.f, -50.f,  50.f);
-				glVertex3f(-50.f, -50.f, -50.f);
-				glVertex3f( 50.f, -50.f, -50.f);
-				glVertex3f( 50.f, -50.f,  50.f);
-
-				glColor3f(0.f, 0.f, 1.f);
-				glVertex3f(-50.f, 50.f,  50.f);
-				glVertex3f(-50.f, 50.f, -50.f);
-				glVertex3f( 50.f, 50.f, -50.f);
-				glVertex3f( 50.f, 50.f,  50.f);
-
-			glEnd();
-
-			// Finally, display the rendered frame on screen
-			window.Display();
+				switch (keyPressed->code)
+				{
+				case sf::Keyboard::Key::Escape:
+					window.close();
+					break;
+				}
+			}
 		}
 
-		return EXIT_SUCCESS;
+		// Finally, display the rendered frame on screen
+		window.display();
 	}
 
+	return EXIT_SUCCESS;
+}
+
+```
+
 That's all folks!
+-----
