@@ -11,6 +11,9 @@ Welcome to the section dedicated to external tutorials about SFML.
 
 * [Reference sheet for other build systems (SFML 3 + dependencies)](https://github.com/Legulysse/sfml-build-reference)
 
+### Graphics
+* [[Understanding Text Bounds|Tutorial:-Understanding-Text-Bounds]]
+
 ## SFML 2
 
 ### Video Tutorials
