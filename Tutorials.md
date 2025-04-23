@@ -12,6 +12,8 @@ Welcome to the section dedicated to external tutorials about SFML.
 * [Reference sheet for other build systems (SFML 3 + dependencies)](https://github.com/Legulysse/sfml-build-reference)
 
 ### Graphics
+* [C++] [[Create and use setIcon|Tutorial:-Create-and-Use-setIcon]]
+* [C++] [[How to take a screenshot?|Tutorial:-How-to-take-a-screenshot?]]
 * [[Understanding Text Bounds|Tutorial:-Understanding-Text-Bounds]]
 
 ## SFML 2
@@ -64,10 +66,8 @@ Welcome to the section dedicated to external tutorials about SFML.
 * [C++] [[Using sf::View|Tutorial:-Using-View]]
 * [C++] [[Manage different screens in a game|Tutorial:-Manage-different-Screens]]
 * [C++] [[Using CEGUI in SFML|Tutorial:-CEGUI-and-SFML]]
-* [C++] [[Create and use SetIcon|Tutorial:-Create-and-Use-SetIcon]]
 * [C++] [[Correctly display accents|Tutorial:-Correctly-Display-Accents]]
 * [C++] [[Grouping your Drawables in a Group class|Tutorial:-Drawable-Group]]
-* [C++] [[How to take a screenshot?|Tutorial:-How-to-take-a-screenshot?]]
 
 ### Audio
 
