@@ -7,8 +7,7 @@ Use a timestamp-based filename to generate a unique filename for each screenshot
 ```cpp
 void take_screenshot(const sf::RenderWindow& window, const std::string& filename)
 {
-    sf::Texture texture;
-    texture.create(window.getSize().x, window.getSize().y);
+    sf::Texture texture(window.getSize());
     texture.update(window);
     if (texture.copyToImage().saveToFile(filename))
     {
