@@ -16,6 +16,10 @@ Welcome to the section dedicated to external tutorials about SFML.
 * [C++] [[How to take a screenshot?|Tutorial:-How-to-take-a-screenshot?]]
 * [[Understanding Text Bounds|Tutorial:-Understanding-Text-Bounds]]
 
+### Audio
+
+* [C++] [[Playing a sine wave|Tutorial:-Play-Sine-Wave]]
+
 ## SFML 2
 
 ### Video Tutorials
@@ -68,10 +72,6 @@ Welcome to the section dedicated to external tutorials about SFML.
 * [C++] [[Using CEGUI in SFML|Tutorial:-CEGUI-and-SFML]]
 * [C++] [[Correctly display accents|Tutorial:-Correctly-Display-Accents]]
 * [C++] [[Grouping your Drawables in a Group class|Tutorial:-Drawable-Group]]
-
-### Audio
-
-* [C++] [[Playing a sine wave|Tutorial:-Play-Sine-Wave]] / [[(same in OCaml)|Tutorial:-Play-Sine-Wave-(OCaml)]]
 
 ### Integrations
 
