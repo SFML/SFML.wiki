@@ -1,5 +1,3 @@
-# Source Codes
-
 Welcome to the section dedicated to external source codes for SFML.
 
 ## SFML 3
@@ -98,7 +96,8 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C++] [[MP3 Player|Source:-MP3-Player]]: Class inspired `sf::Music` for playing mp3 file using the library mpg123
 * [C++] [[Mp3 Soundfile Reader|Source:-Mp3-Soundfile-Reader]]: A class that allows the read of mp3 file using the mpg123 library
 * [C++] [[Mp3 Soundfile Reader|Source:-Mp3-Soundfile-Reader-minimp3]]: Implements a SoundFileReader for reading MP3 files with minimp3
-* [C++] [[Simple Jukebox|Source:-Jukebox]]: A simple class to create, modify and play playlists from audio files in a given directory.
+* [C++] [[Simple Jukebox|Source:-Jukebox]]: A simple class to create, modify and play playlists from audio files in a given directory
+* [C++] [[Synthesizer|Source:-Synthesizer]]: Synthesizer is a simple tool to enable creating sound effects programmatically
 
 ## SFML 1
 
