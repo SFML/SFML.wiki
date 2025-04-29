@@ -24,9 +24,7 @@ Welcome to the section dedicated to external source codes for SFML.
 
 * [C++] [[Basic Game Engine Source|Source:-Basic-Game-Engine]] (from tutorial [[Basic Game Engine|Tutorial:-Basic-Game-Engine]])
 * [C++] [[gtkmm SFMLWidget|Source:-GTK-SFMLWidget]]: A class to integrate SFML into a gtkmm interface
-* [C++] [[Masking using Sprites, Shapes or Strings|Source:-Masking-Alpha-Blending]]: Masking using Sprites, Shapes or Strings, and the Alpha Channel (by TurboLento)
 * [C++] [[Particle System for SFML 2|Source:-Particle-System-for-SFML-2]]: An updated version of Lillebror's particle system for SFML 2.
-* [C++] [[Simple Collision Detection|Source:-Simple-Collision-Detection]]: A Static Class implementing Circle, BoundingBox and PixelPerfect collision detection.
 * [C++] [[Simple Collision Detection for SFML 2|Source:-Simple-Collision-Detection-for-SFML-2]]: The same class for SFML 2
 * [C++] [[Sprite Sheet|Source:-Sprite-Sheets]]: A class to handle sprite sheet and simple animations.
 * [C#] [[SpriteAnimated|Source:-Sprite-Animated]]: A C# version of animated sprite class.
@@ -37,7 +35,6 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C++] [[AnimatedGif|Source:-Animated-GIF]]: Enjoy animated GIFs in SFML!
 * [C++] [[AnimatedSprite|Source:-AnimatedSprite]]: A class that provides an easy interface to Animations and follow the design of sf::Sprite (by Foaly)
 * [C++] [[Drawable Line Shape|Source:-Drawable-Line-Shape]]: A drawable-derived fast-rendering class for shapes made of lines
-* [C++] [[Drawing Color Gradient|Source:-Color-Gradient]]: Draw and manage color gradient easily with this class
 * [C++] [[Draw Rounded Rectangle|Source:-Draw-Rounded-Rectangle]]: A class that renders rounded rectangles
 * [C++] [[Higher Performance Sprite Container|Source:-High-Performance-Sprite-Container]]: Both a faster way to use many sprites with the same texture and a shortcut container to make life easier. (by masskiller)
 * [C++] [[Line segment with thickness|Source:-Line-segment-with-thickness]]: Two simple classes for drawing a line segment with thickness.a _TrianglesStrip_ representing a line along a set of points (e.g a Polygon).
@@ -85,22 +82,18 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C++] [[HSL Color|Source:-HSL-Color]]: A class for working with HSL and converting to and from RGB. (by masskiller)
 * [C++] [[KeyValues|Source:-KeyValues]] Simple parser class
 * [C++] [[LoadImageFromResource|Source:-Load-Image-From-Resource]]: An example of how to load data from a resource (.rc) into sf::Image.
-* [C++] [[Loading Images in a Thread|Source:-Loading-Images-in-a-Thread]]: An example of how to load images in a background thread. (with boost)
 * [C++] [[Loading resources using PhysFS|Source:-PhysicsFS-Input-Stream]]
-* [C++] [[PhysFS|Source:-SFML-PhysFS]]: A class that adapts PhysFS to SFML with a custom sf::InputStream
 * [C++] [[Redirect SFML Errors to Custom Logger|Source:-Redirect-SFML-Errors-to-Custom-Logger]] Class to redirect `sf::err()` to `spdlog::logger`
 * [C++] [[Responsive window with continuous updating during resize and move operations via Win32 API & SFML|Source:-Responsive-window-with-continuous-updating-during-resize-and-move-operations-via-Win32-API-and-SFML]] Example how to make SFML application with no 'freezes' when you resizing or moving its window.
 * [C++] [[Settings Parser|Source:-Settings-Parser]]: Simple class for reading and writing settings in text file. (by cristaloleg & Foaly)
 * [C++] [[Simple and elegant File Logger|Source:-Simple-File-Logger-(by-mateandmetal)]] (by mateandmetal)
 * [C++] [[sftools::Chronometer|Source:-Chronometer]]: This class provides the basic mechanism of a chronometer.
 * [C++] [[SFML logo text using splines|Source:-SFML-Logo-Text-Using-Splines]] Free function to form the text of the SFML logo using splines.
-* [C++] [[Smart Resource Manager|Source:-Smart-ResourceManager]]: Generic resource manager which keeps track of it's references. (by Groogy)
 * [C++] [[Verlet physic|Source:-Verlet-Physic]]: A simple example of physic circle body in space.
 * [C++] [[wxScrolledSFMLWindow|Source:-wxScrolledSFMLWindow]] (by TricksterGuy) : Integrates an SFML window onto a scrolled wxWindow
 
 ### Audio
 
-* [C++] [[Audio Player|Source:-Audio-Player]]: Class inspired `sf::Music` for playing audio file using the library ffmpeg
 * [C++] [[Looping Music|Source:-Looping-Music]]: A class that enables music to loop between 2 specific time points
 * [C++] [[MP3 Player|Source:-MP3-Player]]: Class inspired `sf::Music` for playing mp3 file using the library mpg123
 * [C++] [[Mp3 Soundfile Reader|Source:-Mp3-Soundfile-Reader]]: A class that allows the read of mp3 file using the mpg123 library
@@ -112,3 +105,19 @@ Welcome to the section dedicated to external source codes for SFML.
 ### Game Engines
 
 * [C++] [[Particle System|Source:-Particle-System]]: Enjoy colorful pixel explosions in your own home today!
+* [C++] [[Masking using Sprites, Shapes or Strings|Source:-Masking-Alpha-Blending]]: Masking using Sprites, Shapes or Strings, and the Alpha Channel (by TurboLento)
+* [C++] [[Simple Collision Detection|Source:-Simple-Collision-Detection]]: A Static Class implementing Circle, BoundingBox and PixelPerfect collision detection.
+
+### Drawables
+
+* [C++] [[Drawing Color Gradient|Source:-Color-Gradient]]: Draw and manage color gradient easily with this class
+
+### Miscellaneous
+
+* [C++] [[Loading Images in a Thread|Source:-Loading-Images-in-a-Thread]]: An example of how to load images in a background thread. (with boost)
+* [C++] [[PhysFS|Source:-SFML-PhysFS]]: A class that adapts PhysFS to SFML with a custom sf::InputStream
+* [C++] [[Smart Resource Manager|Source:-Smart-ResourceManager]]: Generic resource manager which keeps track of it's references. (by Groogy)
+
+### Audio
+
+* [C++] [[Audio Player|Source:-Audio-Player]]: Class inspired `sf::Music` for playing audio file using the library ffmpeg
