@@ -1,5 +1,8 @@
 [![SFML logo](https://www.sfml-dev.org/images/logo.png)](https://www.sfml-dev.org)
 
+* [[Home]]
+    * [[Rules|Home#rules]]
+    * [[Licensing|Home#licensing]]
 * [[Tutorials]]
     * [[SFML 3|Tutorials#sfml-3]]
     * [[SFML 2|Tutorials#sfml-2]]
