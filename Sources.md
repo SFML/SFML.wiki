@@ -76,6 +76,7 @@ Welcome to the section dedicated to external source codes for SFML.
 * [C++] [[Animation Editor Effekseer with SFML example|Source:-Animation-Editor-Effekseer-with-SFML-example]]
 * [C++] [[Calculating points of a Cubic Bézier Curve|Source:-Cubic-Bezier-Curve]] Allows drawing of a smooth curve approximation based on four points.
 * [C++] [[FPS|Source:-FPS]]: A class that simplifies frame rate calculation.
+* [C++] [[Frame Interpolation Example|Source:-Frame-Interpolation-Example]]: Example for interpolating between frames
 * [C++] [[FrameClock|Source:-FrameClock]]: A class to track various frame time statistics.
 * [C++] [[HSL Color|Source:-HSL-Color]]: A class for working with HSL and converting to and from RGB. (by masskiller)
 * [C++] [[KeyValues|Source:-KeyValues]] Simple parser class
