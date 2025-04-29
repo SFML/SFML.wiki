@@ -46,6 +46,9 @@ Welcome to the section dedicated to projects using/for SFML.
 
 ## Language Bindings
 
+> [!NOTE]
+> The most up-to-date list can be found on the [official website](https://www.sfml-dev.org/download/bindings/).
+
 * [C] *CSFML*: available on the [download page](http://www.sfml-dev.org/download.php) of sfml website
 * [Python] *PySFML*: available on the [download page](http://www.sfml-dev.org/download.php) of sfml website
 * [Ruby] *RubySFML*: available on the [download page](http://www.sfml-dev.org/download.php) of sfml website
