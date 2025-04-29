@@ -1,12 +1,17 @@
 [![SFML logo](https://www.sfml-dev.org/images/logo.png)](https://www.sfml-dev.org)
 
-
 * [[Tutorials]]
-
-* [[Source code|Sources]]
-
+    * [[SFML 3|Tutorials#sfml-3]]
+    * [[SFML 2|Tutorials#sfml-2]]
+    * [[SFML 1|Tutorials#sfml-1]]
+* [[Source Codes|Sources]]
+    * [[SFML 3|Sources#sfml-3]]
+    * [[SFML 2|Sources#sfml-2]]
+    * [[SFML 1|Sources#sfml-1]]
 * [[Projects]]
-
+    * [[For SFML 3|Projects#for-sfml-3]]
+    * [[For SFML 2|Projects#for-sfml-2]]
+    * [[Language Bindings|Projects#language-bindings]]
+    * [[Video Games|Projects#video-games]]
 * [[Community FAQ|Community Faq]]
-
 * [[Solution Designs]]
