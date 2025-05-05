@@ -49,6 +49,8 @@ Assuming an origin of (0, 0), then "normally", when a shape is drawn locally, it
 
 However, with text, the visible text can be offset from that origin. Therefore, its (local) position is almost never (0, 0).
 
+> The reason for this is to allow text to keep a consistent "baseline" and this "space above" allows characters that are larger to be added to the string without affecting the overall position of the text, all the way up to the tallest possible character in the font.
+
 The local position is the position that the text "starts" locally.
 
 This means that if you want to place the top-left corner of the text at a specific co-ordinate, you need to take into account this offset. There are two easy ways to do this: offset that value (the local position) from the destination position or set the text's origin to match its position.
