@@ -105,3 +105,4 @@ Welcome to the section dedicated to projects using/for SFML.
 * [C++] [Tao's Adventure](https://github.com/shaswata56/Taos-Adventure): It is a simple 2D adventure platformer game. Build from scratch using C++ and SFML . (by [shaswata56](https://github.com/shaswata56) and [KhanShaheb34](https://github.com/KhanShaheb34))
 * [C++] [Tetris](https://github.com/pixelcarrot/tetris): A 2d tetris game written in C++. (by [pixelcarrot](https://github.com/pixelcarrot))
 * [C++] [Wallbreaker](https://github.com/abodelot/wallbreaker): A Breakout clone. Includes a level editor
+* [C++] [vroom](https://github.com/ryouze/vroom): Cross-platform 2D racing game with arcade drift physics, procedurally-generated tracks, and waypoint AI.
