@@ -14,6 +14,10 @@ Welcome to the section dedicated to Solution Designs (Blueprints) regarding the 
 * [[Render while Resizing|SD: Render while Resizing]]
 * [[Font Size Information|SD: Font Size Information]]
 
+## SFML 4.0
+
+* [[API Discussions|SD:-API-Discussions]]
+
 ## SFML 3.0
 
 * [[SFML 3|SD:-SFML-3]]
