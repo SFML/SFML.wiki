@@ -47,6 +47,9 @@ This page serves both as a way to document the release process and as a way to s
     - [ ] at-everyone in Discord for the new release
     - [ ] Update IRC channel description (boxbox)
     - [ ] Update Slack channel description (cpplang)
+- [ ] Post Release
+    - [ ] Mark it as non-official release in [CMake](https://github.com/SFML/SFML/blob/master/CMakeLists.txt#L31)
+    - [ ] Mark it as non-official release in the [config header](https://github.com/SFML/SFML/blob/master/include/SFML/Config.hpp#L34)
 
 ## Potential Improvements
 
