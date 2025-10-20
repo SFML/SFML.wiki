@@ -10,6 +10,9 @@ Welcome to the section dedicated to external source codes for SFML.
 
 * [C++] [[Zoom View At|Source:-Zoom-View-At-(specified-pixel)]] Free functions that zoom a view at a specified pixel rather the centre of the window/view.
 
+### Images
+* [C++] [[Image Expander|Source:-Image-Expander]] Free function that expands the edge pixels of rectangular portions of an image. (by [Hapaxia](https://github.com/hapaxia))
+
 ### Miscellaneous
 
 * [C++] [[Get Character At Coord|Source:-Get-Character-At-Coord]] Free function that calculates which character of a text object is at a specific co-ordinate. (by [Hapaxia](https://github.com/hapaxia))
