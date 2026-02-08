@@ -6,6 +6,7 @@ Welcome to the section dedicated to Solution Designs (Blueprints) regarding the 
 
 ## Features
 
+* [[Clipboard|SD:-Clipboard]]
 * [[File Drop|SD:-File-Drop]]
 * [[Window States and Styles|SD:-States-and-Styles]]
 * [[Windows Joystick API Improvements|SD: Windows Joystick API Improvements]]
