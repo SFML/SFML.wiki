@@ -3,6 +3,7 @@
 - [Forum Thread](https://en.sfml-dev.org/forums/index.php?topic=23578.0) (by Foaly)
 - Longer discuss on [GitHub issue #744](https://github.com/SFML/SFML/issues/744)
 - [Reference implementation](https://github.com/Foaly/SFML/tree/feature/window_state) (macOS & Windows) by Foaly
+- Inspiration: [SDL3 life-cycle demo app](https://github.com/bondolo/SDL3-Fullscreen-Demo)
 
 ## Current Situation
 
