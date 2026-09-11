@@ -38,6 +38,8 @@ Example implementation: https://github.com/SFML/SFML/compare/master...JonnyPtn:r
 
 This is the approach that Allegro has been using for quite a while, see [here](https://github.com/liballeg/allegro5/blob/master/src/win/wwindow.c#L993-L1011).
 
+It's also what mpv uses: [Issue](https://github.com/mpv-player/mpv/issues/126) & [fix](https://github.com/mpv-player/mpv/commit/97a82bcd5693a00d876ca17406e5f699f5890cc9)
+
 ### Parent-Child Window
 
 This approach is a bit more involved, as you'll introduce threading and two windows. It was implemented in a way that doesn't require modifying SFML and publish on the [SFML Community Wiki](https://github.com/SFML/SFML/wiki/Source%3A-Responsive-window-with-continuous-updating-during-resize-and-move-operations-via-Win32-API-and-SFML).
