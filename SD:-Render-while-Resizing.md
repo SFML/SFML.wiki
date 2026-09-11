@@ -24,6 +24,7 @@ There are multiple potential approaches to solve this and none of them are trivi
 - Threading
 - Parent-Child Window
 - Custom Resize Handler
+- Win32 Fibers
 
 ### Callback
 
@@ -44,3 +45,9 @@ This approach is a bit more involved, as you'll introduce threading and two wind
 ### Custom Resize Handler
 
 On Windows, if you handle `WM_SYSCOMMAND` yourself, you could also provide your own resize handler, as for example provided with [LooplessSizeMove](https://sourceforge.net/p/win32loopl/code/ci/default/tree/LooplessSizeMove.c).
+
+### Win32 Fibers
+
+This is what is [being proposed for GFLW](https://github.com/glfw/glfw/pull/1426) and works by switching the `PeakMessage/DispatchMessage` onto a [Win32 fiber](https://learn.microsoft.com/en-us/windows/win32/procthread/fibers) while letting the "main thread" continue.
+
+There's also a minimal example: https://gist.github.com/MaidenJD/e292186f06473cc5445e1151c89e0a74
