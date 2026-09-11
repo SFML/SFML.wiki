@@ -30,7 +30,7 @@ There are multiple potential approaches to solve this and none of them are trivi
 
 This is the approach that SDL has chosen in late 2023. See [the discussion](https://github.com/libsdl-org/SDL/issues/1059) and the commits for [SDL 2](https://github.com/libsdl-org/SDL/commit/509c70c6982b6927f5a8d4fb32f9319cbaf0c2ef) and [SDL 3](https://github.com/libsdl-org/SDL/commit/02f356439d1fedf0b4e5f96cd23c2d570e2f7be2).
 
-This has also been the approach for specific implementations in [#1601](https://github.com/SFML/SFML/pull/1601) and [#1604](https://github.com/SFML/SFML/pull/1604).
+This has also been the approach for specific implementations in [#1601](https://github.com/SFML/SFML/pull/1601), [#1604](https://github.com/SFML/SFML/pull/1604), and [#3390](https://github.com/SFML/SFML/pull/3390).
 
 Example implementation: https://github.com/SFML/SFML/compare/master...JonnyPtn:resize_callback
 
